@@ -302,3 +302,21 @@ footer .wrap { align-items: center; }
   .doc li, .doc p { break-inside: avoid; }
   section { padding: 12pt 0; }
 }
+
+/* ---- Accueil par besoins : en bref, besoins numérotés ---- */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#brief { padding: var(--space-4) 0; }
+.rules { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); list-style: none; padding: 0; margin: 0; }
+.rules strong { display: block; font-family: var(--serif); font-size: var(--step-1); }
+.rules span { color: var(--muted); font-size: 0.9375rem; }
+.need { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: var(--space-3) var(--space-5); padding: var(--space-5) 0; border-top: 1px solid var(--line); align-items: start; }
+.need .num { margin: 0 0 var(--space-1); font-size: 0.875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sage); }
+.need h3 { font-family: var(--serif); font-weight: 600; font-size: var(--step-2); line-height: 1.2; margin: 0; }
+.need .body p { margin: 0 0 var(--space-3); }
+.need .body ul { margin: 0; padding-left: 1.2em; color: var(--muted); }
+.need .body li { margin-bottom: 8px; }
+.need .body li strong { color: var(--ink); }
+@media (max-width: 820px) {
+  .rules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .need { grid-template-columns: 1fr; }
+}
