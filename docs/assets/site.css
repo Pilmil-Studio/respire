@@ -320,3 +320,58 @@ footer .wrap { align-items: center; }
   .rules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .need { grid-template-columns: 1fr; }
 }
+
+/* ---- Socle Pilmil : identité Respire ---- */
+:root {
+  color-scheme: light dark;
+  --pm-accent: var(--sage); --pm-on-accent: #fff;
+  --pm-bg: var(--ground); --pm-surface: var(--card); --pm-fg: var(--ink); --pm-muted: var(--muted); --pm-line: var(--line);
+  --pm-display: var(--serif);
+}
+.pm-section > h2, .pm-seq h3, .pm-way h3, .pm-card h3 { font-weight: 600; }
+.brand img { width: 32px; height: 32px; }
+.hero > .pm-phone { justify-self: center; }
+.pledges { display: flex; flex-wrap: wrap; gap: var(--space-1); list-style: none; padding: 0; margin: var(--space-4) 0 0; }
+.pledges li { padding: 4px 12px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: 0.875rem; font-weight: 600; }
+.pm-seq > * { min-width: 0; }
+.also { font-family: var(--serif); font-weight: 600; font-size: var(--step-2); margin: var(--space-4) 0 var(--space-2); }
+.also-list { max-width: var(--measure); padding-left: 1.2em; margin: 0; }
+.also-list li { margin-bottom: var(--space-1); }
+#aller-plus-loin h2 { margin-bottom: var(--space-4); }
+.after-install { max-width: var(--measure); color: var(--muted); margin: var(--space-4) 0 0; }
+.pm-card ul.plain { list-style: disc; padding-left: 1.2em; margin-bottom: 0.75rem; color: var(--muted); font-size: 0.95rem; }
+.pm-card ul.tech { list-style: disc; padding-left: 1.2em; margin-bottom: 0.75rem; }
+.pm-card code { overflow-wrap: anywhere; font-size: 0.85em; }
+.pm-card details p { padding-inline: 0; }
+.doc .pm-btn { min-height: 48px; }
+footer .pm-brand { margin-top: var(--space-4); padding-inline: 24px; }
+/* La démo reproduit l'écran clair de l'appli, dans les deux thèmes. */
+#simulateur, #simulator { --sage: #4E7363; --sage-dark: #3A584B; }
+
+/* ---- Mode sombre ---- */
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --ground: #151D18;
+    --card: #1F2A23;
+    --ink: #E9EEE8;
+    --muted: #AEBCB2;
+    --sage: #8FBBA4;
+    --sage-dark: #A9CFBA;
+    --ring1: #233128;
+    --ring2: #33483B;
+    --ring3: #456051;
+    --line: #34433A;
+    --pm-accent: #9DC4AF; --pm-on-accent: #10201A;
+    --shadow-s: 0 1px 2px rgb(0 0 0 / 0.3);
+    --shadow-m: 0 12px 30px rgb(0 0 0 / 0.4);
+  }
+  .btn-primary { background: #9DC4AF; color: #10201A; }
+  .btn-primary:hover { color: #10201A; }
+  .privacy-box { background: #2F4A3C; }
+  .shot { box-shadow: 0 0 0 6px #0B0F0D, var(--shadow-m); }
+  html .hub, html .g-more { --g: #9DC4AF; --g-ink: #10201A; }
+  html .g-card.feat { background: linear-gradient(135deg, #33503F, #22362B); color: #F0F4EE; }
+}
+@media screen and (prefers-color-scheme: dark) and (max-width: 820px) {
+  .shot { box-shadow: 0 0 0 4px #0B0F0D, var(--shadow-s); }
+}
