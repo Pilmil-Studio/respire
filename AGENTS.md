@@ -9,7 +9,7 @@ shared/     code KMP (commonTest)
 app/        appli Android, dont le service d'accessibilité ; tests src/test
 iosApp/     appli iOS
 docs/       site (EN à la racine, fr/)
-scripts/    i18n, captures, site, version-from-tag.sh
+scripts/    i18n, captures, site, version-from-tag.sh (voir scripts/README.md)
 ```
 
 ## Vérification
@@ -26,7 +26,9 @@ Publication : étiquette `vX.Y.Z`, uniquement sur demande.
 - `compileSdk` reste à 35 (Paparazzi 1.3.5 ne lit pas la plateforme 36).
 - `app/respire-debug.keystore` est suivi volontairement (clé de debug) ; aucune autre clé dans git.
 - Le service d'accessibilité ne lit que ce dont il a besoin et ne stocke rien hors de l'appareil.
-- Textes FR et EN à garder alignés (README, site, chaînes).
+- Chaînes en six langues (`values/` en anglais, `values-fr`, `-de`, `-es`, `-pl`, `-uk`) : les modifier à la main, avec les mêmes clés partout.
+- Ne pas lancer `scripts/i18n/gen.py` : il n'est plus à jour et écraserait des textes.
+- Le site (anglais et français) est généré : modifier `scripts/site/gen.py`, puis `python3 scripts/site/gen.py docs`.
 
 ## Règles du dépôt
 
