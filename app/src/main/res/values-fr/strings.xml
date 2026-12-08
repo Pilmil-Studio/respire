@@ -173,7 +173,6 @@ Ce qu’elle en fait : ces informations sont utilisées sur ton téléphone uniq
     <string name="nav_settings">Réglages</string>
     <string name="nav_label">Navigation principale</string>
     <string name="section_about">À propos &amp; démarche</string>
-    <string name="suite_subtitle" formatted="false">Applications libres, 100 % hors-ligne et respectueuses de votre attention.</string>
     <string name="suite_commitment" formatted="false">100 % hors-ligne • Zéro pisteur, zéro compte • Code source libre et auditable</string>
     <string name="notif_channel">Respire</string>
     <string name="notif_stopped_title">Respire est en pause</string>

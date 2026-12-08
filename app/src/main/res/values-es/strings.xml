@@ -173,7 +173,6 @@ Qué hace con ello: se usa solo en tu teléfono, en el momento en que se lee. No
     <string name="nav_settings">Ajustes</string>
     <string name="nav_label">Navegación principal</string>
     <string name="section_about">Acerca de &amp; filosofía</string>
-    <string name="suite_subtitle" formatted="false">Aplicaciones libres, 100 % sin conexión que respetan tu atención.</string>
     <string name="suite_commitment" formatted="false">100 % sin conexión • Cero rastreadores, cero cuentas • Código abierto y auditable</string>
     <string name="notif_channel">Respire</string>
     <string name="notif_stopped_title">Respire está en pausa</string>
