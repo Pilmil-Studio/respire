@@ -2,6 +2,10 @@
 
 **English** · [Français](README.fr.md)
 
+<p align="center">
+  <img src="docs/marketing/out/en/readme_banner.png" alt="Respire — A pause before autopilot. Offline, no account." width="100%">
+</p>
+
 [![Build](https://github.com/Pilmil-Studio/respire/actions/workflows/build.yml/badge.svg)](https://github.com/Pilmil-Studio/respire/actions/workflows/build.yml)
 
 Respire puts a breathing pause in front of the apps that pull you in, and can hide Instagram Reels and YouTube Shorts while leaving the rest of those apps usable. On Android, it also limits how long a session lasts and how many times a day you can open each app. On iOS (`iosApp/` + `:shared`), it provides the 4 s / 6 s cardiac coherence screen with dark theme and optional daily local reminder (`UNUserNotificationCenter`).
