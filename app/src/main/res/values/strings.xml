@@ -154,8 +154,8 @@ What happens to it: it is used on your phone only, at the moment it is accessed.
     <string name="link_feedback">Give feedback</string>
     <string name="link_source">Source code</string>
     <string name="link_why">Why these rules?</string>
-    <string name="url_why">https://pilmil-studio.github.io/respire/why.html</string>
-    <string name="url_privacy">https://pilmil-studio.github.io/respire/privacy.html</string>
+    <string name="url_why">https://respire.pilmil.org/why.html</string>
+    <string name="url_privacy">https://respire.pilmil.org/privacy.html</string>
     <string name="app_version" translatable="false">Respire %1$s</string>
     <string name="back">Back</string>
     <plurals name="risk_desc_quota">
@@ -175,13 +175,7 @@ What happens to it: it is used on your phone only, at the moment it is accessed.
     <string name="nav_settings">Settings</string>
     <string name="nav_label">Main navigation</string>
     <string name="section_about">About &amp; Approach</string>
-    <string name="suite_title">In the same spirit</string>
-    <string name="suite_subtitle">Free, 100% offline apps that respect your attention.</string>
     <string name="suite_commitment">100% offline • Zero trackers, zero account • Open and auditable source code</string>
-    <string name="app_lunaison_name">Lunaison</string>
-    <string name="app_lunaison_desc">Menstrual cycle &amp; hormonal health tracking, free and offline</string>
-    <string name="app_sommelle_name">Sommelle</string>
-    <string name="app_sommelle_desc">CBT-I accompaniment for chronic insomnia, free and offline</string>
     <string name="notif_channel">Respire</string>
     <string name="notif_stopped_title">Respire is paused</string>
     <string name="notif_stopped_text">Android turned off the Respire service: pauses no longer appear. Tap to turn it back on.</string>

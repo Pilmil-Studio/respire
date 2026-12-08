@@ -12,15 +12,15 @@ Respire puts a breathing pause in front of the apps that pull you in, and can hi
 
 No Internet permission, no trackers, no account. Everything stays on your phone.
 
-**[Respire website](https://pilmil-studio.github.io/respire/)** · **Google Play** (soon) · **[Download APK](https://github.com/Pilmil-Studio/respire/releases/latest)** · [Why these choices](https://pilmil-studio.github.io/respire/why.html) · [Privacy policy](https://pilmil-studio.github.io/respire/privacy.html)
+**[Respire website](https://respire.pilmil.org/)** · **Google Play** (soon) · **[Download APK](https://github.com/Pilmil-Studio/respire/releases/latest)** · [Why these choices](https://respire.pilmil.org/why.html) · [Privacy policy](https://respire.pilmil.org/privacy.html)
 
-**Before the Google Play release:** [join the internal test](https://play.google.com/apps/internaltest/4701443078606336635) (only for people already on the tester list: [ask for access by e-mail](mailto:pilmil.studio@proton.me?subject=Tester%20Respire)).
+**Before the Google Play release:** [join the internal test](https://play.google.com/apps/internaltest/4701443078606336635) (only for people already on the tester list: [ask for access by e-mail](mailto:contact@pilmil.org?subject=Tester%20Respire)).
 
 Available in English, French, Spanish, German, Polish and Ukrainian.
 
 ## Why these features
 
-The app keeps only what you need: the explanations live here and on the page [Why Respire works the way it does](https://pilmil-studio.github.io/respire/why.html), with full sources. Each feature rests on a study or on a design choice, flagged as such.
+The app keeps only what you need: the explanations live here and on the page [Why Respire works the way it does](https://respire.pilmil.org/why.html), with full sources. Each feature rests on a study or on a design choice, flagged as such.
 
 | Feature | What it does | Why |
 |---|---|---|
@@ -91,14 +91,14 @@ Release builds (`assembleRelease`, `bundleRelease`) refuse to run without an upl
 
 ## How Respire is made
 
-Respire is published by Pilmil Studio, an independent developer. Contact: pilmil.studio@proton.me. The code was developed with the help of an AI assistant (Claude, by Anthropic): the app itself embeds no artificial intelligence, all its rules are purely deterministic, and I want to state this plainly.
+Respire is published by Pilmil Studio, an independent developer. Contact: contact@pilmil.org. The code was developed with the help of an AI assistant (Claude, by Anthropic): the app itself embeds no artificial intelligence, all its rules are purely deterministic, and I want to state this plainly.
 
 What that means in practice:
 
 - **The decisions are human.** Which problem to solve, which features to keep based on the studies cited below, what to leave out (streaks, badges, reminders; the only notification, optional, warns that Android stopped the service), the design, and every fix after testing on a real phone.
 - **You don't have to take my word for it.** The full source is here under the MPL-2.0. The manifest declares no `INTERNET` permission, so even a bug cannot send data anywhere. The accessibility code is in [`PauseService.kt`](app/src/main/java/fr/respire/app/PauseService.kt) and [`ShortFormBlocker.kt`](app/src/main/java/fr/respire/app/ShortFormBlocker.kt).
 - **The rules are tested.** Everything that decides a wait or a block lives in [`Rules.kt`](app/src/main/java/fr/respire/app/Rules.kt), with no Android dependency, and is covered by unit tests run on every build (including daylight saving time changes and time ranges that cross midnight).
-- **Someone answers for it.** If you find a bug, a privacy concern or something unclear, [open an issue](https://github.com/Pilmil-Studio/respire/issues) or write to pilmil.studio@proton.me. Reviews of the accessibility code are especially welcome.
+- **Someone answers for it.** If you find a bug, a privacy concern or something unclear, [open an issue](https://github.com/Pilmil-Studio/respire/issues) or write to contact@pilmil.org. Reviews of the accessibility code are especially welcome.
 
 ## License
 

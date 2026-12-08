@@ -320,68 +320,6 @@ internal fun FooterLink(label: String, onClick: () -> Unit) {
     )
 }
 
-/** Section « Dans la même démarche » : mise en valeur des applications soeurs libres et hors-ligne. */
-@Composable
-internal fun SuiteSection(onOpenLink: (String) -> Unit) {
-    Column {
-        SectionTitle(stringResource(R.string.suite_title))
-        CalmeCard(radius = 24.dp, padding = 16.dp) {
-            Text(
-                stringResource(R.string.suite_subtitle),
-                fontFamily = Nunito,
-                fontSize = 14.sp,
-                color = Calme.Muted,
-            )
-            Spacer(Modifier.height(10.dp))
-            CompanionAppRow(
-                badge = "L",
-                name = stringResource(R.string.app_lunaison_name),
-                description = stringResource(R.string.app_lunaison_desc),
-                onClick = { onOpenLink("https://pilmil-studio.github.io/lunaison/") },
-            )
-            HorizontalDivider(Modifier.padding(vertical = 8.dp), color = Calme.Divider)
-            CompanionAppRow(
-                badge = "S",
-                name = stringResource(R.string.app_sommelle_name),
-                description = stringResource(R.string.app_sommelle_desc),
-                onClick = { onOpenLink("https://pilmil-studio.github.io/sommelle/") },
-            )
-        }
-    }
-}
-
-@Composable
-private fun CompanionAppRow(
-    badge: String,
-    name: String,
-    description: String,
-    onClick: () -> Unit,
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .clickable(role = Role.Button, onClick = onClick)
-            .padding(vertical = 6.dp, horizontal = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        Box(
-            modifier = Modifier
-                .size(38.dp)
-                .clip(RoundedCornerShape(12.dp))
-                .background(Calme.Chip),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(badge, fontSize = 18.sp)
-        }
-        Column(Modifier.weight(1f)) {
-            Text(name, fontFamily = Nunito, fontWeight = FontWeight.Bold, fontSize = 15.sp, color = Calme.Ink)
-            Text(description, fontFamily = Nunito, fontSize = 13.sp, color = Calme.Muted)
-        }
-    }
-}
-
 /** Section « À propos & Démarche » avec version, engagement éthique et liens utiles. */
 @Composable
 internal fun AboutSection(
@@ -425,11 +363,11 @@ internal fun AboutSection(
             TextAction(stringResource(R.string.settings_review_disclosure), onClick = onShowDisclosure)
             val uriHandler = LocalUriHandler.current
             Text(
-                "pilmil.studio@proton.me",
+                "contact@pilmil.org",
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable(role = Role.Button) {
-                        runCatching { uriHandler.openUri("mailto:pilmil.studio@proton.me?subject=Respire") }
+                        runCatching { uriHandler.openUri("mailto:contact@pilmil.org?subject=Respire") }
                     }
                     .padding(top = 6.dp),
                 fontFamily = Nunito,

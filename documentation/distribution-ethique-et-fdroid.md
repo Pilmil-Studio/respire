@@ -12,8 +12,8 @@ Categories:
   - System
 License: MPL-2.0
 AuthorName: Pilmil Studio
-AuthorEmail: pilmil.studio@proton.me
-WebSite: https://pilmil-studio.github.io/respire/
+AuthorEmail: contact@pilmil.org
+WebSite: https://respire.pilmil.org/
 SourceCode: https://github.com/Pilmil-Studio/respire
 IssueTracker: https://github.com/Pilmil-Studio/respire/issues
 Changelog: https://github.com/Pilmil-Studio/respire/releases

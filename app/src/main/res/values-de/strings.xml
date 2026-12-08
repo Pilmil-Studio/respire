@@ -150,8 +150,8 @@ Was damit passiert: Die Daten werden nur auf deinem Handy verwendet, in dem Mome
     <string name="link_feedback">Feedback geben</string>
     <string name="link_source">Quellcode</string>
     <string name="link_why">Warum diese Regeln?</string>
-    <string name="url_why">https://pilmil-studio.github.io/respire/why.html</string>
-    <string name="url_privacy">https://pilmil-studio.github.io/respire/privacy.html</string>
+    <string name="url_why">https://respire.pilmil.org/why.html</string>
+    <string name="url_privacy">https://respire.pilmil.org/privacy.html</string>
     <string name="back">Zurück</string>
     <plurals name="risk_desc_quota">
         <item quantity="one">Doppelte Wartezeit, bis zu %d Öffnung pro App.</item>
@@ -170,13 +170,7 @@ Was damit passiert: Die Daten werden nur auf deinem Handy verwendet, in dem Mome
     <string name="nav_settings">Einstellungen</string>
     <string name="nav_label">Hauptnavigation</string>
     <string name="section_about">Über &amp; Ansatz</string>
-    <string name="suite_title">Im gleichen Sinne</string>
-    <string name="suite_subtitle">Freie, 100 % Offline-Apps, die Ihre Aufmerksamkeit respektieren.</string>
     <string name="suite_commitment">100 % offline • Keine Tracker, kein Konto • Freier und auditierbarer Quellcode</string>
-    <string name="app_lunaison_name">Lunaison</string>
-    <string name="app_lunaison_desc">Menstruationszyklus- &amp; Hormongesundheits-Tracking, frei und offline</string>
-    <string name="app_sommelle_name">Sommelle</string>
-    <string name="app_sommelle_desc">KVT-I-Begleitung bei chronischer Schlaflosigkeit, frei und offline</string>
     <string name="notif_channel">Respire</string>
     <string name="notif_stopped_title">Respire ist pausiert</string>
     <string name="notif_stopped_text">Android hat den Respire-Dienst beendet: Die Pausen erscheinen nicht mehr. Tippe, um ihn wieder einzuschalten.</string>
