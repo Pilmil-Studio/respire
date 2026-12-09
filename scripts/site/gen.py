@@ -5,7 +5,7 @@ REPO = "https://github.com/Pilmil-Studio/respire"
 APK = REPO + "/releases/latest/download/Respire.apk"
 PLAY_STORE = "https://play.google.com/store/apps/details?id=fr.respire.app"
 ISSUES = REPO + "/issues"
-MAIL = "pilmil.studio@proton.me"
+MAIL = "contact@pilmil.org"
 
 LOGO = ('<svg viewBox="0 0 108 108" aria-hidden="true"><rect width="108" height="108" rx="30" fill="#4E7363"/>'
         '<circle cx="54" cy="54" r="22" fill="none" stroke="#EDEEE6" stroke-width="3"/>'

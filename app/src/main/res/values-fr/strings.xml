@@ -150,8 +150,8 @@ Ce qu’elle en fait : ces informations sont utilisées sur ton téléphone uniq
     <string name="link_feedback">Donner mon avis</string>
     <string name="link_source">Code source</string>
     <string name="link_why">Pourquoi ces règles ?</string>
-    <string name="url_why">https://pilmil-studio.github.io/respire/fr/pourquoi.html</string>
-    <string name="url_privacy">https://pilmil-studio.github.io/respire/fr/confidentialite.html</string>
+    <string name="url_why">https://respire.pilmil.org/fr/pourquoi.html</string>
+    <string name="url_privacy">https://respire.pilmil.org/fr/confidentialite.html</string>
     <string name="back">Retour</string>
     <plurals name="risk_desc_quota">
         <item quantity="one">Attente doublée, jusqu’à %d ouverture par appli.</item>
@@ -173,13 +173,7 @@ Ce qu’elle en fait : ces informations sont utilisées sur ton téléphone uniq
     <string name="nav_settings">Réglages</string>
     <string name="nav_label">Navigation principale</string>
     <string name="section_about">À propos &amp; démarche</string>
-    <string name="suite_title">Dans la même démarche</string>
-    <string name="suite_subtitle" formatted="false">Applications libres, 100 % hors-ligne et respectueuses de votre attention.</string>
     <string name="suite_commitment" formatted="false">100 % hors-ligne • Zéro pisteur, zéro compte • Code source libre et auditable</string>
-    <string name="app_lunaison_name">Lunaison</string>
-    <string name="app_lunaison_desc">Suivi du cycle menstruel &amp; santé hormonale, libre et sans compte</string>
-    <string name="app_sommelle_name">Sommelle</string>
-    <string name="app_sommelle_desc">Accompagnement de l\'insomnie chronique par TCC-I, libre et sans compte</string>
     <string name="notif_channel">Respire</string>
     <string name="notif_stopped_title">Respire est en pause</string>
     <string name="notif_stopped_text">Android a coupé le service Respire : les pauses ne s’affichent plus. Touche pour le réactiver.</string>

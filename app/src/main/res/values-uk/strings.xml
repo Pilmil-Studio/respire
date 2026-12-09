@@ -150,8 +150,8 @@
     <string name="link_feedback">Написати відгук</string>
     <string name="link_source">Вихідний код</string>
     <string name="link_why">Чому такі правила?</string>
-    <string name="url_why">https://pilmil-studio.github.io/respire/why.html</string>
-    <string name="url_privacy">https://pilmil-studio.github.io/respire/privacy.html</string>
+    <string name="url_why">https://respire.pilmil.org/why.html</string>
+    <string name="url_privacy">https://respire.pilmil.org/privacy.html</string>
     <string name="back">Назад</string>
     <plurals name="risk_desc_quota">
         <item quantity="one">Очікування подвоєно, до %d відкриття.</item>
@@ -176,13 +176,7 @@
     <string name="nav_settings">Налаштування</string>
     <string name="nav_label">Основна навігація</string>
     <string name="section_about">Про застосунок та підхід</string>
-    <string name="suite_title">У тому ж дусі</string>
-    <string name="suite_subtitle">Вільні, на 100% офлайн-програми, що поважають вашу увагу.</string>
     <string name="suite_commitment">100% офлайн • Без трекерів, без облікового запису • Відкритий вихідний код</string>
-    <string name="app_lunaison_name">Lunaison</string>
-    <string name="app_lunaison_desc">Відстеження менструального циклу та гормональне здоров\'я, вільна та офлайн</string>
-    <string name="app_sommelle_name">Sommelle</string>
-    <string name="app_sommelle_desc">Супровід при хронічному безсонні за методом КПТ-Б, вільна та офлайн</string>
     <string name="notif_channel">Respire</string>
     <string name="notif_stopped_title">Respire на паузі</string>
     <string name="notif_stopped_text">Android вимкнув службу Respire: паузи більше не з’являються. Торкніться, щоб увімкнути її знову.</string>

@@ -150,8 +150,8 @@ Co dzieje się z danymi: wszystko zostaje wyłącznie w telefonie. Respire nie m
     <string name="link_feedback">Zgłoś uwagę</string>
     <string name="link_source">Kod źródłowy</string>
     <string name="link_why">Skąd te zasady?</string>
-    <string name="url_why">https://pilmil-studio.github.io/respire/why.html</string>
-    <string name="url_privacy">https://pilmil-studio.github.io/respire/privacy.html</string>
+    <string name="url_why">https://respire.pilmil.org/why.html</string>
+    <string name="url_privacy">https://respire.pilmil.org/privacy.html</string>
     <string name="back">Wstecz</string>
     <plurals name="risk_desc_quota">
         <item quantity="one">Czas podwojony, maks. %d otwarcie na aplikację.</item>
@@ -176,13 +176,7 @@ Co dzieje się z danymi: wszystko zostaje wyłącznie w telefonie. Respire nie m
     <string name="nav_settings">Ustawienia</string>
     <string name="nav_label">Główna nawigacja</string>
     <string name="section_about">O aplikacji i podejściu</string>
-    <string name="suite_title">W tym samym duchu</string>
-    <string name="suite_subtitle">Wolne, w 100% działające offline aplikacje szanujące Twoją uwagę.</string>
     <string name="suite_commitment">100% offline • Bez trackerów, bez konta • Otwarty i audytowalny kod źródłowy</string>
-    <string name="app_lunaison_name">Lunaison</string>
-    <string name="app_lunaison_desc">Śledzenie cyklu menstruacyjnego i zdrowie hormonalne, bez konta i offline</string>
-    <string name="app_sommelle_name">Sommelle</string>
-    <string name="app_sommelle_desc">Wsparcie w przewlekłej bezsenności metodą CBT-I, bez konta i offline</string>
     <string name="notif_channel">Respire</string>
     <string name="notif_stopped_title">Respire jest wstrzymane</string>
     <string name="notif_stopped_text">Android wyłączył usługę Respire: przerwy już się nie wyświetlają. Dotknij, aby ją ponownie włączyć.</string>
