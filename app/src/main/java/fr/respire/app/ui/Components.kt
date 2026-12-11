@@ -24,7 +24,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -49,14 +48,14 @@ import androidx.compose.ui.unit.sp
 @Composable
 fun BreathingCircles(modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
     val transition = rememberInfiniteTransition(label = "respiration")
-    val s1 by transition.breath(0)
-    val s2 by transition.breath(400)
-    val s3 by transition.breath(800)
+    val s1 = transition.breath(0)
+    val s2 = transition.breath(400)
+    val s3 = transition.breath(800)
 
     Box(modifier, contentAlignment = Alignment.Center) {
-        Disc(1f, s1, Calme.Ring1)
-        Disc(0.714f, s2, Calme.Ring2)
-        Disc(0.4f, s3, Calme.Ring3)
+        Disc(1f, { s1.value }, Calme.Ring1)
+        Disc(0.714f, { s2.value }, Calme.Ring2)
+        Disc(0.4f, { s3.value }, Calme.Ring3)
         content()
     }
 }
@@ -79,14 +78,15 @@ private fun InfiniteTransition.breath(offsetMs: Int) = animateFloat(
 )
 
 @Composable
-private fun BoxScope.Disc(fraction: Float, scale: Float, color: Color) {
+private fun BoxScope.Disc(fraction: Float, scale: () -> Float, color: Color) {
     Box(
         Modifier
             .align(Alignment.Center)
             .fillMaxSize(fraction)
             .graphicsLayer {
-                scaleX = scale
-                scaleY = scale
+                val s = scale()
+                scaleX = s
+                scaleY = s
             }
             .background(color, CircleShape)
     )

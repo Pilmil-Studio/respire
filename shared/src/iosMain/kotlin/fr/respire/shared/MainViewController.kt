@@ -16,21 +16,22 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.ComposeUIViewController
-import kotlinx.coroutines.delay
 import platform.UIKit.UIViewController
 
 /** Point d'entrée iOS de Respire (cohérence cardiaque 4 s / 6 s ; bouclier Screen Time géré côté Swift). */
@@ -45,16 +46,16 @@ fun MainViewController(): UIViewController = ComposeUIViewController {
     var elapsedMs by remember { mutableLongStateOf(0L) }
     var reminderEnabled by remember { mutableStateOf(IosBreathingReminder.isEnabled()) }
     LaunchedEffect(Unit) {
+        val startNanos = withFrameNanos { it }
         while (true) {
-            delay(50L)
-            elapsedMs = (elapsedMs + 50L) % CoherenceTiming.CYCLE_MS
+            withFrameNanos { now ->
+                elapsedMs = ((now - startNanos) / 1_000_000L) % CoherenceTiming.CYCLE_MS
+            }
         }
     }
-    val snap = CoherenceTiming.snapshotAt(elapsedMs)
-    val scale = if (snap.phase == CoherenceTiming.Phase.INHALE) {
-        0.72f + 0.28f * snap.progress
-    } else {
-        1.0f - 0.28f * snap.progress
+    val phase by remember { derivedStateOf { CoherenceTiming.snapshotAt(elapsedMs).phase } }
+    val secondsRemaining by remember {
+        derivedStateOf { CoherenceTiming.snapshotAt(elapsedMs).secondsRemaining }
     }
 
     MaterialTheme {
@@ -74,12 +75,21 @@ fun MainViewController(): UIViewController = ComposeUIViewController {
                 Box(
                     modifier = Modifier
                         .size(180.dp)
-                        .scale(scale)
+                        .graphicsLayer {
+                            val snap = CoherenceTiming.snapshotAt(elapsedMs)
+                            val s = if (snap.phase == CoherenceTiming.Phase.INHALE) {
+                                0.72f + 0.28f * snap.progress
+                            } else {
+                                1.0f - 0.28f * snap.progress
+                            }
+                            scaleX = s
+                            scaleY = s
+                        }
                         .background(circleColor, CircleShape),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
-                        text = "${snap.secondsRemaining} s",
+                        text = "$secondsRemaining s",
                         color = Color.White,
                         fontSize = 32.sp,
                         fontWeight = FontWeight.Bold,
@@ -87,7 +97,7 @@ fun MainViewController(): UIViewController = ComposeUIViewController {
                 }
                 Spacer(Modifier.height(24.dp))
                 Text(
-                    text = if (snap.phase == CoherenceTiming.Phase.INHALE) "Inspirez doucement (4 s)" else "Expirez lentement (6 s)",
+                    text = if (phase == CoherenceTiming.Phase.INHALE) "Inspirez doucement (4 s)" else "Expirez lentement (6 s)",
                     color = subColor,
                     fontSize = 18.sp,
                     textAlign = TextAlign.Center,
