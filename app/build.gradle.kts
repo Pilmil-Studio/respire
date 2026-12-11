@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -6,18 +8,27 @@ plugins {
     id("app.cash.paparazzi")
 }
 
+// Version de référence (version.properties) ; la CI la remplace à partir de l'étiquette.
+val versionProps = Properties().apply { rootProject.file("version.properties").inputStream().use { load(it) } }
+
 android {
     namespace = "fr.respire.app"
     // 35 et non 36 : Paparazzi 1.3.5 ne sait pas lire les propriétés Build de la plateforme 36 (targetSdk reste 36).
     compileSdk = 35
+
+    // Pas de bloc de dépendances chiffré dans la signature de l'APK (illisible hors Google, refusé par F-Droid).
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
 
     defaultConfig {
         applicationId = "fr.respire.app"
         minSdk = 26
         targetSdk = 36
         // En publication, la CI calcule le numéro à partir de l'étiquette (v4.2.0 -> 40200).
-        versionCode = System.getenv("RESPIRE_VERSION_CODE")?.toIntOrNull() ?: 40600
-        versionName = System.getenv("RESPIRE_VERSION_NAME") ?: "4.6.0-dev"
+        versionCode = System.getenv("RESPIRE_VERSION_CODE")?.toIntOrNull() ?: versionProps.getProperty("versionCode").toInt()
+        versionName = System.getenv("RESPIRE_VERSION_NAME") ?: versionProps.getProperty("versionName")
         manifestPlaceholders["allowAutoBackup"] =
             providers.gradleProperty("pilmil.allowAutoBackup").getOrElse("false")
     }
@@ -67,13 +78,14 @@ android {
     }
 }
 
+// -Ppilmil.unsigned : APK release non signé, pour les compilations indépendantes (F-Droid).
 // Une variante release sans clé d'envoi échoue au lieu d'être signée avec la clé de test publique.
 // Les tests unitaires et les builds debug ne sont pas concernés.
 gradle.taskGraph.whenReady {
     val buildsRelease = allTasks.any { t ->
         t.project == project && Regex("^(assemble|bundle|package|sign|validateSigning).*Release$").matches(t.name)
     }
-    if (buildsRelease && project.extensions.getByType<com.android.build.api.dsl.ApplicationExtension>()
+    if (buildsRelease && !providers.gradleProperty("pilmil.unsigned").isPresent && project.extensions.getByType<com.android.build.api.dsl.ApplicationExtension>()
             .signingConfigs.findByName("release") == null) {
         throw GradleException(
             "Signature release impossible : clé d'envoi absente. Définir les variables d'environnement " +
