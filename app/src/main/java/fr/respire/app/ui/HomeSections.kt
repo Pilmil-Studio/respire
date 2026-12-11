@@ -81,6 +81,7 @@ internal fun AppsSection(
                 stringResource(R.string.apps_choose),
                 modifier = Modifier
                     .fillMaxWidth()
+                    .heightIn(min = 48.dp)
                     .clickable(role = Role.Button, onClick = onPickApps)
                     .padding(horizontal = 16.dp, vertical = 16.dp),
                 fontFamily = Nunito, fontWeight = FontWeight.Bold, fontSize = 15.sp, color = Calme.Sage,
@@ -129,6 +130,7 @@ internal fun ShortFormSection(
                 stringResource(R.string.diag_link),
                 modifier = Modifier
                     .fillMaxWidth()
+                    .heightIn(min = 48.dp)
                     .clickable(role = Role.Button, onClick = onShowDiag)
                     .padding(16.dp),
                 fontFamily = Nunito, fontWeight = FontWeight.Bold, fontSize = 14.sp, color = Calme.Sage,
@@ -241,6 +243,7 @@ internal fun TargetRow(stat: TargetStat, quota: Int, onClick: () -> Unit) {
 private fun RuleTile(rule: Rule, rules: Map<Rule, Int>, res: Resources, modifier: Modifier, onClick: (Rule) -> Unit) {
     Column(
         modifier
+            .heightIn(min = 48.dp)
             .clip(RoundedCornerShape(20.dp))
             .background(Calme.Card)
             .clickable(role = Role.Button) { onClick(rule) }
@@ -360,6 +363,7 @@ private fun CompanionAppRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .heightIn(min = 48.dp)
             .clip(RoundedCornerShape(12.dp))
             .clickable(role = Role.Button, onClick = onClick)
             .padding(vertical = 6.dp, horizontal = 4.dp),
@@ -428,10 +432,11 @@ internal fun AboutSection(
                 "pilmil.studio@proton.me",
                 modifier = Modifier
                     .fillMaxWidth()
+                    .heightIn(min = 48.dp)
                     .clickable(role = Role.Button) {
                         runCatching { uriHandler.openUri("mailto:pilmil.studio@proton.me?subject=Respire") }
                     }
-                    .padding(top = 6.dp),
+                    .padding(vertical = 12.dp),
                 fontFamily = Nunito,
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 13.sp,

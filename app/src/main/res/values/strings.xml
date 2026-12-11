@@ -202,4 +202,9 @@ What happens to it: it is used on your phone only, at the moment it is accessed.
     <string name="review_text">Free, open source and ad-free, Respire has no budget to get known. A short review on the Play Store helps others find it.</string>
     <string name="review_yes">Leave a review</string>
     <string name="review_no">No thanks</string>
+    <string name="stats_back_today">Today</string>
+    <plurals name="stats_weeks_ago">
+        <item quantity="one">%d WEEK AGO</item>
+        <item quantity="other">%d WEEKS AGO</item>
+    </plurals>
 </resources>

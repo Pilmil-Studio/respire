@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -93,17 +94,25 @@ internal fun StatsCard(ui: HomeUi) {
         ) {
             Text(
                 if (weekOffset == 0) stringResource(R.string.stats_today)
-                else "IL Y A $weekOffset SEMAINE${if (weekOffset > 1) "S" else ""}",
+                else pluralStringResource(R.plurals.stats_weeks_ago, weekOffset, weekOffset),
                 fontFamily = Nunito, fontWeight = FontWeight.Bold, fontSize = 13.sp,
                 letterSpacing = 0.8.sp, color = Calme.Muted,
             )
             if (weekOffset > 0) {
-                Text(
-                    "Aujourd'hui",
-                    fontFamily = Nunito, fontWeight = FontWeight.SemiBold, fontSize = 12.sp,
-                    color = Calme.Sage,
-                    modifier = Modifier.clickable { weekOffset = 0 }
-                )
+                Box(
+                    Modifier
+                        .heightIn(min = 48.dp)
+                        .clip(RoundedCornerShape(8.dp))
+                        .clickable(role = Role.Button) { weekOffset = 0 }
+                        .padding(horizontal = 8.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        stringResource(R.string.stats_back_today),
+                        fontFamily = Nunito, fontWeight = FontWeight.SemiBold, fontSize = 12.sp,
+                        color = Calme.Sage,
+                    )
+                }
             }
         }
         Row(
@@ -143,7 +152,7 @@ internal fun StatsCard(ui: HomeUi) {
             Modifier
                 .fillMaxWidth()
                 .padding(top = 16.dp)
-                .height(44.dp),
+                .height(48.dp),
             verticalAlignment = Alignment.Bottom,
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
@@ -206,10 +215,10 @@ internal fun StatsCard(ui: HomeUi) {
             "\n" + currentDays.joinToString("\n") { d ->
                 "${d.title} : ${d.giveUps.sum()} / ${d.attempts.sum()}"
             }
-        Text(
-            shareLabel,
-            modifier = Modifier
-                .padding(top = 8.dp)
+        Box(
+            Modifier
+                .padding(top = 4.dp)
+                .heightIn(min = 48.dp)
                 .clip(RoundedCornerShape(8.dp))
                 .clickable(role = Role.Button) {
                     val intent = Intent(Intent.ACTION_SEND).apply {
@@ -218,9 +227,14 @@ internal fun StatsCard(ui: HomeUi) {
                     }
                     context.startActivity(Intent.createChooser(intent, shareLabel))
                 }
-                .padding(vertical = 6.dp),
-            fontFamily = Nunito, fontWeight = FontWeight.Bold, fontSize = 13.sp, color = Calme.Sage,
-        )
+                .padding(horizontal = 4.dp),
+            contentAlignment = Alignment.CenterStart,
+        ) {
+            Text(
+                shareLabel,
+                fontFamily = Nunito, fontWeight = FontWeight.Bold, fontSize = 13.sp, color = Calme.Sage,
+            )
+        }
     }
 
     openDay?.let { i ->

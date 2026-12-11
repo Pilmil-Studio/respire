@@ -165,10 +165,12 @@ fun PauseScreen(
                         val chosen = selectedReason == idx
                         Box(
                             Modifier
+                                .heightIn(min = 48.dp)
                                 .clip(RoundedCornerShape(50))
                                 .background(if (chosen) Calme.SageTint else Calme.Chip)
                                 .clickable(role = Role.RadioButton) { selectedReason = if (chosen) null else idx }
-                                .padding(horizontal = 12.dp, vertical = 6.dp),
+                                .padding(horizontal = 14.dp, vertical = 8.dp),
+                            contentAlignment = Alignment.Center,
                         ) {
                             Text(
                                 stringResource(resId),
@@ -195,7 +197,7 @@ fun PauseScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(top = 8.dp)
-                        .height(48.dp),
+                        .heightIn(min = 48.dp),
                 ) {
                     Text(
                         if (remaining > 0) stringResource(R.string.pause_wait, verb, remaining) else verb,

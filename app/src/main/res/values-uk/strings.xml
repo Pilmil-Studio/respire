@@ -205,4 +205,11 @@
     <string name="review_text">Безкоштовний, відкритий і без реклами, Respire не має бюджету на просування. Короткий відгук у Play Store допоможе іншим його знайти.</string>
     <string name="review_yes">Залишити відгук</string>
     <string name="review_no">Ні, дякую</string>
+    <string name="stats_back_today">Сьогодні</string>
+    <plurals name="stats_weeks_ago">
+        <item quantity="one">%d ТИЖДЕНЬ ТОМУ</item>
+        <item quantity="few">%d ТИЖНІ ТОМУ</item>
+        <item quantity="many">%d ТИЖНІВ ТОМУ</item>
+        <item quantity="other">%d ТИЖНЯ ТОМУ</item>
+    </plurals>
 </resources>

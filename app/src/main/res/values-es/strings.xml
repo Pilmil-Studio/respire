@@ -200,4 +200,9 @@ Qué hace con ello: se usa solo en tu teléfono, en el momento en que se lee. No
     <string name="review_text">Gratuita, libre y sin anuncios, Respire no tiene presupuesto para darse a conocer. Una breve opinión en Google Play ayuda a otras personas a encontrarla.</string>
     <string name="review_yes">Dejar una opinión</string>
     <string name="review_no">No, gracias</string>
+    <string name="stats_back_today">Hoy</string>
+    <plurals name="stats_weeks_ago">
+        <item quantity="one">HACE %d SEMANA</item>
+        <item quantity="other">HACE %d SEMANAS</item>
+    </plurals>
 </resources>

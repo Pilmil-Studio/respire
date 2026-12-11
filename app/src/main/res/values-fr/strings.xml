@@ -200,4 +200,9 @@ Ce qu’elle en fait : ces informations sont utilisées sur ton téléphone uniq
     <string name="review_text">Gratuite, libre et sans pub, Respire n’a aucun budget pour se faire connaître. Un petit avis sur le Play Store aide d’autres personnes à la trouver.</string>
     <string name="review_yes">Laisser un avis</string>
     <string name="review_no">Non merci</string>
+    <string name="stats_back_today">Aujourd’hui</string>
+    <plurals name="stats_weeks_ago">
+        <item quantity="one">IL Y A %d SEMAINE</item>
+        <item quantity="other">IL Y A %d SEMAINES</item>
+    </plurals>
 </resources>

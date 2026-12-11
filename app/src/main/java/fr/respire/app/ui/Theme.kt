@@ -1,6 +1,8 @@
 package fr.respire.app.ui
 
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
@@ -17,7 +19,7 @@ object Calme {
     val Divider = Color(0xFFE5E7DF)
     val Ink = Color(0xFF26332C)
     val InkSoft = Color(0xFF3E4C44)
-    val Muted = Color(0xFF5D6B63)
+    val Muted = Color(0xFF56645C)
     val Sage = Color(0xFF4E7363)
     val SageDark = Color(0xFF3A584B)
     val SageTint = Color(0xFFDCE6DC)
@@ -39,7 +41,7 @@ val Nunito = FontFamily(
     Font(R.font.nunito_bold, FontWeight.Bold),
 )
 
-private val scheme = lightColorScheme(
+private val lightScheme = lightColorScheme(
     primary = Calme.Sage,
     onPrimary = Color.White,
     primaryContainer = Calme.SageTint,
@@ -55,7 +57,26 @@ private val scheme = lightColorScheme(
     outline = Calme.Muted,
 )
 
+private val darkScheme = darkColorScheme(
+    primary = Color(0xFF3E7B5E),
+    onPrimary = Color(0xFFE6EFEA),
+    primaryContainer = Color(0xFF233A2E),
+    onPrimaryContainer = Color(0xFFE6EFEA),
+    secondary = Color(0xFFA9C3B5),
+    background = Color(0xFF0E1612),
+    onBackground = Color(0xFFE6EFEA),
+    surface = Color(0xFF16211B),
+    onSurface = Color(0xFFE6EFEA),
+    surfaceVariant = Color(0xFF1F2D25),
+    onSurfaceVariant = Color(0xFFA9C3B5),
+    surfaceContainerHigh = Color(0xFF16211B),
+    outline = Color(0xFF7B9386),
+)
+
 @Composable
-fun RespireTheme(content: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = scheme, content = content)
+fun RespireTheme(
+    darkTheme: Boolean = isSystemInDarkTheme(),
+    content: @Composable () -> Unit,
+) {
+    MaterialTheme(colorScheme = if (darkTheme) darkScheme else lightScheme, content = content)
 }
