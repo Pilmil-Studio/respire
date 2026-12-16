@@ -21,7 +21,7 @@ import org.junit.Test
  * d'accessibilité qui surveille les applis et l'écran de pause tel qu'il s'affiche par-dessus une autre appli
  * (PauseActivity) ; l'écran de pause est rendu ici par son composable seul.
  */
-abstract class ScreensBase(locale: String, private val darkTheme: Boolean = false, echantillon: () -> SampleBase) {
+abstract class ScreensBase(locale: String, echantillon: () -> SampleBase, private val darkTheme: Boolean = false) {
 
     // Paresseux : les bitmaps de Sample exigent l'environnement Android de Paparazzi, pas encore prêt à la construction.
     private val Sample by lazy(echantillon)
