@@ -15,10 +15,8 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.getValue
@@ -46,7 +44,6 @@ import fr.respire.app.ui.Rule
 import fr.respire.app.ui.ShortKind
 import fr.respire.app.ui.TargetStat
 import fr.respire.app.ui.ThemeMode
-import fr.respire.app.ui.ThemeMode
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -58,7 +55,6 @@ class MainActivity : ComponentActivity() {
     private var home by mutableStateOf<HomeUi?>(null)
     private var allApps by mutableStateOf<List<AppItem>>(emptyList())
     private var selected by mutableStateOf<Set<String>>(emptySet())
-    private var themeMode by mutableStateOf(ThemeMode.SYSTEM)
     private var themeMode by mutableStateOf(ThemeMode.SYSTEM)
 
     /** Vrai entre le départ vers les réglages d'accessibilité et le retour dans l'appli. */
