@@ -2,6 +2,7 @@ package fr.respire.app
 
 import android.content.Context
 import android.content.SharedPreferences
+import fr.respire.app.ui.ThemeMode
 import java.util.Calendar
 
 /**
@@ -48,6 +49,11 @@ class Prefs(context: Context) {
     var blockShorts: Boolean
         get() = sp.getBoolean(K_SHORTS, false)
         set(v) = sp.edit().putBoolean(K_SHORTS, v).apply()
+
+    /** Apparence : thème clair, sombre ou suivi du système. */
+    var themeMode: ThemeMode
+        get() = ThemeMode.fromKey(sp.getString(K_THEME, null))
+        set(v) = sp.edit().putString(K_THEME, v.key).apply()
 
     /** Masquer les Reels de Facebook (en test). */
     var blockFacebookReels: Boolean
@@ -388,6 +394,7 @@ class Prefs(context: Context) {
         private const val K_STEP = "step_delay"
         private const val K_SESSION = "session_minutes"
         private const val K_QUOTA = "daily_quota"
+        private const val K_THEME = "theme_mode"
         private const val K_REELS = "block_reels"
         private const val K_SHORTS = "block_shorts"
         const val K_FB_REELS = "block_fb_reels"

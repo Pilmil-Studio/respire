@@ -205,4 +205,8 @@
     <string name="review_text">Безкоштовний, відкритий і без реклами, Respire не має бюджету на просування. Короткий відгук у Play Store допоможе іншим його знайти.</string>
     <string name="review_yes">Залишити відгук</string>
     <string name="review_no">Ні, дякую</string>
+    <string name="section_appearance">Вигляд</string>
+    <string name="theme_system">Системна</string>
+    <string name="theme_light">Світла</string>
+    <string name="theme_dark">Темна</string>
 </resources>

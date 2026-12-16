@@ -76,6 +76,7 @@ data class HomeUi(
     val canNotify: Boolean = true,
     /** Une fois, après une semaine où les pauses ont vraiment servi. */
     val showReviewPrompt: Boolean = false,
+    val themeMode: ThemeMode = ThemeMode.SYSTEM,
 )
 
 enum class ShortKind { REELS, SHORTS, FACEBOOK }
@@ -102,6 +103,7 @@ fun HomeScreen(
     onDismissReview: () -> Unit = {},
     onReplayOnboarding: () -> Unit = {},
     onOpenAppInfo: () -> Unit = {},
+    onSetThemeMode: (ThemeMode) -> Unit = {},
     /** Onglet affiché à l'ouverture (les captures d'écran en ouvrent un autre que le premier). */
     initialTab: RespireTab = RespireTab.APPS,
 ) {
@@ -213,6 +215,10 @@ fun HomeScreen(
                             onEditRule = { editing = it },
                             onOpenWhy = { onOpenLink(whyUrl) },
                         )
+                    }
+
+                    item {
+                        AppearanceSection(themeMode = ui.themeMode, onSetThemeMode = onSetThemeMode)
                     }
 
                     item {

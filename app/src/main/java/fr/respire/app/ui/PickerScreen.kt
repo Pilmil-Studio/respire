@@ -185,7 +185,7 @@ private fun AppRow(app: AppItem, checked: Boolean, onClick: () -> Unit) {
             checked = checked,
             onCheckedChange = null,
             colors = SwitchDefaults.colors(
-                checkedThumbColor = Color.White,
+                checkedThumbColor = Calme.OnSage,
                 checkedTrackColor = Calme.Sage,
                 uncheckedThumbColor = Calme.Muted,
                 uncheckedTrackColor = Calme.Chip,

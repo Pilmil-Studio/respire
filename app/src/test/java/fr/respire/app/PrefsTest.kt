@@ -8,6 +8,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import fr.respire.app.ui.ThemeMode
 import org.junit.Before
 import org.junit.Test
 import java.util.Calendar
@@ -267,6 +268,22 @@ class PrefsTest {
         prefs.clearLearnedShortIds()
         assertFalse(sp.contains("learned_yt"))
         assertTrue(sp.contains("keep_me"))
+    }
+
+    @Test
+    fun themeModeDefaultsToSystemAndPersists() {
+        assertEquals(ThemeMode.SYSTEM, prefs.themeMode)
+        prefs.themeMode = ThemeMode.DARK
+        assertEquals(ThemeMode.DARK, prefs.themeMode)
+        prefs.themeMode = ThemeMode.LIGHT
+        assertEquals(ThemeMode.LIGHT, prefs.themeMode)
+
+        assertEquals(ThemeMode.SYSTEM, ThemeMode.fromKey(null))
+        assertEquals(ThemeMode.SYSTEM, ThemeMode.fromKey("unknown"))
+        assertTrue(ThemeMode.DARK.isDark(systemDark = false))
+        assertFalse(ThemeMode.LIGHT.isDark(systemDark = true))
+        assertTrue(ThemeMode.SYSTEM.isDark(systemDark = true))
+        assertFalse(ThemeMode.SYSTEM.isDark(systemDark = false))
     }
 
     private class FakeContext(private val prefs: SharedPreferences) : ContextWrapper(null) {

@@ -14,8 +14,12 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -41,6 +45,8 @@ import fr.respire.app.ui.RiskUi
 import fr.respire.app.ui.Rule
 import fr.respire.app.ui.ShortKind
 import fr.respire.app.ui.TargetStat
+import fr.respire.app.ui.ThemeMode
+import fr.respire.app.ui.ThemeMode
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -52,6 +58,8 @@ class MainActivity : ComponentActivity() {
     private var home by mutableStateOf<HomeUi?>(null)
     private var allApps by mutableStateOf<List<AppItem>>(emptyList())
     private var selected by mutableStateOf<Set<String>>(emptySet())
+    private var themeMode by mutableStateOf(ThemeMode.SYSTEM)
+    private var themeMode by mutableStateOf(ThemeMode.SYSTEM)
 
     /** Vrai entre le départ vers les réglages d'accessibilité et le retour dans l'appli. */
     private var settingsLaunched = false
@@ -70,11 +78,19 @@ class MainActivity : ComponentActivity() {
         prefs = Prefs(this)
         prefs.pruneOldDays()
         selected = prefs.targets
+        themeMode = prefs.themeMode
         loadApps()
         CheckInWorker.schedule(this)
 
         setContent {
-            RespireTheme {
+            val isDark = themeMode.isDark(isSystemInDarkTheme())
+            SideEffect {
+                enableEdgeToEdge(
+                    statusBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { isDark },
+                    navigationBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { isDark },
+                )
+            }
+            RespireTheme(darkTheme = isDark) {
                 var picking by rememberSaveable { mutableStateOf(false) }
                 var disclosing by rememberSaveable { mutableStateOf(false) }
                 var onboarding by rememberSaveable {
@@ -168,6 +184,7 @@ class MainActivity : ComponentActivity() {
                             onboarding = true
                         },
                         onOpenAppInfo = ::openAppInfo,
+                        onSetThemeMode = ::setThemeMode,
                     )
                     else -> Box(Modifier.fillMaxSize().background(Calme.Ground))
                 }
@@ -280,6 +297,7 @@ class MainActivity : ComponentActivity() {
             suggestions = Suggestions.pick(byPkg.keys, selected).mapNotNull { byPkg[it] },
             canNotify = CheckInWorker.canNotify(this),
             showReviewPrompt = !prefs.reviewPromptDone && prefs.giveUpsLastWeek(count = 7).sum() >= REVIEW_AFTER_GIVE_UPS,
+            themeMode = themeMode,
         )
     }
 
@@ -317,6 +335,12 @@ class MainActivity : ComponentActivity() {
             ShortKind.SHORTS -> prefs.blockShorts = on
             ShortKind.FACEBOOK -> prefs.blockFacebookReels = on
         }
+        refresh()
+    }
+
+    private fun setThemeMode(mode: ThemeMode) {
+        prefs.themeMode = mode
+        themeMode = mode
         refresh()
     }
 

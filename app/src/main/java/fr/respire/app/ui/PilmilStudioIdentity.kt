@@ -87,7 +87,7 @@ internal fun PilmilLegalBlock(modifier: Modifier = Modifier) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            PilmilStudioMark(size = 40.dp)
+            PilmilStudioMark(size = 40.dp, darkTheme = Calme.isDark)
             Column {
                 Text(
                     text = "Pilmil Studio · Mentions légales",

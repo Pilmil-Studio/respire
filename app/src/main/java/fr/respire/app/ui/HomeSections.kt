@@ -19,6 +19,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -31,7 +33,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
@@ -180,7 +181,7 @@ internal fun ShortRow(title: String, checked: Boolean, onChange: (Boolean) -> Un
             checked = checked,
             onCheckedChange = null,
             colors = SwitchDefaults.colors(
-                checkedThumbColor = Color.White,
+                checkedThumbColor = Calme.OnSage,
                 checkedTrackColor = Calme.Sage,
                 uncheckedThumbColor = Calme.Muted,
                 uncheckedTrackColor = Calme.Chip,
@@ -382,6 +383,55 @@ private fun CompanionAppRow(
     }
 }
 
+/** Choix du thème (Système, Clair, Sombre). */
+@Composable
+internal fun AppearanceSection(
+    themeMode: ThemeMode,
+    onSetThemeMode: (ThemeMode) -> Unit,
+) {
+    val options = listOf(
+        ThemeMode.SYSTEM to stringResource(R.string.theme_system),
+        ThemeMode.LIGHT to stringResource(R.string.theme_light),
+        ThemeMode.DARK to stringResource(R.string.theme_dark),
+    )
+    Column {
+        SectionTitle(stringResource(R.string.section_appearance))
+        CalmeCard(radius = 24.dp, padding = 16.dp) {
+            Row(
+                modifier = Modifier.fillMaxWidth().selectableGroup(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                options.forEach { (mode, label) ->
+                    val selected = themeMode == mode
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .heightIn(min = 48.dp)
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(if (selected) Calme.SageTint else Calme.Chip)
+                            .selectable(
+                                selected = selected,
+                                role = Role.RadioButton,
+                                onClick = { onSetThemeMode(mode) },
+                            )
+                            .padding(horizontal = 8.dp, vertical = 12.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            text = label,
+                            fontFamily = Nunito,
+                            fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
+                            fontSize = 14.sp,
+                            color = if (selected) Calme.SageDark else Calme.InkSoft,
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
 /** Section « À propos & Démarche » avec version, engagement éthique et liens utiles. */
 @Composable
 internal fun AboutSection(
@@ -564,7 +614,7 @@ private fun StepLine(text: String, done: Boolean) {
             contentAlignment = Alignment.Center,
         ) {
             // Glyphe décoratif : l'état « fait » est déjà annoncé par la ligne.
-            if (done) Text("✓", modifier = Modifier.clearAndSetSemantics {}, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+            if (done) Text("✓", modifier = Modifier.clearAndSetSemantics {}, color = Calme.OnSage, fontWeight = FontWeight.Bold, fontSize = 14.sp)
         }
         Spacer(Modifier.size(10.dp))
         Text(

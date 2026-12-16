@@ -16,12 +16,12 @@ import org.junit.Test
 /**
  * Une capture par écran, sans téléphone ni émulateur. Les images sortent dans
  * app/src/test/snapshots/images ; tools/screenshots.sh les copie vers docs/marketing/captures.
- * L'appli n'a qu'un thème (clair « Calme ») : pas de variante sombre.
+ * L'appli suit le thème clair ou sombre (« Calme »).
  * Non rendus : les boîtes de dialogue (fenêtres séparées, que Paparazzi ne capture pas), le service
  * d'accessibilité qui surveille les applis et l'écran de pause tel qu'il s'affiche par-dessus une autre appli
  * (PauseActivity) ; l'écran de pause est rendu ici par son composable seul.
  */
-abstract class ScreensBase(locale: String, echantillon: () -> SampleBase) {
+abstract class ScreensBase(locale: String, private val darkTheme: Boolean = false, echantillon: () -> SampleBase) {
 
     // Paresseux : les bitmaps de Sample exigent l'environnement Android de Paparazzi, pas encore prêt à la construction.
     private val Sample by lazy(echantillon)
@@ -34,7 +34,7 @@ abstract class ScreensBase(locale: String, echantillon: () -> SampleBase) {
     )
 
     private fun shot(name: String, content: @Composable () -> Unit) {
-        paparazzi.snapshot(name) { RespireTheme { content() } }
+        paparazzi.snapshot(name) { RespireTheme(darkTheme = darkTheme) { content() } }
     }
 
     @Composable

@@ -107,7 +107,7 @@ fun PillButton(
         shape = RoundedCornerShape(50),
         colors = ButtonDefaults.buttonColors(
             containerColor = Calme.Sage,
-            contentColor = Color.White,
+            contentColor = Calme.OnSage,
             disabledContainerColor = Calme.Chip,
             disabledContentColor = Calme.Muted,
         ),
