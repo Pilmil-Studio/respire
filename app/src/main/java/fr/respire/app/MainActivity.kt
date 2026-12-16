@@ -180,7 +180,7 @@ class MainActivity : ComponentActivity() {
                             onboarding = true
                         },
                         onOpenAppInfo = ::openAppInfo,
-                        onSetThemeMode = ::setThemeMode,
+                        onSetThemeMode = ::saveThemeMode,
                     )
                     else -> Box(Modifier.fillMaxSize().background(Calme.Ground))
                 }
@@ -334,7 +334,7 @@ class MainActivity : ComponentActivity() {
         refresh()
     }
 
-    private fun setThemeMode(mode: ThemeMode) {
+    private fun saveThemeMode(mode: ThemeMode) {
         prefs.themeMode = mode
         themeMode = mode
         refresh()
