@@ -7,7 +7,11 @@
     <string name="pause_hint_breathe">Breathe in as the circle grows, out as it shrinks.</string>
     <string name="pause_hint_ready">If it’s really useful, go ahead.</string>
     <string name="pause_title_blocked">Daily limit reached.</string>
-    <string name="pause_title_session">That’s %1$d min.\nStill going?</string>
+    <string name="pause_title_session">Still going?</string>
+    <plurals name="pause_usage">
+        <item quantity="one">%1$d min in the app · %2$d open or resume</item>
+        <item quantity="other">%1$d min in the app · %2$d opens or resumes</item>
+    </plurals>
     <string name="pause_title_open">Why are you opening it now?</string>
     <string name="pause_opens_quota">Opens today: %1$d / %2$d</string>
     <string name="pause_opens">Opens today: %1$d</string>
@@ -52,7 +56,7 @@
     <string name="rule_step_title">Increase</string>
     <string name="rule_step_help">Seconds added for each new attempt within the hour.</string>
     <string name="rule_session_title">Session</string>
-    <string name="rule_session_help">After this time, the pause comes back even if you’re still in the app.</string>
+    <string name="rule_session_help">The pause returns after this much time in the app. If you come back within a minute, your remaining time resumes.</string>
     <string name="rule_quota_title">Limit</string>
     <string name="rule_quota_help">Opens (and extensions) allowed per app per day. Beyond that, the app is blocked until tomorrow.</string>
     <string name="fmt_seconds" translatable="false">%1$d s</string>

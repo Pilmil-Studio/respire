@@ -6,7 +6,12 @@
     <string name="pause_hint_breathe">Inspire quand le cercle grandit, expire quand il rétrécit.</string>
     <string name="pause_hint_ready">Si c’est vraiment utile, tu peux y aller.</string>
     <string name="pause_title_blocked">Quota du jour atteint.</string>
-    <string name="pause_title_session">Ça fait %1$d min.\nTu continues vraiment ?</string>
+    <string name="pause_title_session">Tu continues vraiment ?</string>
+    <plurals name="pause_usage">
+        <item quantity="one">%1$d min sur l’appli · %2$d ouverture ou reprise</item>
+        <item quantity="many">%1$d min sur l’appli · %2$d ouvertures ou reprises</item>
+        <item quantity="other">%1$d min sur l’appli · %2$d ouvertures ou reprises</item>
+    </plurals>
     <string name="pause_title_open">Pourquoi tu l’ouvres maintenant ?</string>
     <string name="pause_opens_quota">Ouvertures aujourd’hui : %1$d / %2$d</string>
     <string name="pause_opens">Ouvertures aujourd’hui : %1$d</string>
@@ -51,7 +56,7 @@
     <string name="rule_step_title">Allongement</string>
     <string name="rule_step_help">Secondes ajoutées à chaque nouvelle tentative dans l’heure.</string>
     <string name="rule_session_title">Session</string>
-    <string name="rule_session_help">Au bout de cette durée, la pause revient même si tu es encore dans l’appli.</string>
+    <string name="rule_session_help">La pause revient après cette durée passée dans l’appli. Si tu reviens avant une minute, tu retrouves le temps restant.</string>
     <string name="rule_quota_title">Quota</string>
     <string name="rule_quota_help">Ouvertures (et prolongations) autorisées par appli et par jour. Au-delà, l’appli est bloquée jusqu’au lendemain.</string>
     <string name="fmt_minutes">%1$d min</string>

@@ -34,6 +34,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import fr.respire.app.R
@@ -49,7 +50,8 @@ data class PauseUi(
     val blocked: Boolean,
     val opensToday: Int,
     val quota: Int,
-    val sessionMinutes: Int,
+    val usageMinutes: Long = 0L,
+    val usageOpens: Int = 0,
     /** Bloqué par les heures à risque (et non par le quota du jour). */
     val riskBlocked: Boolean = false,
     val riskEnd: String = "",
@@ -122,7 +124,7 @@ fun PauseScreen(
                 text = when {
                     ui.riskBlocked -> stringResource(R.string.pause_title_risk, ui.riskEnd)
                     ui.blocked -> stringResource(R.string.pause_title_blocked)
-                    ui.sessionEnd -> stringResource(R.string.pause_title_session, ui.sessionMinutes)
+                    ui.sessionEnd -> stringResource(R.string.pause_title_session)
                     else -> stringResource(R.string.pause_title_open)
                 },
                 modifier = Modifier.padding(top = 32.dp),
@@ -133,6 +135,17 @@ fun PauseScreen(
                 color = Calme.Ink,
                 textAlign = TextAlign.Center,
             )
+
+            if (ui.sessionEnd && ui.usageOpens > 0) {
+                Text(
+                    text = pluralStringResource(R.plurals.pause_usage, ui.usageOpens, ui.usageMinutes, ui.usageOpens),
+                    modifier = Modifier.padding(top = 12.dp),
+                    fontFamily = Nunito,
+                    fontSize = 15.sp,
+                    color = Calme.Ink,
+                    textAlign = TextAlign.Center,
+                )
+            }
 
             Text(
                 text = if (ui.riskOpens != null) {
