@@ -141,8 +141,37 @@ class Prefs(context: Context) {
 
     fun allowedUntil(pkg: String): Long = sp.getLong("allow_$pkg", 0L)
 
-    fun allow(pkg: String, until: Long) {
-        sp.edit().putLong("allow_$pkg", until).apply()
+    internal fun allow(
+        pkg: String,
+        until: Long,
+        durationMs: Long = 0L,
+        previous: UsageSessions.Summary = UsageSessions.Summary(),
+    ) {
+        sp.edit()
+            .putLong("allow_$pkg", until)
+            .putLong("usage_duration_$pkg", durationMs)
+            .putLong("usage_used_$pkg", previous.usedMs)
+            .putInt("usage_opens_$pkg", previous.opens)
+            .apply()
+    }
+
+    /** Transmet l'autorisation de l'activité au service lors du retour au premier plan. */
+    internal fun takeAllowance(pkg: String, now: Long): UsageSessions.Grant? {
+        val until = allowedUntil(pkg)
+        if (until == 0L) return null
+        val duration = sp.getLong("usage_duration_$pkg", 0L)
+        val previous = UsageSessions.Summary(
+            usedMs = sp.getLong("usage_used_$pkg", 0L),
+            opens = sp.getInt("usage_opens_$pkg", 0),
+        )
+        sp.edit()
+            .remove("allow_$pkg")
+            .remove("usage_duration_$pkg")
+            .remove("usage_used_$pkg")
+            .remove("usage_opens_$pkg")
+            .apply()
+        if (until <= now) return null
+        return UsageSessions.Grant(duration.takeIf { it > 0L } ?: (until - now), previous)
     }
 
     // ---- Journaux (horodatages des dernières 24 h) --------------------------

@@ -31,6 +31,7 @@ class PauseActivity : ComponentActivity() {
     private var pkg: String = ""
     private var decided = false
     private var blocked = false
+    private var usage = UsageSessions.Summary()
 
     private val remaining = mutableIntStateOf(0)
     private val handler = Handler(Looper.getMainLooper())
@@ -57,6 +58,10 @@ class PauseActivity : ComponentActivity() {
         }
         pkg = target
         val mode = intent.getStringExtra(EXTRA_MODE) ?: MODE_OPEN
+        usage = UsageSessions.Summary(
+            usedMs = intent.getLongExtra(EXTRA_USED_MS, 0L),
+            opens = intent.getIntExtra(EXTRA_OPENS, 0),
+        )
         prefs = Prefs(this)
 
         var label = pkg
@@ -86,7 +91,8 @@ class PauseActivity : ComponentActivity() {
             blocked = blocked,
             opensToday = prefs.opensToday(pkg),
             quota = prefs.dailyQuota,
-            sessionMinutes = prefs.sessionMinutes,
+            usageMinutes = usage.usedMs / 60_000L,
+            usageOpens = usage.opens,
             riskBlocked = reason == Prefs.Block.RISK,
             riskEnd = hourLabel(prefs.riskEnd),
             riskOpens = riskStart?.let { prefs.opensSince(pkg, it) },
@@ -163,7 +169,8 @@ class PauseActivity : ComponentActivity() {
         decided = true
         val now = System.currentTimeMillis()
         prefs.recordOpen(pkg, now)
-        prefs.allow(pkg, now + prefs.sessionMinutes * 60_000L)
+        val duration = prefs.sessionMinutes * 60_000L
+        prefs.allow(pkg, now + duration, duration, usage)
         RespireWidget.refreshAll(this)
         packageManager.getLaunchIntentForPackage(pkg)?.let { launch ->
             launch.addFlags(
@@ -177,6 +184,8 @@ class PauseActivity : ComponentActivity() {
     companion object {
         const val EXTRA_PKG = "pkg"
         const val EXTRA_MODE = "mode"
+        const val EXTRA_USED_MS = "used_ms"
+        const val EXTRA_OPENS = "opens"
         const val MODE_OPEN = "open"
         const val MODE_SESSION_END = "session_end"
 

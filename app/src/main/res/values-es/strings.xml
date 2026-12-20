@@ -6,7 +6,12 @@
     <string name="pause_hint_breathe">Inspira cuando el círculo crece, espira cuando se encoge.</string>
     <string name="pause_hint_ready">Si de verdad es útil, adelante.</string>
     <string name="pause_title_blocked">Límite diario alcanzado.</string>
-    <string name="pause_title_session">Llevas %1$d min.\n¿De verdad sigues?</string>
+    <string name="pause_title_session">¿De verdad sigues?</string>
+    <plurals name="pause_usage">
+        <item quantity="one">%1$d min en la app · %2$d apertura o reanudación</item>
+        <item quantity="many">%1$d min en la app · %2$d aperturas o reanudaciones</item>
+        <item quantity="other">%1$d min en la app · %2$d aperturas o reanudaciones</item>
+    </plurals>
     <string name="pause_title_open">¿Por qué la abres ahora?</string>
     <string name="pause_opens_quota">Aperturas hoy: %1$d / %2$d</string>
     <string name="pause_opens">Aperturas hoy: %1$d</string>
@@ -51,7 +56,7 @@
     <string name="rule_step_title">Incremento</string>
     <string name="rule_step_help">Segundos añadidos con cada nuevo intento en la misma hora.</string>
     <string name="rule_session_title">Sesión</string>
-    <string name="rule_session_help">Pasado este tiempo, la pausa vuelve aunque sigas en la app.</string>
+    <string name="rule_session_help">La pausa vuelve tras este tiempo de uso. Si vuelves antes de que pase un minuto, recuperas el tiempo restante.</string>
     <string name="rule_quota_title">Límite</string>
     <string name="rule_quota_help">Aperturas (y prórrogas) permitidas por app y día. Después, la app queda bloqueada hasta mañana.</string>
     <string name="fmt_minutes">%1$d min</string>
