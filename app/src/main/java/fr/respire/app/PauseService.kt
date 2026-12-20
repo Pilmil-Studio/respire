@@ -7,6 +7,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.SharedPreferences
+import android.os.Build
 import android.os.Handler
 import android.os.HandlerThread
 import android.os.Looper
@@ -42,14 +43,15 @@ class PauseService : AccessibilityService() {
 
     private var screenReceiverRegistered = false
     private var screenSuspended = false
+    private val screenResumeCheck = Runnable { resumeAfterUnlock() }
     private val screenReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
+            handler.removeCallbacks(screenResumeCheck)
             if (intent.action == Intent.ACTION_SCREEN_OFF) {
                 screenSuspended = true
                 stopCounting()
             } else if (screenSuspended && canCount()) {
-                screenSuspended = false
-                lastPkg?.let { onForeground(it, countOpening = false) }
+                handler.postDelayed(screenResumeCheck, SCREEN_RESUME_MS)
             }
         }
     }
@@ -203,14 +205,32 @@ class PauseService : AccessibilityService() {
             }
         }
         if (event.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return
-        if (pkg in ignored || !canCount()) return
+        if (canCount()) onWindowForeground(pkg)
+    }
+
+    private fun onWindowForeground(pkg: String) {
+        if (pkg in ignored) return
         // L'appli ciblée qui finit de se charger derrière notre écran de pause : on ignore.
         if (PauseActivity.showingFor == pkg) return
         if (pkg == lastPkg && !screenSuspended) return
         val countOpening = pkg != lastPkg
+        handler.removeCallbacks(screenResumeCheck)
         screenSuspended = false
         lastPkg = pkg
         onForeground(pkg, countOpening)
+    }
+
+    private fun resumeAfterUnlock() {
+        if (!screenSuspended || !canCount()) return
+        // Une notification peut ouvrir une autre appli au déverrouillage.
+        val root = rootInActiveWindow ?: return
+        val pkg = try {
+            root.packageName?.toString()
+        } finally {
+            @Suppress("DEPRECATION")
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) root.recycle()
+        }
+        pkg?.let(::onWindowForeground)
     }
 
     private fun canCount(): Boolean =
@@ -282,5 +302,6 @@ class PauseService : AccessibilityService() {
     companion object {
         private const val DEBOUNCE_MS = 1500L
         private const val SHORT_CHECK_MS = 120L
+        private const val SCREEN_RESUME_MS = 250L
     }
 }
