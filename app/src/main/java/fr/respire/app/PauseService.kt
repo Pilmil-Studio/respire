@@ -31,6 +31,7 @@ import androidx.core.content.ContextCompat
  */
 class PauseService : AccessibilityService() {
 
+    private val connectionToken = Any()
     private lateinit var prefs: Prefs
     private val handler = Handler(Looper.getMainLooper())
 
@@ -76,6 +77,8 @@ class PauseService : AccessibilityService() {
         }
         // La version 3.3 mémorisait des identifiants trop larges : on les efface.
         prefs.clearLearnedShortIds()
+        prefs.serviceSeenOn = true
+        connection.connect(connectionToken)
     }
 
     // Référence forte : SharedPreferences ne garde que des références faibles à ses écouteurs.
@@ -290,7 +293,13 @@ class PauseService : AccessibilityService() {
 
     override fun onInterrupt() = Unit
 
+    override fun onUnbind(intent: Intent?): Boolean {
+        connection.disconnect(connectionToken)
+        return super.onUnbind(intent)
+    }
+
     override fun onDestroy() {
+        connection.disconnect(connectionToken)
         prefs.unregisterShortFilterListener(shortFilterListener)
         if (screenReceiverRegistered) unregisterReceiver(screenReceiver)
         handler.removeCallbacksAndMessages(null)
@@ -300,6 +309,7 @@ class PauseService : AccessibilityService() {
     }
 
     companion object {
+        internal val connection = PauseConnection()
         private const val DEBOUNCE_MS = 1500L
         private const val SHORT_CHECK_MS = 120L
         private const val SCREEN_RESUME_MS = 250L

@@ -72,6 +72,11 @@ class MainActivity : ComponentActivity() {
         selected = prefs.targets
         loadApps()
         CheckInWorker.schedule(this)
+        lifecycleScope.launch {
+            PauseService.connection.changes.collect {
+                home = home?.copy(serviceStatus = serviceStatus())
+            }
+        }
 
         setContent {
             RespireTheme {
@@ -121,7 +126,7 @@ class MainActivity : ComponentActivity() {
                     ui != null && onboarding -> OnboardingScreen(
                         step = step,
                         ui = ui,
-                        activation = Onboarding.activationStatus(ui.serviceOn, returnedFromSettings),
+                        activation = Onboarding.activationStatus(ui.serviceStatus, returnedFromSettings),
                         showRestrictedHelp = Onboarding.needsRestrictedHelp(Build.VERSION.SDK_INT),
                         onAddApp = { pkg -> setTarget(pkg, true) },
                         onPickApps = { picking = true },
@@ -216,6 +221,8 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    private fun serviceStatus() = PauseService.connection.status(serviceEnabled())
+
     private fun serviceEnabled(): Boolean {
         val enabled = Settings.Secure.getString(
             contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES
@@ -241,16 +248,13 @@ class MainActivity : ComponentActivity() {
 
     private fun refresh() {
         val byPkg = allApps.associateBy { it.pkg }
-        val serviceOn = serviceEnabled()
-        // Vu actif au moins une fois : un arrêt plus tard sera signalé par CheckInWorker.
-        if (serviceOn) prefs.serviceSeenOn = true
         val targets = selected
             .map { pkg -> byPkg[pkg] ?: AppItem(pkg, pkg, null) }
             .sortedBy { it.label.lowercase() }
             .map { TargetStat(it, prefs.opensToday(it.pkg), prefs.quotaReached(it.pkg)) }
 
         home = HomeUi(
-            serviceOn = serviceOn,
+            serviceStatus = serviceStatus(),
             giveUps = prefs.giveUpsToday(),
             pauses = prefs.attemptsTodayAll(),
             week = prefs.giveUpsLastWeek(),

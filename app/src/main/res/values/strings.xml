@@ -23,6 +23,8 @@
     <string name="pause_reason_habit">Just a habit</string>
     <string name="pause_wait">%1$s in %2$d s</string>
     <string name="home_active">Active</string>
+    <string name="home_waiting">Waiting</string>
+    <string name="service_waiting_body">Android has enabled Respire, but the service hasn’t connected yet. If this continues, turn Respire off and back on in Accessibility settings.</string>
     <string name="home_inactive">Inactive</string>
     <string name="activation_title">One step before you start</string>
     <string name="activation_body">Turn on “Respire” in Accessibility settings so the pauses can appear. The app has no Internet access and keeps nothing outside your phone.</string>
@@ -193,6 +195,7 @@ What happens to it: it is used on your phone only, at the moment it is accessed.
     <string name="start_title">Getting started</string>
     <string name="start_step_apps">1. Choose the apps you open on autopilot</string>
     <string name="start_suggest">Suggestions, tap to add:</string>
+    <string name="start_step_waiting">2. Waiting for Respire to connect</string>
     <string name="start_step_service">2. Turn on Respire in Accessibility settings</string>
     <string name="start_step_notif">3. Optional: be warned if Android stops Respire</string>
     <string name="start_notif_button">Allow notifications</string>
