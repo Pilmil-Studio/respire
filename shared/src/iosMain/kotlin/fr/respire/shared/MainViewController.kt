@@ -8,9 +8,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
@@ -25,6 +28,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -41,9 +48,10 @@ fun MainViewController(): UIViewController = ComposeUIViewController {
     val subColor = if (dark) Color(0xFFA9C3B5) else Color(0xFF475B50)
     val mutedColor = if (dark) Color(0xFF7B9386) else Color(0xFF63766B)
     val circleColor = if (dark) Color(0xFF3E7B5E) else Color(0xFF2F694D)
+    val warnColor = if (dark) Color(0xFFE5A98A) else Color(0xFF8A4A2B)
 
     var elapsedMs by remember { mutableLongStateOf(0L) }
-    var reminderEnabled by remember { mutableStateOf(IosBreathingReminder.isEnabled()) }
+    var reminderState by remember { mutableStateOf(ReminderStateLogic.initial(IosBreathingReminder.isEnabled())) }
     LaunchedEffect(Unit) {
         while (true) {
             delay(50L)
@@ -60,12 +68,16 @@ fun MainViewController(): UIViewController = ComposeUIViewController {
     MaterialTheme {
         Surface(modifier = Modifier.fillMaxSize(), color = bgColor) {
             Column(
-                modifier = Modifier.fillMaxSize().padding(24.dp),
+                modifier = Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .padding(24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
             ) {
                 Text(
                     text = "Respire",
+                    modifier = Modifier.semantics { heading() },
                     color = titleColor,
                     fontSize = 24.sp,
                     fontWeight = FontWeight.SemiBold,
@@ -94,15 +106,31 @@ fun MainViewController(): UIViewController = ComposeUIViewController {
                 )
                 Spacer(Modifier.height(20.dp))
                 OutlinedButton(
+                    modifier = Modifier.heightIn(min = 48.dp),
                     onClick = {
-                        IosBreathingReminder.setEnabled(!reminderEnabled) { next ->
-                            reminderEnabled = next
+                        val requested = reminderState != ReminderState.ENABLED
+                        IosBreathingReminder.setEnabled(requested) { granted ->
+                            reminderState = ReminderStateLogic.afterToggle(requested, granted)
                         }
                     },
                 ) {
                     Text(
-                        text = if (reminderEnabled) "Rappel quotidien 18 h : activé" else "Activer le rappel quotidien (18 h)",
+                        text = if (reminderState == ReminderState.ENABLED) {
+                            "Rappel quotidien 18 h : activé"
+                        } else {
+                            "Activer le rappel quotidien (18 h)"
+                        },
                         color = titleColor,
+                    )
+                }
+                if (reminderState == ReminderState.PERMISSION_DENIED) {
+                    Spacer(Modifier.height(10.dp))
+                    Text(
+                        text = "Les notifications sont désactivées pour Respire. Autorise-les dans Réglages > Respire pour activer le rappel quotidien.",
+                        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                        color = warnColor,
+                        fontSize = 13.sp,
+                        textAlign = TextAlign.Center,
                     )
                 }
                 Spacer(Modifier.height(16.dp))

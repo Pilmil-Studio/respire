@@ -6,13 +6,13 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
@@ -21,7 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -36,7 +36,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import fr.respire.app.Rules
 import fr.respire.app.R
-import kotlin.math.roundToInt
 
 data class RiskUi(
     val enabled: Boolean,
@@ -64,16 +63,21 @@ fun RiskCard(
     days: List<DayDetail>,
     onSave: (enabled: Boolean, start: Int, end: Int, quota: Int) -> Unit,
 ) {
-    var editing by remember { mutableStateOf(false) }
-    var disabling by remember { mutableStateOf(false) }
+    var editing by rememberSaveable { mutableStateOf(false) }
+    var disabling by rememberSaveable { mutableStateOf(false) }
 
     CalmeCard(radius = 24.dp, padding = 0.dp) {
         Row(
             Modifier
                 .fillMaxWidth()
-                .clickable(role = Role.Switch) {
-                    if (risk.enabled) disabling = true else onSave(true, risk.start, risk.end, risk.quota)
-                }
+                .heightIn(min = 60.dp)
+                .toggleable(
+                    value = risk.enabled,
+                    role = Role.Switch,
+                    onValueChange = { enabled ->
+                        if (!enabled) disabling = true else onSave(true, risk.start, risk.end, risk.quota)
+                    },
+                )
                 .padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -121,6 +125,7 @@ fun RiskCard(
             stringResource(R.string.risk_edit),
             modifier = Modifier
                 .fillMaxWidth()
+                .heightIn(min = 48.dp)
                 .clickable(role = Role.Button) { editing = true }
                 .padding(16.dp),
             fontFamily = Nunito, fontWeight = FontWeight.Bold, fontSize = 14.sp, color = Calme.Sage,
@@ -166,10 +171,10 @@ private fun RiskDialog(
     onDismiss: () -> Unit,
     onSave: (start: Int, end: Int, quota: Int) -> Unit,
 ) {
-    var start by remember { mutableIntStateOf(risk.start) }
-    var end by remember { mutableIntStateOf(risk.end) }
-    var quota by remember { mutableIntStateOf(risk.quota) }
-    var waiting by remember { mutableStateOf(false) }
+    var start by rememberSaveable(risk.start) { mutableIntStateOf(risk.start) }
+    var end by rememberSaveable(risk.end) { mutableIntStateOf(risk.end) }
+    var quota by rememberSaveable(risk.quota) { mutableIntStateOf(risk.quota) }
+    var waiting by rememberSaveable(risk.enabled, risk.start, risk.end, risk.quota) { mutableStateOf(false) }
     val left = rememberCountdown(waiting)
 
     // Assouplir = plage active qui perd des heures, ou quota de plage relevé.
@@ -215,9 +220,9 @@ private fun RiskDialog(
                     modifier = Modifier.padding(top = 16.dp),
                     fontFamily = Fraunces, fontSize = 32.sp, color = Calme.Sage,
                 )
-                HourSlider(stringResource(R.string.risk_start, hourLabel(start)), start, 0, 23) { start = it }
-                HourSlider(stringResource(R.string.risk_end, hourLabel(end)), end, 0, 23) { end = it }
-                HourSlider(stringResource(R.string.risk_quota, quota), quota, 0, 5) { quota = it }
+                HourSlider(stringResource(R.string.risk_start, hourLabel(start)), hourLabel(start), start, 0, 23) { start = it }
+                HourSlider(stringResource(R.string.risk_end, hourLabel(end)), hourLabel(end), end, 0, 23) { end = it }
+                HourSlider(stringResource(R.string.risk_quota, quota), quota.toString(), quota, 0, 5) { quota = it }
                 Text(stringResource(R.string.risk_quota_zero_hint), fontFamily = Nunito, fontSize = 12.sp, color = Calme.Muted)
             }
         },
@@ -241,19 +246,22 @@ private fun RiskDialog(
 }
 
 @Composable
-private fun HourSlider(label: String, value: Int, min: Int, max: Int, onChange: (Int) -> Unit) {
+private fun HourSlider(
+    label: String,
+    valueDescription: String,
+    value: Int,
+    min: Int,
+    max: Int,
+    onChange: (Int) -> Unit,
+) {
     Text(label, modifier = Modifier.padding(top = 12.dp), fontFamily = Nunito, fontSize = 14.sp, color = Calme.Ink)
-    Slider(
-        value = value.toFloat(),
-        onValueChange = { onChange(it.roundToInt()) },
-        valueRange = min.toFloat()..max.toFloat(),
-        steps = (max - min - 1).coerceAtLeast(0),
-        colors = SliderDefaults.colors(
-            thumbColor = Calme.Sage,
-            activeTrackColor = Calme.Sage,
-            inactiveTrackColor = Calme.Chip,
-            activeTickColor = Calme.Sage,
-            inactiveTickColor = Calme.Chip,
-        ),
+    SettingSliderWithStepper(
+        label = label,
+        value = value,
+        min = min,
+        max = max,
+        valueDescription = valueDescription,
+        onChange = onChange,
+        modifier = Modifier.padding(top = 4.dp),
     )
 }

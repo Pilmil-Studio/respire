@@ -211,4 +211,6 @@ Co dzieje się z danymi: wszystko zostaje wyłącznie w telefonie. Respire nie m
     <string name="review_text">Darmowa, otwarta i bez reklam aplikacja Respire nie ma budżetu na promocję. Krótka opinia w Sklepie Play pomoże innym ją znaleźć.</string>
     <string name="review_yes">Wystaw opinię</string>
     <string name="review_no">Nie, dziękuję</string>
+    <string name="cd_decrease">Zmniejsz: %1$s</string>
+    <string name="cd_increase">Zwiększ: %1$s</string>
 </resources>

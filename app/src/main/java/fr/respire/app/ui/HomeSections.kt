@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -81,6 +82,7 @@ internal fun AppsSection(
                 stringResource(R.string.apps_choose),
                 modifier = Modifier
                     .fillMaxWidth()
+                    .heightIn(min = 48.dp)
                     .clickable(role = Role.Button, onClick = onPickApps)
                     .padding(horizontal = 16.dp, vertical = 16.dp),
                 fontFamily = Nunito, fontWeight = FontWeight.Bold, fontSize = 15.sp, color = Calme.Sage,
@@ -129,6 +131,7 @@ internal fun ShortFormSection(
                 stringResource(R.string.diag_link),
                 modifier = Modifier
                     .fillMaxWidth()
+                    .heightIn(min = 48.dp)
                     .clickable(role = Role.Button, onClick = onShowDiag)
                     .padding(16.dp),
                 fontFamily = Nunito, fontWeight = FontWeight.Bold, fontSize = 14.sp, color = Calme.Sage,
@@ -167,7 +170,7 @@ internal fun ShortRow(title: String, checked: Boolean, onChange: (Boolean) -> Un
         Modifier
             .fillMaxWidth()
             .heightIn(min = 60.dp)
-            .clickable(role = Role.Switch) { onChange(!checked) }
+            .toggleable(value = checked, role = Role.Switch, onValueChange = onChange)
             .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -241,9 +244,11 @@ internal fun TargetRow(stat: TargetStat, quota: Int, onClick: () -> Unit) {
 private fun RuleTile(rule: Rule, rules: Map<Rule, Int>, res: Resources, modifier: Modifier, onClick: (Rule) -> Unit) {
     Column(
         modifier
+            .heightIn(min = 64.dp)
             .clip(RoundedCornerShape(20.dp))
             .background(Calme.Card)
             .clickable(role = Role.Button) { onClick(rule) }
+            .semantics(mergeDescendants = true) {}
             .padding(horizontal = 16.dp, vertical = 14.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {

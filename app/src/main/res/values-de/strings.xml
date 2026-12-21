@@ -201,4 +201,6 @@ Was damit passiert: Die Daten werden nur auf deinem Handy verwendet, in dem Mome
     <string name="review_text">Kostenlos, quelloffen und werbefrei hat Respire kein Budget, um bekannt zu werden. Eine kurze Bewertung im Play Store hilft anderen, die App zu finden.</string>
     <string name="review_yes">Bewertung abgeben</string>
     <string name="review_no">Nein danke</string>
+    <string name="cd_decrease">%1$s verringern</string>
+    <string name="cd_increase">%1$s erhöhen</string>
 </resources>
