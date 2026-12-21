@@ -34,23 +34,21 @@ class PauseService : AccessibilityService() {
     private lateinit var prefs: Prefs
     private val handler = Handler(Looper.getMainLooper())
 
-    private var lastPkg: String? = null
-    private val lastTrigger = HashMap<String, Long>()
+    private val gate = ForegroundGate()
     private var ignored: Set<String> = emptySet()
 
     private val sessions = UsageSessions()
     private val sessionCheck = Runnable { onSessionTimer() }
 
     private var screenReceiverRegistered = false
-    private var screenSuspended = false
     private val screenResumeCheck = Runnable { resumeAfterUnlock() }
     private val screenReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             handler.removeCallbacks(screenResumeCheck)
             if (intent.action == Intent.ACTION_SCREEN_OFF) {
-                screenSuspended = true
+                gate.onScreenOff()
                 stopCounting()
-            } else if (screenSuspended && canCount()) {
+            } else if (gate.shouldScheduleScreenResume(canCount())) {
                 handler.postDelayed(screenResumeCheck, SCREEN_RESUME_MS)
             }
         }
@@ -212,16 +210,15 @@ class PauseService : AccessibilityService() {
         if (pkg in ignored) return
         // L'appli ciblée qui finit de se charger derrière notre écran de pause : on ignore.
         if (PauseActivity.showingFor == pkg) return
-        if (pkg == lastPkg && !screenSuspended) return
-        val countOpening = pkg != lastPkg
+        if (!gate.shouldProcessWindow(pkg)) return
+        val countOpening = gate.isNewPackage(pkg)
         handler.removeCallbacks(screenResumeCheck)
-        screenSuspended = false
-        lastPkg = pkg
+        gate.clearScreenSuspended()
         onForeground(pkg, countOpening)
     }
 
     private fun resumeAfterUnlock() {
-        if (!screenSuspended || !canCount()) return
+        if (!gate.shouldScheduleScreenResume(canCount())) return
         // Une notification peut ouvrir une autre appli au déverrouillage.
         val root = rootInActiveWindow ?: return
         val pkg = try {
@@ -239,18 +236,22 @@ class PauseService : AccessibilityService() {
 
     private fun onForeground(pkg: String, countOpening: Boolean) {
         stopCounting()
-        if (pkg == packageName || pkg !in prefs.targets || PauseActivity.showingFor == pkg) return
+        if (PauseActivity.showingFor == pkg) return
+        if (pkg == packageName || pkg !in prefs.targets) {
+            gate.acceptForeground(pkg)
+            return
+        }
 
         val now = System.currentTimeMillis()
         val elapsed = SystemClock.elapsedRealtime()
         sessions.enter(pkg, elapsed, countOpening) { prefs.takeAllowance(pkg, now) }
         val remaining = sessions.remaining(elapsed)
         if (remaining != null) {
+            gate.acceptForeground(pkg)
             handler.postDelayed(sessionCheck, remaining)
             return
         }
-        if (now - (lastTrigger[pkg] ?: 0L) < DEBOUNCE_MS) return
-        lastTrigger[pkg] = now
+        if (!gate.tryTrigger(pkg, elapsed)) return
 
         prefs.recordAttempt(pkg, now)
         showPause(pkg, PauseActivity.MODE_OPEN)
@@ -262,7 +263,7 @@ class PauseService : AccessibilityService() {
     }
 
     private fun onSessionTimer() {
-        val pkg = lastPkg ?: return
+        val pkg = gate.currentPackage ?: return
         if (!canCount() || pkg !in prefs.targets) {
             stopCounting()
             return
@@ -300,7 +301,6 @@ class PauseService : AccessibilityService() {
     }
 
     companion object {
-        private const val DEBOUNCE_MS = 1500L
         private const val SHORT_CHECK_MS = 120L
         private const val SCREEN_RESUME_MS = 250L
     }
