@@ -4,6 +4,9 @@
     <string name="service_description">Respire wykrywa, która aplikacja pojawia się na pierwszym planie, aby wyświetlić chwilę oddechu przed wybranymi aplikacjami. Jeśli włączysz filtr Reels lub Shorts, sprawdza również techniczne identyfikatory widoków wyłącznie w Instagramie, YouTube i Facebooku, aby rozpoznać odtwarzacz krótkich filmów. Nic nie jest zapisywane ani wysyłane: aplikacja nie ma dostępu do Internetu.</string>
     <string name="pause_hint_blocked">Wróć jutro.</string>
     <string name="pause_hint_breathe">Weź wdech, gdy koło rośnie, i wydech, gdy maleje.</string>
+    <string name="pause_hint_breathe_static">Wdech 4 s, wydech 6 s.</string>
+    <string name="pause_phase_inhale">Wdech</string>
+    <string name="pause_phase_exhale">Wydech</string>
     <string name="pause_hint_ready">Jeśli to naprawdę potrzebne, śmiało.</string>
     <string name="pause_title_blocked">Osiągnięto dzienny limit.</string>
     <string name="pause_title_session">Zostajesz dalej?</string>

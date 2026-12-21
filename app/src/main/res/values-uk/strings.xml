@@ -4,6 +4,9 @@
     <string name="service_description">Respire визначає, який застосунок відкривається на передньому плані, щоб показати коротку дихальну паузу. Якщо увімкнено фільтр Reels або Shorts, перевіряються лише технічні ідентифікатори елементів в Instagram, YouTube та Facebook. Жодні дані не зберігаються і не передаються: застосунок не має доступу до Інтернету.</string>
     <string name="pause_hint_blocked">Повертайтеся завтра.</string>
     <string name="pause_hint_breathe">Вдихайте, коли коло росте, видихайте, коли зменшується.</string>
+    <string name="pause_hint_breathe_static">Вдих 4 с, видих 6 с.</string>
+    <string name="pause_phase_inhale">Вдих</string>
+    <string name="pause_phase_exhale">Видих</string>
     <string name="pause_hint_ready">Якщо це справді потрібно — відкривайте.</string>
     <string name="pause_title_blocked">Денний ліміт вичерпано.</string>
     <string name="pause_title_session">Продовжуємо?</string>

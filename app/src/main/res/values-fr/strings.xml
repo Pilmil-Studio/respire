@@ -4,6 +4,9 @@
     <string name="service_description">Respire détecte quelle appli passe au premier plan pour afficher une pause avant celles que tu as choisies. Si tu actives le filtre Reels ou Shorts, il consulte aussi les identifiants techniques des éléments affichés, uniquement dans Instagram, YouTube et Facebook, pour repérer le lecteur de vidéos courtes. Rien n’est stocké ni envoyé : l’appli n’a pas accès à Internet.</string>
     <string name="pause_hint_blocked">Reviens demain.</string>
     <string name="pause_hint_breathe">Inspire quand le cercle grandit, expire quand il rétrécit.</string>
+    <string name="pause_hint_breathe_static">Inspire 4 s, expire 6 s.</string>
+    <string name="pause_phase_inhale">Inspire</string>
+    <string name="pause_phase_exhale">Expire</string>
     <string name="pause_hint_ready">Si c’est vraiment utile, tu peux y aller.</string>
     <string name="pause_title_blocked">Quota du jour atteint.</string>
     <string name="pause_title_session">Tu continues vraiment ?</string>
