@@ -6,12 +6,14 @@ import android.graphics.Color
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
+import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.core.graphics.drawable.toBitmap
@@ -33,13 +35,17 @@ class PauseActivity : ComponentActivity() {
     private var blocked = false
     private var usage = UsageSessions.Summary()
 
-    private val remaining = mutableIntStateOf(0)
+    private val countdown = mutableStateOf(PauseCountdownState(0))
+    private var baseElapsedMs = 0L
+    private var resumeRealtimeMs = 0L
     private val handler = Handler(Looper.getMainLooper())
     private val tick = object : Runnable {
         override fun run() {
-            if (remaining.intValue > 0) {
-                remaining.intValue -= 1
-                if (remaining.intValue > 0) handler.postDelayed(this, 1000L)
+            if (resumeRealtimeMs > 0L) {
+                val delta = (SystemClock.elapsedRealtime() - resumeRealtimeMs).coerceAtLeast(0L)
+                val next = countdown.value.withElapsed(baseElapsedMs + delta)
+                countdown.value = next
+                if (next.remainingSeconds > 0) handler.postDelayed(this, TICK_MS)
             }
         }
     }
@@ -78,11 +84,22 @@ class PauseActivity : ComponentActivity() {
         val reason = prefs.blockReason(pkg, now)
         blocked = reason != Prefs.Block.NONE
         val riskStart = prefs.riskWindowStart(now)
-        remaining.intValue = when {
+        val freshInitialSeconds = when {
             blocked -> 0
             mode == MODE_SESSION_END -> Rules.continueDelay(prefs.baseDelay, riskStart != null)
             else -> prefs.delayFor(pkg, now)
         }
+        val initialState = resolveInitialCountdown(
+            hasSavedState = savedInstanceState != null && savedInstanceState.containsKey(STATE_INITIAL_SECONDS),
+            wasBlocked = savedInstanceState?.getBoolean(STATE_WAS_BLOCKED, false) ?: false,
+            savedInitialSeconds = savedInstanceState?.getInt(STATE_INITIAL_SECONDS, -1) ?: -1,
+            savedElapsedMs = savedInstanceState?.getLong(STATE_ELAPSED_MS, 0L) ?: 0L,
+            nowBlocked = blocked,
+            freshInitialSeconds = freshInitialSeconds,
+        )
+        baseElapsedMs = initialState.clampedElapsedMs
+        countdown.value = initialState
+        val reducedMotion = isReducedMotionEnabled()
 
         val ui = PauseUi(
             appLabel = label,
@@ -104,12 +121,16 @@ class PauseActivity : ComponentActivity() {
         })
 
         setContent {
+            val state = countdown.value
             RespireTheme {
                 PauseScreen(
                     ui = ui,
-                    remaining = remaining.intValue,
+                    remaining = state.remainingSeconds,
                     onClose = ::giveUp,
                     onOpen = ::openAnyway,
+                    breathingPhase = state.breathing.phase,
+                    reducedMotion = reducedMotion,
+                    elapsedMsProvider = ::currentElapsedMs,
                 )
             }
         }
@@ -118,16 +139,50 @@ class PauseActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         showingFor = pkg
-        // Le compte à rebours n'avance que si l'écran est visible.
+        // Le compte à rebours et la phase respiratoire n'avancent que si l'écran est visible.
         handler.removeCallbacks(tick)
-        if (remaining.intValue > 0) handler.postDelayed(tick, 1000L)
+        baseElapsedMs = countdown.value.clampedElapsedMs
+        if (countdown.value.remainingSeconds > 0) {
+            resumeRealtimeMs = SystemClock.elapsedRealtime()
+            handler.postDelayed(tick, TICK_MS)
+        } else {
+            resumeRealtimeMs = 0L
+        }
     }
 
     override fun onPause() {
         if (showingFor == pkg) showingFor = null
+        commitElapsed()
         handler.removeCallbacks(tick)
         super.onPause()
     }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putBoolean(STATE_WAS_BLOCKED, blocked)
+        outState.putInt(STATE_INITIAL_SECONDS, countdown.value.initialSeconds)
+        outState.putLong(STATE_ELAPSED_MS, currentElapsedMs())
+        super.onSaveInstanceState(outState)
+    }
+
+    private fun currentElapsedMs(): Long =
+        if (resumeRealtimeMs > 0L) {
+            baseElapsedMs + (SystemClock.elapsedRealtime() - resumeRealtimeMs).coerceAtLeast(0L)
+        } else {
+            countdown.value.clampedElapsedMs
+        }
+
+    private fun commitElapsed() {
+        if (resumeRealtimeMs > 0L) {
+            baseElapsedMs = currentElapsedMs()
+            countdown.value = countdown.value.withElapsed(baseElapsedMs)
+            resumeRealtimeMs = 0L
+        }
+    }
+
+    private fun isReducedMotionEnabled(): Boolean =
+        runCatching {
+            Settings.Global.getFloat(contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
+        }.getOrDefault(false)
 
     override fun onStop() {
         super.onStop()
@@ -165,7 +220,7 @@ class PauseActivity : ComponentActivity() {
     }
 
     private fun openAnyway() {
-        if (decided || blocked || remaining.intValue > 0) return
+        if (decided || blocked || countdown.value.remainingSeconds > 0) return
         decided = true
         val now = System.currentTimeMillis()
         prefs.recordOpen(pkg, now)
@@ -188,6 +243,10 @@ class PauseActivity : ComponentActivity() {
         const val EXTRA_OPENS = "opens"
         const val MODE_OPEN = "open"
         const val MODE_SESSION_END = "session_end"
+        private const val TICK_MS = 200L
+        private const val STATE_WAS_BLOCKED = "was_blocked"
+        private const val STATE_INITIAL_SECONDS = "initial_seconds"
+        private const val STATE_ELAPSED_MS = "elapsed_ms"
 
         /** Paquet pour lequel l'écran de pause est actuellement au premier plan. */
         @Volatile

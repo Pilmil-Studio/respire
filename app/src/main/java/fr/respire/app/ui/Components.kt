@@ -8,6 +8,8 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.keyframes
 import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.withInfiniteAnimationFrameMillis
+import fr.respire.app.breathingScaleAt
 import fr.respire.shared.CoherenceTiming
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -24,7 +26,11 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -47,11 +53,37 @@ import androidx.compose.ui.unit.sp
  * puis rétrécissent pendant 6 s (expiration), légèrement décalés (cohérence cardiaque).
  */
 @Composable
-fun BreathingCircles(modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
-    val transition = rememberInfiniteTransition(label = "respiration")
-    val s1 by transition.breath(0)
-    val s2 by transition.breath(400)
-    val s3 by transition.breath(800)
+fun BreathingCircles(
+    modifier: Modifier = Modifier,
+    reducedMotion: Boolean = false,
+    elapsedMsProvider: (() -> Long)? = null,
+    content: @Composable BoxScope.() -> Unit,
+) {
+    val s1: Float
+    val s2: Float
+    val s3: Float
+    if (reducedMotion) {
+        s1 = 0.85f
+        s2 = 0.85f
+        s3 = 0.85f
+    } else if (elapsedMsProvider != null) {
+        var frameElapsedMs by remember { mutableLongStateOf(elapsedMsProvider()) }
+        LaunchedEffect(elapsedMsProvider) {
+            while (true) {
+                withInfiniteAnimationFrameMillis {
+                    frameElapsedMs = elapsedMsProvider()
+                }
+            }
+        }
+        s1 = breathingScaleAt(frameElapsedMs, 0L)
+        s2 = breathingScaleAt(frameElapsedMs, 400L)
+        s3 = breathingScaleAt(frameElapsedMs, 800L)
+    } else {
+        val transition = rememberInfiniteTransition(label = "respiration")
+        s1 = transition.breath(0).value
+        s2 = transition.breath(400).value
+        s3 = transition.breath(800).value
+    }
 
     Box(modifier, contentAlignment = Alignment.Center) {
         Disc(1f, s1, Calme.Ring1)

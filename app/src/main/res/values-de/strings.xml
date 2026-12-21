@@ -4,6 +4,9 @@
     <string name="service_description">Respire erkennt, welche App in den Vordergrund kommt, um vor den von dir gewählten Apps eine Pause anzuzeigen. Wenn du den Reels- oder Shorts-Filter aktivierst, prüft es außerdem die technischen IDs der Bildschirmelemente, nur in Instagram, YouTube und Facebook, um den Kurzvideo-Player zu erkennen. Nichts wird gespeichert oder gesendet: Die App hat keinen Internetzugriff.</string>
     <string name="pause_hint_blocked">Komm morgen wieder.</string>
     <string name="pause_hint_breathe">Atme ein, wenn der Kreis wächst, und aus, wenn er schrumpft.</string>
+    <string name="pause_hint_breathe_static">4 s einatmen, 6 s ausatmen.</string>
+    <string name="pause_phase_inhale">Einatmen</string>
+    <string name="pause_phase_exhale">Ausatmen</string>
     <string name="pause_hint_ready">Wenn es wirklich nützlich ist, nur zu.</string>
     <string name="pause_title_blocked">Tageslimit erreicht.</string>
     <string name="pause_title_session">Wirklich weiter?</string>
