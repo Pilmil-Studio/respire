@@ -123,7 +123,7 @@ fun OnboardingScreen(
                         PillButton(stringResource(R.string.activation_button), onClick = onOpenAccessibility, height = 56.dp)
                         TextAction(stringResource(R.string.onb_later), onClick = onFinish)
                     }
-                    ActivationStatus.STILL_OFF -> {
+                    ActivationStatus.WAITING, ActivationStatus.STILL_OFF -> {
                         PillButton(stringResource(R.string.onb_act_retry), onClick = onOpenAccessibility, height = 56.dp)
                         TextAction(stringResource(R.string.onb_later), onClick = onFinish)
                     }
@@ -258,6 +258,7 @@ private fun DisclosureContent() {
 private fun ActivationContent(activation: ActivationStatus, showRestrictedHelp: Boolean, onOpenAppInfo: () -> Unit) {
     val (title, body) = when (activation) {
         ActivationStatus.ENABLED -> R.string.onb_act_ok_title to R.string.onb_act_ok_body
+        ActivationStatus.WAITING -> R.string.onb_act_off_title to R.string.service_waiting_body
         ActivationStatus.STILL_OFF -> R.string.onb_act_off_title to R.string.onb_act_off_body
         ActivationStatus.NOT_TRIED -> R.string.onb_act_title to R.string.onb_act_body
     }
@@ -270,7 +271,7 @@ private fun ActivationContent(activation: ActivationStatus, showRestrictedHelp: 
             fontFamily = Nunito, fontSize = 16.sp, lineHeight = 23.sp, color = Calme.InkSoft,
         )
     }
-    if (activation != ActivationStatus.ENABLED && showRestrictedHelp) {
+    if (showRestrictedHelp && (activation == ActivationStatus.NOT_TRIED || activation == ActivationStatus.STILL_OFF)) {
         CalmeCard(modifier = Modifier.padding(top = 20.dp), radius = 24.dp, padding = 18.dp) {
             Text(
                 stringResource(R.string.onb_act_restricted_title),

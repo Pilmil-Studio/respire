@@ -24,6 +24,8 @@
     <string name="pause_reason_habit">Z przyzwyczajenia</string>
     <string name="pause_wait">%1$s za %2$d s</string>
     <string name="home_active">Aktywna</string>
+    <string name="home_waiting">Oczekiwanie</string>
+    <string name="service_waiting_body">Android zezwolił na działanie Respire. Usługa jeszcze się nie połączyła. Jeśli to potrwa dłużej, wyłącz i ponownie włącz Respire w ustawieniach ułatwień dostępu.</string>
     <string name="home_inactive">Nieaktywna</string>
     <string name="activation_title">Jeden krok przed startem</string>
     <string name="activation_body">Włącz „Respire” w ustawieniach ułatwień dostępu, aby przerwy na oddech mogły się wyświetlać. Aplikacja nie ma uprawnień do Internetu i żadne dane nie opuszczają telefonu.</string>
@@ -196,6 +198,7 @@ Co dzieje się z danymi: wszystko zostaje wyłącznie w telefonie. Respire nie m
     <string name="start_title">Na początek</string>
     <string name="start_step_apps">1. Wybierz aplikacje, które otwierasz odruchowo</string>
     <string name="start_suggest">Propozycje, dotknij, aby dodać:</string>
+    <string name="start_step_waiting">2. Oczekiwanie na połączenie z Respire</string>
     <string name="start_step_service">2. Włącz Respire w ustawieniach ułatwień dostępu</string>
     <string name="start_step_notif">3. Opcjonalnie: ostrzeżenie, gdy Android wyłączy Respire</string>
     <string name="start_notif_button">Zezwól na powiadomienia</string>
@@ -211,4 +214,6 @@ Co dzieje się z danymi: wszystko zostaje wyłącznie w telefonie. Respire nie m
     <string name="review_text">Darmowa, otwarta i bez reklam aplikacja Respire nie ma budżetu na promocję. Krótka opinia w Sklepie Play pomoże innym ją znaleźć.</string>
     <string name="review_yes">Wystaw opinię</string>
     <string name="review_no">Nie, dziękuję</string>
+    <string name="cd_decrease">Zmniejsz: %1$s</string>
+    <string name="cd_increase">Zwiększ: %1$s</string>
 </resources>

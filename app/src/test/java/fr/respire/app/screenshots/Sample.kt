@@ -6,6 +6,7 @@ import android.graphics.Paint
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import fr.respire.app.Prefs
+import fr.respire.app.ServiceStatus
 import fr.respire.app.ui.AppItem
 import fr.respire.app.ui.DayDetail
 import fr.respire.app.ui.HomeUi
@@ -69,7 +70,7 @@ open class SampleBase(private val en: Boolean) {
     val etiquettes = (if (en) listOf("M", "T", "W", "T", "F", "S", "S") else listOf("L", "M", "M", "J", "V", "S", "D")).let { s -> List(56) { s[it % 7] } }
 
     fun accueil(serviceActif: Boolean = true, cibles: List<TargetStat> = this.cibles) = HomeUi(
-        serviceOn = serviceActif,
+        serviceStatus = if (serviceActif) ServiceStatus.CONNECTED else ServiceStatus.OFF,
         giveUps = 6,
         pauses = 9,
         week = semaine,
