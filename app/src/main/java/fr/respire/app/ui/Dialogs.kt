@@ -7,8 +7,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -16,7 +14,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -26,7 +24,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import fr.respire.app.R
 import kotlinx.coroutines.delay
-import kotlin.math.roundToInt
 
 /** Attente imposée avant d'assouplir une règle : c'est là qu'on rechute le plus. */
 const val LOOSEN_DELAY_S = 30
@@ -59,10 +56,9 @@ enum class Rule(
 /** Compte à rebours partagé par toutes les confirmations d'assouplissement. */
 @Composable
 internal fun rememberCountdown(start: Boolean): Int {
-    var left by remember { mutableIntStateOf(LOOSEN_DELAY_S) }
+    var left by rememberSaveable(start) { mutableIntStateOf(LOOSEN_DELAY_S) }
     LaunchedEffect(start) {
         if (start) {
-            left = LOOSEN_DELAY_S
             while (left > 0) {
                 delay(1000)
                 left--
@@ -75,42 +71,39 @@ internal fun rememberCountdown(start: Boolean): Int {
 @Composable
 fun RuleDialog(rule: Rule, current: Int, onDismiss: () -> Unit, onSave: (Int) -> Unit) {
     val res = LocalContext.current.resources
-    var value by remember { mutableIntStateOf(current) }
-    var waiting by remember { mutableStateOf(false) }
+    var value by rememberSaveable(rule, current) { mutableIntStateOf(current) }
+    var waiting by rememberSaveable(rule, current) { mutableStateOf(false) }
     val left = rememberCountdown(waiting)
     val title = stringResource(rule.title)
+    val formattedValue = rule.format(res, value)
 
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = Calme.Card,
         title = { Text(title, fontFamily = Fraunces, fontWeight = FontWeight.SemiBold, color = Calme.Ink) },
         text = {
-            Column {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
                 if (!waiting) {
                     Text(stringResource(rule.help), fontFamily = Nunito, fontSize = 15.sp, color = Calme.Muted)
                     Text(
-                        rule.format(res, value),
+                        formattedValue,
                         modifier = Modifier.padding(top = 20.dp),
                         fontFamily = Fraunces,
                         fontSize = 40.sp,
                         color = Calme.Sage,
                     )
-                    Slider(
-                        value = value.toFloat(),
-                        onValueChange = { value = it.roundToInt() },
-                        valueRange = rule.min.toFloat()..rule.max.toFloat(),
-                        steps = (rule.max - rule.min - 1).coerceAtLeast(0),
-                        colors = SliderDefaults.colors(
-                            thumbColor = Calme.Sage,
-                            activeTrackColor = Calme.Sage,
-                            inactiveTrackColor = Calme.Chip,
-                            activeTickColor = Calme.Sage,
-                            inactiveTickColor = Calme.Chip,
-                        ),
+                    SettingSliderWithStepper(
+                        label = title,
+                        value = value,
+                        min = rule.min,
+                        max = rule.max,
+                        valueDescription = formattedValue,
+                        onChange = { value = it },
+                        modifier = Modifier.padding(top = 8.dp),
                     )
                 } else {
                     LoosenText(
-                        stringResource(R.string.loosen_rule, title, rule.format(res, current), rule.format(res, value)),
+                        stringResource(R.string.loosen_rule, title, rule.format(res, current), formattedValue),
                         left,
                     )
                 }
@@ -151,7 +144,11 @@ fun LoosenDialog(
         onDismissRequest = onDismiss,
         containerColor = Calme.Card,
         title = { Text(title, fontFamily = Fraunces, fontWeight = FontWeight.SemiBold, color = Calme.Ink) },
-        text = { LoosenText(what, left) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                LoosenText(what, left)
+            }
+        },
         confirmButton = {
             TextButton(enabled = left == 0, onClick = onConfirm) {
                 Text(
@@ -181,7 +178,7 @@ internal fun LoosenText(what: String, left: Int) {
         )
         if (left > 0) {
             Text(
-                "$left",
+                stringResource(R.string.fmt_seconds, left),
                 modifier = Modifier.padding(top = 16.dp),
                 fontFamily = Fraunces,
                 fontSize = 40.sp,

@@ -112,10 +112,10 @@ fun HomeScreen(
 ) {
     var currentTab by rememberSaveable { mutableStateOf(initialTab) }
     var openApp by remember { mutableStateOf<AppItem?>(null) }
-    var editing by remember { mutableStateOf<Rule?>(null) }
-    var disabling by remember { mutableStateOf<ShortKind?>(null) }
-    var showDiag by remember { mutableStateOf(false) }
-    var showDisclosure by remember { mutableStateOf(false) }
+    var editing by rememberSaveable { mutableStateOf<Rule?>(null) }
+    var disabling by rememberSaveable { mutableStateOf<ShortKind?>(null) }
+    var showDiag by rememberSaveable { mutableStateOf(false) }
+    var showDisclosure by rememberSaveable { mutableStateOf(false) }
     val res = LocalContext.current.resources
     val quota = ui.rules[Rule.QUOTA] ?: 0
     val whyUrl = stringResource(R.string.url_why)
