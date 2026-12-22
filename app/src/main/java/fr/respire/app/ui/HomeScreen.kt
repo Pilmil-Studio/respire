@@ -3,6 +3,8 @@ package fr.respire.app.ui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -37,7 +39,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -47,13 +51,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import fr.respire.app.Prefs
 import fr.respire.app.R
+import fr.respire.app.ServiceStatus
 
 data class AppItem(val pkg: String, val label: String, val icon: ImageBitmap?)
 
 data class TargetStat(val app: AppItem, val opens: Int, val blocked: Boolean = false)
 
 data class HomeUi(
-    val serviceOn: Boolean,
+    val serviceStatus: ServiceStatus,
     val giveUps: Int,
     val pauses: Int,
     val week: List<Int>,
@@ -134,13 +139,13 @@ fun HomeScreen(
         ) {
             when (currentTab) {
                 RespireTab.APPS -> {
-                    item { Header("Respire", ui.serviceOn, onOpenAccessibility) }
+                    item { Header("Respire", ui.serviceStatus, onOpenAccessibility) }
 
-                    if (!ui.serviceOn || ui.targets.isEmpty()) {
+                    if (ui.serviceStatus != ServiceStatus.CONNECTED || ui.targets.isEmpty()) {
                         item {
                             StartChecklist(
                                 hasApps = ui.targets.isNotEmpty(),
-                                serviceOn = ui.serviceOn,
+                                serviceStatus = ui.serviceStatus,
                                 canNotify = ui.canNotify,
                                 suggestions = ui.suggestions,
                                 onAddApp = onAddApp,
@@ -171,7 +176,7 @@ fun HomeScreen(
                     }
                 }
                 RespireTab.STATS -> {
-                    item { Header(stringResource(R.string.nav_stats), ui.serviceOn, onOpenAccessibility) }
+                    item { Header(stringResource(R.string.nav_stats), ui.serviceStatus, onOpenAccessibility) }
 
                     item { StatsCard(ui) }
 
@@ -197,7 +202,7 @@ fun HomeScreen(
                     }
                 }
                 RespireTab.SETTINGS -> {
-                    item { Header(stringResource(R.string.nav_settings), ui.serviceOn, onOpenAccessibility) }
+                    item { Header(stringResource(R.string.nav_settings), ui.serviceStatus, onOpenAccessibility) }
 
                     item {
                         Column {
@@ -321,18 +326,26 @@ private fun RespireBottomBar(selected: RespireTab, onSelect: (RespireTab) -> Uni
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun Header(title: String, serviceOn: Boolean, onOpenAccessibility: () -> Unit) {
-    Row(
+private fun Header(title: String, status: ServiceStatus, onOpenAccessibility: () -> Unit) {
+    val serviceOn = status == ServiceStatus.CONNECTED
+    val label = when (status) {
+        ServiceStatus.OFF -> R.string.home_inactive
+        ServiceStatus.WAITING -> R.string.home_waiting
+        ServiceStatus.CONNECTED -> R.string.home_active
+    }
+    val openSettings = stringResource(R.string.activation_button)
+    FlowRow(
         Modifier
             .fillMaxWidth()
             .padding(horizontal = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
+        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Text(
             title,
-            modifier = Modifier.semantics { heading() },
+            modifier = Modifier.align(Alignment.CenterVertically).semantics { heading() },
             fontFamily = Fraunces,
             fontWeight = FontWeight.SemiBold,
             fontSize = 32.sp,
@@ -343,14 +356,15 @@ private fun Header(title: String, serviceOn: Boolean, onOpenAccessibility: () ->
                 .heightIn(min = 48.dp)
                 .clip(RoundedCornerShape(50))
                 .background(if (serviceOn) Calme.SageTint else Calme.Chip)
-                .clickable(role = Role.Button, onClick = onOpenAccessibility)
+                .semantics { liveRegion = LiveRegionMode.Polite }
+                .clickable(role = Role.Button, onClickLabel = openSettings, onClick = onOpenAccessibility)
                 .padding(horizontal = 14.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             Box(Modifier.size(8.dp).background(if (serviceOn) Calme.Sage else Calme.Clay, CircleShape))
             Text(
-                stringResource(if (serviceOn) R.string.home_active else R.string.home_inactive),
+                stringResource(label),
                 fontFamily = Nunito, fontWeight = FontWeight.Bold, fontSize = 13.sp,
                 color = if (serviceOn) Calme.SageDark else Calme.ClayText,
             )

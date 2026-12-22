@@ -46,6 +46,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import fr.respire.app.R
+import fr.respire.app.ServiceStatus
 
 /** Section « Tes applis » : liste des applications suivies, jauge du quota quotidien et bouton d'ajout. */
 @Composable
@@ -464,7 +465,7 @@ internal fun AboutSection(
 @Composable
 internal fun StartChecklist(
     hasApps: Boolean,
-    serviceOn: Boolean,
+    serviceStatus: ServiceStatus,
     canNotify: Boolean,
     suggestions: List<AppItem>,
     onAddApp: (String) -> Unit,
@@ -519,16 +520,28 @@ internal fun StartChecklist(
         }
 
         Spacer(Modifier.height(10.dp))
-        StepLine(stringResource(R.string.start_step_service), done = serviceOn)
-        if (!serviceOn) {
+        val waiting = serviceStatus == ServiceStatus.WAITING
+        StepLine(
+            stringResource(if (waiting) R.string.start_step_waiting else R.string.start_step_service),
+            done = serviceStatus == ServiceStatus.CONNECTED,
+        )
+        if (waiting) {
+            Text(
+                stringResource(R.string.service_waiting_body),
+                modifier = Modifier.padding(top = 4.dp),
+                fontFamily = Nunito, fontSize = 14.sp, lineHeight = 20.sp, color = Calme.InkSoft,
+            )
+        } else if (serviceStatus == ServiceStatus.OFF) {
             Text(
                 stringResource(R.string.activation_restricted),
                 modifier = Modifier.padding(top = 4.dp),
                 fontFamily = Nunito, fontSize = 13.sp, color = Calme.Muted,
             )
             TextAction(stringResource(R.string.onb_act_appinfo), onClick = onOpenAppInfo, fill = true, center = false)
+        }
+        if (serviceStatus != ServiceStatus.CONNECTED) {
             Spacer(Modifier.height(4.dp))
-            PillButton(stringResource(R.string.activation_button), onClick = onOpenAccessibility, enabled = hasApps, height = 52.dp)
+            PillButton(stringResource(R.string.activation_button), onClick = onOpenAccessibility, enabled = hasApps || waiting, height = 52.dp)
         }
 
         if (!canNotify) {

@@ -24,6 +24,8 @@
     <string name="pause_reason_habit">За звичкою</string>
     <string name="pause_wait">%1$s через %2$d с</string>
     <string name="home_active">Активно</string>
+    <string name="home_waiting">Очікування</string>
+    <string name="service_waiting_body">Android надав дозвіл Respire. Службу ще не підключено. Якщо очікування затягнеться, вимкніть і знову ввімкніть Respire в налаштуваннях спеціальних можливостей.</string>
     <string name="home_inactive">Неактивно</string>
     <string name="activation_title">Один крок перед початком</string>
     <string name="activation_body">Увімкніть «Respire» у налаштуваннях спеціальних можливостей, щоб паузи могли з’являтися. Застосунок не має доступу до Інтернету.</string>
@@ -196,6 +198,7 @@
     <string name="start_title">Для початку</string>
     <string name="start_step_apps">1. Оберіть застосунки, які відкриваєте машинально</string>
     <string name="start_suggest">Пропозиції, торкніться, щоб додати:</string>
+    <string name="start_step_waiting">2. Очікування підключення Respire</string>
     <string name="start_step_service">2. Увімкніть Respire у налаштуваннях спеціальних можливостей</string>
     <string name="start_step_notif">3. Необов’язково: попередження, якщо Android зупинить Respire</string>
     <string name="start_notif_button">Дозволити сповіщення</string>

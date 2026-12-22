@@ -23,6 +23,8 @@
     <string name="pause_reason_habit">Simple réflexe</string>
     <string name="pause_wait">%1$s dans %2$d s</string>
     <string name="home_active">Actif</string>
+    <string name="home_waiting">En attente</string>
+    <string name="service_waiting_body">Android a autorisé Respire. Le service n’est pas encore connecté. Si l’attente se prolonge, désactive puis réactive Respire dans les paramètres d’accessibilité.</string>
     <string name="home_inactive">Inactif</string>
     <string name="activation_title">Une étape avant de commencer</string>
     <string name="activation_body">Active « Respire » dans les paramètres d’accessibilité pour que les pauses s’affichent. L’appli n’a pas accès à Internet et ne garde rien hors de ton téléphone.</string>
@@ -192,6 +194,7 @@ Ce qu’elle en fait : ces informations sont utilisées sur ton téléphone uniq
     <string name="start_title">Pour commencer</string>
     <string name="start_step_apps">1. Choisis les applis que tu ouvres par réflexe</string>
     <string name="start_suggest">Suggestions, touche pour ajouter :</string>
+    <string name="start_step_waiting">2. Connexion de Respire en attente</string>
     <string name="start_step_service">2. Active Respire dans les paramètres d’accessibilité</string>
     <string name="start_step_notif">3. Facultatif : être prévenu si Android coupe Respire</string>
     <string name="start_notif_button">Autoriser les notifications</string>

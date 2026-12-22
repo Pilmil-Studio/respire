@@ -22,6 +22,8 @@
     <string name="pause_reason_habit">Nur aus Gewohnheit</string>
     <string name="pause_wait">%1$s in %2$d s</string>
     <string name="home_active">Aktiv</string>
+    <string name="home_waiting">Warten</string>
+    <string name="service_waiting_body">Android hat Respire zugelassen. Der Dienst ist noch nicht verbunden. Falls das so bleibt, schalte Respire in den Einstellungen für Bedienungshilfen aus und wieder ein.</string>
     <string name="home_inactive">Inaktiv</string>
     <string name="activation_title">Ein Schritt vor dem Start</string>
     <string name="activation_body">Aktiviere „Respire“ in den Bedienungshilfen, damit die Pausen erscheinen. Die App hat keinen Internetzugriff und speichert nichts außerhalb deines Handys.</string>
@@ -188,6 +190,7 @@ Was damit passiert: Die Daten werden nur auf deinem Handy verwendet, in dem Mome
     <string name="start_title">Erste Schritte</string>
     <string name="start_step_apps">1. Wähle die Apps, die du aus Gewohnheit öffnest</string>
     <string name="start_suggest">Vorschläge, zum Hinzufügen tippen:</string>
+    <string name="start_step_waiting">2. Warten auf die Verbindung mit Respire</string>
     <string name="start_step_service">2. Schalte Respire in den Bedienungshilfen ein</string>
     <string name="start_step_notif">3. Optional: Hinweis, wenn Android Respire beendet</string>
     <string name="start_notif_button">Benachrichtigungen erlauben</string>

@@ -24,6 +24,8 @@ enum class ActivationStatus {
     /** La personne n'est pas encore allée dans les réglages. */
     NOT_TRIED,
 
+    WAITING,
+
     /** Le service est actif. */
     ENABLED,
 
@@ -42,8 +44,9 @@ object Onboarding {
     fun shouldShow(done: Boolean, hasTargets: Boolean, consent: Boolean, serviceSeenOn: Boolean): Boolean =
         !done && !hasTargets && !consent && !serviceSeenOn
 
-    fun activationStatus(serviceOn: Boolean, returnedFromSettings: Boolean): ActivationStatus = when {
-        serviceOn -> ActivationStatus.ENABLED
+    fun activationStatus(service: ServiceStatus, returnedFromSettings: Boolean): ActivationStatus = when {
+        service == ServiceStatus.CONNECTED -> ActivationStatus.ENABLED
+        service == ServiceStatus.WAITING -> ActivationStatus.WAITING
         returnedFromSettings -> ActivationStatus.STILL_OFF
         else -> ActivationStatus.NOT_TRIED
     }
