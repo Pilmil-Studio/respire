@@ -8,15 +8,15 @@ Respire place une pause de respiration devant les applis qui t'attirent sans que
 
 Pas de permission Internet, pas de traqueur, pas de compte. Tout reste sur ton téléphone.
 
-**[Site de Respire](https://pilmil-studio.github.io/respire/fr/)** · **Google Play** (bientôt) · **[Télécharger l'APK](https://github.com/Pilmil-Studio/respire/releases/latest)** · [Pourquoi ces choix](https://pilmil-studio.github.io/respire/fr/pourquoi.html) · [Confidentialité](https://pilmil-studio.github.io/respire/fr/confidentialite.html)
+**[Site de Respire](https://respire.pilmil.org/fr/)** · **Google Play** (bientôt) · **[Télécharger l'APK](https://github.com/Pilmil-Studio/respire/releases/latest)** · [Pourquoi ces choix](https://respire.pilmil.org/fr/pourquoi.html) · [Confidentialité](https://respire.pilmil.org/fr/confidentialite.html)
 
-**Avant la sortie sur Google Play :** [rejoindre le test interne](https://play.google.com/apps/internaltest/4701443078606336635) (réservé aux personnes déjà ajoutées à la liste de testeurs : [demande l'accès par mail](mailto:pilmil.studio@proton.me?subject=Tester%20Respire)).
+**Avant la sortie sur Google Play :** [rejoindre le test interne](https://play.google.com/apps/internaltest/4701443078606336635) (réservé aux personnes déjà ajoutées à la liste de testeurs : [demande l'accès par mail](mailto:contact@pilmil.org?subject=Tester%20Respire)).
 
 Disponible en français, anglais, espagnol, allemand, polonais et ukrainien.
 
 ## Pourquoi ces fonctions
 
-L'appli reste au strict nécessaire : les explications sont ici et sur la page [Pourquoi Respire est faite comme ça](https://pilmil-studio.github.io/respire/fr/pourquoi.html), avec les sources complètes. Chaque fonction s'appuie sur une étude ou sur un choix de conception, signalé comme tel.
+L'appli reste au strict nécessaire : les explications sont ici et sur la page [Pourquoi Respire est faite comme ça](https://respire.pilmil.org/fr/pourquoi.html), avec les sources complètes. Chaque fonction s'appuie sur une étude ou sur un choix de conception, signalé comme tel.
 
 | Fonction | Ce qu'elle fait | Pourquoi |
 |---|---|---|
@@ -87,14 +87,14 @@ Les builds release (`assembleRelease`, `bundleRelease`) refusent de se lancer sa
 
 ## Comment Respire est fait
 
-Respire est publiée par Pilmil Studio, développeur indépendant. Contact : pilmil.studio@proton.me. Le code a été développé avec l'aide d'un assistant IA (Claude, d'Anthropic) : l'application elle-même n'embarque aucune intelligence artificielle, toutes ses règles sont purement déterministes, et je préfère l'indiquer clairement.
+Respire est publiée par Pilmil Studio, développeur indépendant. Contact : contact@pilmil.org. Le code a été développé avec l'aide d'un assistant IA (Claude, d'Anthropic) : l'application elle-même n'embarque aucune intelligence artificielle, toutes ses règles sont purement déterministes, et je préfère l'indiquer clairement.
 
 Concrètement :
 
 - **Les décisions sont humaines.** Le problème à régler, les fonctions retenues à partir des études citées plus bas, ce qui a été écarté (séries, badges, rappels ; la seule notification, facultative, prévient qu'Android a coupé le service), le design, et chaque correction après des tests sur un vrai téléphone.
 - **Pas besoin de me croire sur parole.** Tout le code est ici, sous licence MPL-2.0. Le manifeste ne déclare pas la permission `INTERNET` : même un bug ne peut rien envoyer nulle part. Le code lié à l'accessibilité se trouve dans [`PauseService.kt`](app/src/main/java/fr/respire/app/PauseService.kt) et [`ShortFormBlocker.kt`](app/src/main/java/fr/respire/app/ShortFormBlocker.kt).
 - **Les règles sont testées.** Tout ce qui décide d'une attente ou d'un blocage se trouve dans [`Rules.kt`](app/src/main/java/fr/respire/app/Rules.kt), sans dépendance à Android, et est couvert par des tests lancés à chaque compilation (y compris les changements d'heure et les plages qui passent minuit).
-- **Quelqu'un en répond.** Si tu trouves un bug, un souci de vie privée ou quelque chose de flou, [ouvre une issue](https://github.com/Pilmil-Studio/respire/issues) ou écris à pilmil.studio@proton.me. Les relectures du code d'accessibilité sont particulièrement bienvenues.
+- **Quelqu'un en répond.** Si tu trouves un bug, un souci de vie privée ou quelque chose de flou, [ouvre une issue](https://github.com/Pilmil-Studio/respire/issues) ou écris à contact@pilmil.org. Les relectures du code d'accessibilité sont particulièrement bienvenues.
 
 ## Licence
 

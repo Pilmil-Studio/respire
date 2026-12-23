@@ -221,10 +221,6 @@ fun HomeScreen(
                     }
 
                     item {
-                        SuiteSection(onOpenLink = onOpenLink)
-                    }
-
-                    item {
                         val privacyUrl = stringResource(R.string.url_privacy)
                         AboutSection(
                             version = ui.version,
