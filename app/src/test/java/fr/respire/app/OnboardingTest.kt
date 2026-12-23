@@ -40,10 +40,12 @@ class OnboardingTest {
 
     @Test
     fun activationStatusAfterReturnFromSettings() {
-        assertEquals(ActivationStatus.NOT_TRIED, Onboarding.activationStatus(serviceOn = false, returnedFromSettings = false))
-        assertEquals(ActivationStatus.STILL_OFF, Onboarding.activationStatus(serviceOn = false, returnedFromSettings = true))
-        assertEquals(ActivationStatus.ENABLED, Onboarding.activationStatus(serviceOn = true, returnedFromSettings = true))
-        assertEquals(ActivationStatus.ENABLED, Onboarding.activationStatus(serviceOn = true, returnedFromSettings = false))
+        assertEquals(ActivationStatus.WAITING, Onboarding.activationStatus(ServiceStatus.WAITING, true))
+        assertEquals(ActivationStatus.WAITING, Onboarding.activationStatus(ServiceStatus.WAITING, false))
+        assertEquals(ActivationStatus.NOT_TRIED, Onboarding.activationStatus(service = ServiceStatus.OFF, returnedFromSettings = false))
+        assertEquals(ActivationStatus.STILL_OFF, Onboarding.activationStatus(service = ServiceStatus.OFF, returnedFromSettings = true))
+        assertEquals(ActivationStatus.ENABLED, Onboarding.activationStatus(service = ServiceStatus.CONNECTED, returnedFromSettings = true))
+        assertEquals(ActivationStatus.ENABLED, Onboarding.activationStatus(service = ServiceStatus.CONNECTED, returnedFromSettings = false))
     }
 
     @Test

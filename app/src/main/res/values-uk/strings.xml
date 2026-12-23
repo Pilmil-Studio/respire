@@ -6,7 +6,13 @@
     <string name="pause_hint_breathe">Вдихайте, коли коло росте, видихайте, коли зменшується.</string>
     <string name="pause_hint_ready">Якщо це справді потрібно — відкривайте.</string>
     <string name="pause_title_blocked">Денний ліміт вичерпано.</string>
-    <string name="pause_title_session">Минуло %1$d хв.\nПродовжуємо?</string>
+    <string name="pause_title_session">Продовжуємо?</string>
+    <plurals name="pause_usage">
+        <item quantity="one">%1$d хв у застосунку · %2$d відкриття чи відновлення</item>
+        <item quantity="few">%1$d хв у застосунку · %2$d відкриття чи відновлення</item>
+        <item quantity="many">%1$d хв у застосунку · %2$d відкриттів чи відновлень</item>
+        <item quantity="other">%1$d хв у застосунку · %2$d відкриття чи відновлення</item>
+    </plurals>
     <string name="pause_title_open">Навіщо ви відкриваєте це зараз?</string>
     <string name="pause_opens_quota">Відкриттів сьогодні: %1$d / %2$d</string>
     <string name="pause_opens">Відкриттів сьогодні: %1$d</string>
@@ -18,6 +24,8 @@
     <string name="pause_reason_habit">За звичкою</string>
     <string name="pause_wait">%1$s через %2$d с</string>
     <string name="home_active">Активно</string>
+    <string name="home_waiting">Очікування</string>
+    <string name="service_waiting_body">Android надав дозвіл Respire. Службу ще не підключено. Якщо очікування затягнеться, вимкніть і знову ввімкніть Respire в налаштуваннях спеціальних можливостей.</string>
     <string name="home_inactive">Неактивно</string>
     <string name="activation_title">Один крок перед початком</string>
     <string name="activation_body">Увімкніть «Respire» у налаштуваннях спеціальних можливостей, щоб паузи могли з’являтися. Застосунок не має доступу до Інтернету.</string>
@@ -51,7 +59,7 @@
     <string name="rule_step_title">Збільшення</string>
     <string name="rule_step_help">Секунди, що додаються за кожну нову спробу протягом години.</string>
     <string name="rule_session_title">Сесія</string>
-    <string name="rule_session_help">Після цього часу пауза з’явиться знову.</string>
+    <string name="rule_session_help">Пауза повертається після цього часу користування. Якщо повернутися менш ніж за хвилину, відлік продовжиться.</string>
     <string name="rule_quota_title">Денний ліміт</string>
     <string name="rule_quota_help">Кількість відкриттів на день для кожного застосунку.</string>
     <string name="fmt_minutes">%1$d хв</string>
@@ -184,6 +192,7 @@
     <string name="start_title">Для початку</string>
     <string name="start_step_apps">1. Оберіть застосунки, які відкриваєте машинально</string>
     <string name="start_suggest">Пропозиції, торкніться, щоб додати:</string>
+    <string name="start_step_waiting">2. Очікування підключення Respire</string>
     <string name="start_step_service">2. Увімкніть Respire у налаштуваннях спеціальних можливостей</string>
     <string name="start_step_notif">3. Необов’язково: попередження, якщо Android зупинить Respire</string>
     <string name="start_notif_button">Дозволити сповіщення</string>
@@ -199,4 +208,6 @@
     <string name="review_text">Безкоштовний, відкритий і без реклами, Respire не має бюджету на просування. Короткий відгук у Play Store допоможе іншим його знайти.</string>
     <string name="review_yes">Залишити відгук</string>
     <string name="review_no">Ні, дякую</string>
+    <string name="cd_decrease">Зменшити: %1$s</string>
+    <string name="cd_increase">Збільшити: %1$s</string>
 </resources>

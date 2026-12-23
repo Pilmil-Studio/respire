@@ -1,15 +1,22 @@
 package fr.respire.app
 
 import android.accessibilityservice.AccessibilityService
+import android.app.KeyguardManager
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.SharedPreferences
+import android.os.Build
 import android.os.Handler
 import android.os.HandlerThread
 import android.os.Looper
+import android.os.PowerManager
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityEvent
 import android.widget.Toast
 import android.view.inputmethod.InputMethodManager
+import androidx.core.content.ContextCompat
 
 /**
  * Service d'accessibilité.
@@ -24,15 +31,29 @@ import android.view.inputmethod.InputMethodManager
  */
 class PauseService : AccessibilityService() {
 
+    private val connectionToken = Any()
     private lateinit var prefs: Prefs
     private val handler = Handler(Looper.getMainLooper())
 
-    private var lastPkg: String? = null
-    private val lastTrigger = HashMap<String, Long>()
+    private val gate = ForegroundGate()
     private var ignored: Set<String> = emptySet()
 
-    private var sessionPkg: String? = null
+    private val sessions = UsageSessions()
     private val sessionCheck = Runnable { onSessionTimer() }
+
+    private var screenReceiverRegistered = false
+    private val screenResumeCheck = Runnable { resumeAfterUnlock() }
+    private val screenReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            handler.removeCallbacks(screenResumeCheck)
+            if (intent.action == Intent.ACTION_SCREEN_OFF) {
+                gate.onScreenOff()
+                stopCounting()
+            } else if (gate.shouldScheduleScreenResume(canCount())) {
+                handler.postDelayed(screenResumeCheck, SCREEN_RESUME_MS)
+            }
+        }
+    }
 
     override fun onCreate() {
         super.onCreate()
@@ -44,8 +65,18 @@ class PauseService : AccessibilityService() {
         ignored = computeIgnored()
         applyEventTypes()
         prefs.registerShortFilterListener(shortFilterListener)
+        if (!screenReceiverRegistered) {
+            ContextCompat.registerReceiver(this, screenReceiver, IntentFilter().apply {
+                addAction(Intent.ACTION_SCREEN_OFF)
+                addAction(Intent.ACTION_SCREEN_ON)
+                addAction(Intent.ACTION_USER_PRESENT)
+            }, ContextCompat.RECEIVER_NOT_EXPORTED)
+            screenReceiverRegistered = true
+        }
         // La version 3.3 mémorisait des identifiants trop larges : on les efface.
         prefs.clearLearnedShortIds()
+        prefs.serviceSeenOn = true
+        connection.connect(connectionToken)
     }
 
     // Référence forte : SharedPreferences ne garde que des références faibles à ses écouteurs.
@@ -175,69 +206,103 @@ class PauseService : AccessibilityService() {
             }
         }
         if (event.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return
+        if (canCount()) onWindowForeground(pkg)
+    }
+
+    private fun onWindowForeground(pkg: String) {
         if (pkg in ignored) return
-
-        if (pkg == packageName) {
-            lastPkg = pkg
-            return
-        }
         // L'appli ciblée qui finit de se charger derrière notre écran de pause : on ignore.
-        if (PauseActivity.showingFor == pkg) {
-            val until = prefs.allowedUntil(pkg)
-            if (System.currentTimeMillis() < until) scheduleSessionCheck(pkg, until)
+        if (PauseActivity.showingFor == pkg) return
+        if (!gate.shouldProcessWindow(pkg)) return
+        val countOpening = gate.isNewPackage(pkg)
+        handler.removeCallbacks(screenResumeCheck)
+        gate.clearScreenSuspended()
+        onForeground(pkg, countOpening)
+    }
+
+    private fun resumeAfterUnlock() {
+        if (!gate.shouldScheduleScreenResume(canCount())) return
+        // Une notification peut ouvrir une autre appli au déverrouillage.
+        val root = rootInActiveWindow ?: return
+        val pkg = try {
+            root.packageName?.toString()
+        } finally {
+            @Suppress("DEPRECATION")
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) root.recycle()
+        }
+        pkg?.let(::onWindowForeground)
+    }
+
+    private fun canCount(): Boolean =
+        getSystemService(PowerManager::class.java)?.isInteractive == true &&
+            getSystemService(KeyguardManager::class.java)?.isKeyguardLocked != true
+
+    private fun onForeground(pkg: String, countOpening: Boolean) {
+        stopCounting()
+        if (PauseActivity.showingFor == pkg) return
+        if (pkg == packageName || pkg !in prefs.targets) {
+            gate.acceptForeground(pkg)
             return
         }
-
-        val previous = lastPkg
-        lastPkg = pkg
-        if (pkg == previous) return
-
-        val targets = prefs.targets
-        if (pkg !in targets) return
 
         val now = System.currentTimeMillis()
-        val until = prefs.allowedUntil(pkg)
-        if (now < until) {
-            // Retour dans une session encore valide : on surveille sa fin.
-            scheduleSessionCheck(pkg, until)
+        val elapsed = SystemClock.elapsedRealtime()
+        sessions.enter(pkg, elapsed, countOpening) { prefs.takeAllowance(pkg, now) }
+        val remaining = sessions.remaining(elapsed)
+        if (remaining != null) {
+            gate.acceptForeground(pkg)
+            handler.postDelayed(sessionCheck, remaining)
             return
         }
-        if (now - (lastTrigger[pkg] ?: 0L) < DEBOUNCE_MS) return
-        lastTrigger[pkg] = now
+        if (!gate.tryTrigger(pkg, elapsed)) return
 
         prefs.recordAttempt(pkg, now)
         showPause(pkg, PauseActivity.MODE_OPEN)
     }
 
-    private fun scheduleSessionCheck(pkg: String, until: Long) {
+    private fun stopCounting() {
         handler.removeCallbacks(sessionCheck)
-        sessionPkg = pkg
-        val delay = (until - System.currentTimeMillis()).coerceAtLeast(0L) + 500L
-        handler.postDelayed(sessionCheck, delay)
+        sessions.leave(SystemClock.elapsedRealtime())
     }
 
     private fun onSessionTimer() {
-        val pkg = sessionPkg ?: return
-        sessionPkg = null
-        // Toujours dans l'appli et session expirée : on interrompt le défilement.
-        if (lastPkg == pkg && System.currentTimeMillis() >= prefs.allowedUntil(pkg)) {
-            showPause(pkg, PauseActivity.MODE_SESSION_END)
+        val pkg = gate.currentPackage ?: return
+        if (!canCount() || pkg !in prefs.targets) {
+            stopCounting()
+            return
         }
+        val now = SystemClock.elapsedRealtime()
+        val remaining = sessions.remaining(now) ?: return
+        if (remaining > 0L) {
+            handler.postDelayed(sessionCheck, remaining)
+            return
+        }
+        val summary = sessions.finishIfExpired(now) ?: return
+        showPause(pkg, PauseActivity.MODE_SESSION_END, summary)
     }
 
-    private fun showPause(pkg: String, mode: String) {
+    private fun showPause(pkg: String, mode: String, summary: UsageSessions.Summary = UsageSessions.Summary()) {
         val intent = Intent(this, PauseActivity::class.java).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
             putExtra(PauseActivity.EXTRA_PKG, pkg)
             putExtra(PauseActivity.EXTRA_MODE, mode)
+            putExtra(PauseActivity.EXTRA_USED_MS, summary.usedMs)
+            putExtra(PauseActivity.EXTRA_OPENS, summary.opens)
         }
         startActivity(intent)
     }
 
     override fun onInterrupt() = Unit
 
+    override fun onUnbind(intent: Intent?): Boolean {
+        connection.disconnect(connectionToken)
+        return super.onUnbind(intent)
+    }
+
     override fun onDestroy() {
+        connection.disconnect(connectionToken)
         prefs.unregisterShortFilterListener(shortFilterListener)
+        if (screenReceiverRegistered) unregisterReceiver(screenReceiver)
         handler.removeCallbacksAndMessages(null)
         shortHandler.removeCallbacksAndMessages(null)
         shortThread.quitSafely()
@@ -245,7 +310,8 @@ class PauseService : AccessibilityService() {
     }
 
     companion object {
-        private const val DEBOUNCE_MS = 1500L
+        internal val connection = PauseConnection()
         private const val SHORT_CHECK_MS = 120L
+        private const val SCREEN_RESUME_MS = 250L
     }
 }

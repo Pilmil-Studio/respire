@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -35,6 +36,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import fr.respire.app.R
 import fr.respire.app.Suggestions
 import androidx.compose.ui.text.TextStyle
@@ -77,7 +80,11 @@ fun PickerScreen(
             IconButton(onClick = onBack) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back), tint = Calme.Ink)
             }
-            Text(stringResource(R.string.picker_title), fontFamily = Fraunces, fontWeight = FontWeight.SemiBold, fontSize = 26.sp, color = Calme.Ink)
+            Text(
+                stringResource(R.string.picker_title),
+                modifier = Modifier.semantics { heading() },
+                fontFamily = Fraunces, fontWeight = FontWeight.SemiBold, fontSize = 26.sp, color = Calme.Ink,
+            )
         }
 
         OutlinedTextField(
@@ -156,7 +163,9 @@ fun PickerScreen(
 private fun PickerSection(text: String) {
     Text(
         text,
-        modifier = Modifier.padding(start = 4.dp, top = 12.dp, bottom = 2.dp),
+        modifier = Modifier
+            .padding(start = 4.dp, top = 12.dp, bottom = 2.dp)
+            .semantics { heading() },
         fontFamily = Nunito, fontWeight = FontWeight.Bold, fontSize = 15.sp, color = Calme.Muted,
     )
 }
@@ -169,7 +178,7 @@ private fun AppRow(app: AppItem, checked: Boolean, onClick: () -> Unit) {
             .heightIn(min = 64.dp)
             .clip(RoundedCornerShape(20.dp))
             .background(if (checked) Calme.Card else Color.Transparent)
-            .clickable(role = Role.Switch, onClick = onClick)
+            .toggleable(value = checked, role = Role.Switch, onValueChange = { onClick() })
             .padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp),

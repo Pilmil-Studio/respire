@@ -105,6 +105,24 @@ class PrefsTest {
     }
 
     @Test
+    fun allowanceCarriesUsageAcrossThePauseAndIsConsumedOnce() {
+        val pkg = "app.example.feed"
+        val previous = UsageSessions.Summary(600_000L, 2)
+        prefs.allow(pkg, 1_200_000L, 600_000L, previous)
+
+        assertEquals(UsageSessions.Grant(600_000L, previous), prefs.takeAllowance(pkg, 605_000L))
+        assertNull(prefs.takeAllowance(pkg, 605_000L))
+    }
+
+    @Test
+    fun legacyAllowanceRetainsItsRemainingTime() {
+        val pkg = "app.example.feed"
+        sp.edit().putLong("allow_$pkg", 600_000L).apply()
+
+        assertEquals(UsageSessions.Grant(500_000L, UsageSessions.Summary()), prefs.takeAllowance(pkg, 100_000L))
+    }
+
+    @Test
     fun appendLog_prunesEntriesOlderThan24Hours() {
         val pkg = "com.instagram.android"
         val t0 = at(2026, 6, 10, 10, 0)
