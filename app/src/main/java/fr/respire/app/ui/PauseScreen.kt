@@ -28,7 +28,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -36,8 +36,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import fr.respire.app.R
+import fr.respire.shared.CoherenceTiming
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -67,8 +71,11 @@ fun PauseScreen(
     remaining: Int,
     onClose: () -> Unit,
     onOpen: () -> Unit,
+    breathingPhase: CoherenceTiming.Phase? = null,
+    reducedMotion: Boolean = false,
+    elapsedMsProvider: (() -> Long)? = null,
 ) {
-    var selectedReason by remember { mutableStateOf<Int?>(null) }
+    var selectedReason by rememberSaveable { mutableStateOf<Int?>(null) }
     // L'écran défile (petit écran, police agrandie) ; la hauteur minimale garde les Spacer à poids
     // en place quand tout tient : Column utilise alors cette hauteur minimale comme cible.
     BoxWithConstraints(
@@ -93,7 +100,9 @@ fun PauseScreen(
                 Modifier
                     .fillMaxWidth(0.72f)
                     .widthIn(max = 300.dp)
-                    .aspectRatio(1f)
+                    .aspectRatio(1f),
+                reducedMotion = reducedMotion,
+                elapsedMsProvider = elapsedMsProvider,
             ) {
                 if (remaining > 0) {
                     Text(
@@ -106,14 +115,35 @@ fun PauseScreen(
                 }
             }
 
+            if (remaining > 0 && breathingPhase != null && !ui.blocked && !ui.riskBlocked) {
+                Text(
+                    text = stringResource(
+                        if (breathingPhase == CoherenceTiming.Phase.INHALE) {
+                            R.string.pause_phase_inhale
+                        } else {
+                            R.string.pause_phase_exhale
+                        }
+                    ),
+                    modifier = Modifier
+                        .padding(top = 16.dp)
+                        .semantics { liveRegion = LiveRegionMode.Polite },
+                    fontFamily = Nunito,
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 20.sp,
+                    color = Calme.Ink,
+                    textAlign = TextAlign.Center,
+                )
+            }
+
             Text(
                 text = when {
                     ui.riskBlocked -> stringResource(R.string.pause_hint_risk)
                     ui.blocked -> stringResource(R.string.pause_hint_blocked)
+                    remaining > 0 && reducedMotion -> stringResource(R.string.pause_hint_breathe_static)
                     remaining > 0 -> stringResource(R.string.pause_hint_breathe)
                     else -> stringResource(R.string.pause_hint_ready)
                 },
-                modifier = Modifier.padding(top = 20.dp),
+                modifier = Modifier.padding(top = if (remaining > 0 && breathingPhase != null && !ui.blocked && !ui.riskBlocked) 8.dp else 20.dp),
                 fontFamily = Nunito,
                 fontSize = 15.sp,
                 color = Calme.Muted,
