@@ -57,5 +57,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: respire-simulateur-ios
+          retention-days: 3
           path: Respire-simulateur.zip
           if-no-files-found: error
