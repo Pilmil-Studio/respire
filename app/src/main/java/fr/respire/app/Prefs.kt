@@ -65,6 +65,11 @@ class Prefs(context: Context) {
     fun unregisterShortFilterListener(listener: SharedPreferences.OnSharedPreferenceChangeListener) =
         sp.unregisterOnSharedPreferenceChangeListener(listener)
 
+    /** Repère haptique doux aux changements de phase respiratoire pendant la pause. */
+    var hapticGuidance: Boolean
+        get() = sp.getBoolean(K_HAPTIC_GUIDANCE, true)
+        set(v) = sp.edit().putBoolean(K_HAPTIC_GUIDANCE, v).apply()
+
     /** L'utilisateur a accepté l'écran d'information sur l'accessibilité (exigé par Google Play). */
     var accessibilityConsent: Boolean
         get() = sp.getBoolean("a11y_consent", false)
@@ -425,6 +430,7 @@ class Prefs(context: Context) {
         private const val K_RISK_START = "risk_start"
         private const val K_RISK_END = "risk_end"
         private const val K_RISK_QUOTA = "risk_quota"
+        private const val K_HAPTIC_GUIDANCE = "haptic_guidance"
 
         fun riskHours(start: Int, end: Int): Set<Int> = Rules.riskHours(start, end)
 

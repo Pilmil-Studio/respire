@@ -1,5 +1,6 @@
 package fr.respire.app.ui
 
+import android.provider.Settings
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.InfiniteTransition
 import androidx.compose.animation.core.RepeatMode
@@ -8,6 +9,7 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.keyframes
 import androidx.compose.animation.core.rememberInfiniteTransition
+import fr.respire.shared.BreathingGuide
 import fr.respire.shared.CoherenceTiming
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -25,6 +27,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -35,6 +38,7 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -43,21 +47,61 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 /**
- * Trois disques concentriques qui grandissent pendant 4 s (inspiration)
- * puis rétrécissent pendant 6 s (expiration), légèrement décalés (cohérence cardiaque).
+ * Trois disques concentriques guidés par la cadence respiratoire (inspirer / retenir / expirer),
+ * légèrement décalés. Quand [elapsedMs] est fourni, les disques partagent exactement la même
+ * horloge que le guidage textuel et haptique ; en mode [reduceMotion], ils restent immobiles.
  */
 @Composable
-fun BreathingCircles(modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
-    val transition = rememberInfiniteTransition(label = "respiration")
-    val s1 by transition.breath(0)
-    val s2 by transition.breath(400)
-    val s3 by transition.breath(800)
+fun BreathingCircles(
+    modifier: Modifier = Modifier,
+    elapsedMs: Long? = null,
+    pattern: BreathingGuide.Pattern = BreathingGuide.Pattern.GUIDED,
+    reduceMotion: Boolean = rememberSystemReduceMotion(),
+    content: @Composable BoxScope.() -> Unit,
+) {
+    val s1: Float
+    val s2: Float
+    val s3: Float
+
+    if (reduceMotion) {
+        s1 = BreathingGuide.discScaleAt(0L, 0L, pattern, reduceMotion = true)
+        s2 = s1
+        s3 = s1
+    } else if (elapsedMs != null) {
+        s1 = BreathingGuide.discScaleAt(elapsedMs, 0L, pattern, reduceMotion = false)
+        s2 = BreathingGuide.discScaleAt(elapsedMs, 400L, pattern, reduceMotion = false)
+        s3 = BreathingGuide.discScaleAt(elapsedMs, 800L, pattern, reduceMotion = false)
+    } else {
+        val transition = rememberInfiniteTransition(label = "respiration")
+        val a1 by transition.breath(0)
+        val a2 by transition.breath(400)
+        val a3 by transition.breath(800)
+        s1 = a1
+        s2 = a2
+        s3 = a3
+    }
 
     Box(modifier, contentAlignment = Alignment.Center) {
         Disc(1f, s1, Calme.Ring1)
         Disc(0.714f, s2, Calme.Ring2)
         Disc(0.4f, s3, Calme.Ring3)
         content()
+    }
+}
+
+@Composable
+internal fun rememberSystemReduceMotion(): Boolean {
+    val context = LocalContext.current
+    return remember(context) {
+        try {
+            Settings.Global.getFloat(
+                context.contentResolver,
+                Settings.Global.ANIMATOR_DURATION_SCALE,
+                1f,
+            ) == 0f
+        } catch (_: Throwable) {
+            false
+        }
     }
 }
 

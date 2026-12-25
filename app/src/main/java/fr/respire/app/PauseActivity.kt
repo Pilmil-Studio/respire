@@ -6,12 +6,16 @@ import android.graphics.Color
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
+import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.core.graphics.drawable.toBitmap
@@ -19,9 +23,11 @@ import fr.respire.app.ui.PauseScreen
 import fr.respire.app.ui.PauseUi
 import fr.respire.app.ui.RespireTheme
 import fr.respire.app.ui.hourLabel
+import fr.respire.shared.BreathingGuide
 
 /**
- * Écran de pause : respiration guidée + question d'intention + compte à rebours.
+ * Écran de pause : respiration guidée multimodale (visuel + texte + haptique doux) +
+ * question d'intention + compte à rebours.
  * « Fermer » est disponible tout de suite, « Ouvrir » seulement à la fin de l'attente.
  * Si le quota du jour est atteint, seule la fermeture est possible.
  */
@@ -33,14 +39,20 @@ class PauseActivity : ComponentActivity() {
     private var blocked = false
     private var usage = UsageSessions.Summary()
 
+    private var remainingMs: Long = 0L
     private val remaining = mutableIntStateOf(0)
+    private val breathElapsedMs = mutableLongStateOf(0L)
+    private val reduceMotion = mutableStateOf(false)
+    private val hapticsEnabled = mutableStateOf(true)
+
+    private var lastTickElapsedMs: Long = 0L
+    private var running = false
     private val handler = Handler(Looper.getMainLooper())
     private val tick = object : Runnable {
         override fun run() {
-            if (remaining.intValue > 0) {
-                remaining.intValue -= 1
-                if (remaining.intValue > 0) handler.postDelayed(this, 1000L)
-            }
+            if (!running) return
+            flushClock()
+            handler.postDelayed(this, BreathingGuide.tickIntervalMs(reduceMotion.value))
         }
     }
 
@@ -78,11 +90,28 @@ class PauseActivity : ComponentActivity() {
         val reason = prefs.blockReason(pkg, now)
         blocked = reason != Prefs.Block.NONE
         val riskStart = prefs.riskWindowStart(now)
-        remaining.intValue = when {
+        val computedDelay = when {
             blocked -> 0
             mode == MODE_SESSION_END -> Rules.continueDelay(prefs.baseDelay, riskStart != null)
             else -> prefs.delayFor(pkg, now)
         }
+
+        val savedRemainingMs = if (savedInstanceState?.containsKey(KEY_REMAINING_MS) == true) {
+            savedInstanceState.getLong(KEY_REMAINING_MS)
+        } else {
+            null
+        }
+        val savedBreathMs = if (savedInstanceState?.containsKey(KEY_BREATH_ELAPSED_MS) == true) {
+            savedInstanceState.getLong(KEY_BREATH_ELAPSED_MS)
+        } else {
+            null
+        }
+
+        remainingMs = PauseClock.resolveInitialRemainingMs(savedRemainingMs, blocked, computedDelay)
+        remaining.intValue = PauseClock.remainingSeconds(remainingMs)
+        breathElapsedMs.longValue = PauseClock.resolveInitialBreathElapsedMs(savedBreathMs)
+        reduceMotion.value = isReduceMotionEnabled()
+        hapticsEnabled.value = prefs.hapticGuidance
 
         val ui = PauseUi(
             appLabel = label,
@@ -110,21 +139,42 @@ class PauseActivity : ComponentActivity() {
                     remaining = remaining.intValue,
                     onClose = ::giveUp,
                     onOpen = ::openAnyway,
+                    breathElapsedMs = breathElapsedMs.longValue,
+                    reduceMotion = reduceMotion.value,
+                    hapticsEnabled = hapticsEnabled.value,
+                    onToggleHaptics = { enabled ->
+                        prefs.hapticGuidance = enabled
+                        hapticsEnabled.value = enabled
+                    },
                 )
             }
         }
     }
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        if (running) flushClock()
+        outState.putLong(KEY_REMAINING_MS, remainingMs)
+        outState.putLong(KEY_BREATH_ELAPSED_MS, breathElapsedMs.longValue)
+        super.onSaveInstanceState(outState)
+    }
+
     override fun onResume() {
         super.onResume()
         showingFor = pkg
-        // Le compte à rebours n'avance que si l'écran est visible.
+        reduceMotion.value = isReduceMotionEnabled()
+        // Le compte à rebours et le rythme respiratoire n'avancent que si l'écran est visible.
         handler.removeCallbacks(tick)
-        if (remaining.intValue > 0) handler.postDelayed(tick, 1000L)
+        running = true
+        lastTickElapsedMs = SystemClock.elapsedRealtime()
+        handler.postDelayed(tick, BreathingGuide.tickIntervalMs(reduceMotion.value))
     }
 
     override fun onPause() {
         if (showingFor == pkg) showingFor = null
+        if (running) {
+            flushClock()
+            running = false
+        }
         handler.removeCallbacks(tick)
         super.onPause()
     }
@@ -141,8 +191,27 @@ class PauseActivity : ComponentActivity() {
     }
 
     override fun onDestroy() {
+        running = false
         handler.removeCallbacksAndMessages(null)
         super.onDestroy()
+    }
+
+    private fun flushClock() {
+        val now = SystemClock.elapsedRealtime()
+        val delta = (now - lastTickElapsedMs).coerceAtLeast(0L)
+        lastTickElapsedMs = now
+        if (delta == 0L) return
+        breathElapsedMs.longValue = PauseClock.advanceBreathElapsedMs(breathElapsedMs.longValue, delta)
+        if (remainingMs > 0L) {
+            remainingMs = PauseClock.advanceRemainingMs(remainingMs, delta)
+            remaining.intValue = PauseClock.remainingSeconds(remainingMs)
+        }
+    }
+
+    private fun isReduceMotionEnabled(): Boolean = try {
+        Settings.Global.getFloat(contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
+    } catch (_: Throwable) {
+        false
     }
 
     private fun giveUp() {
@@ -188,6 +257,9 @@ class PauseActivity : ComponentActivity() {
         const val EXTRA_OPENS = "opens"
         const val MODE_OPEN = "open"
         const val MODE_SESSION_END = "session_end"
+
+        private const val KEY_REMAINING_MS = "pause_remaining_ms"
+        private const val KEY_BREATH_ELAPSED_MS = "pause_breath_elapsed_ms"
 
         /** Paquet pour lequel l'écran de pause est actuellement au premier plan. */
         @Volatile

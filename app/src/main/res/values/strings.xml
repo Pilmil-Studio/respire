@@ -5,6 +5,13 @@
     <string name="service_description">Respire detects which app comes to the foreground to show a pause before the apps you chose. If you turn on the Reels or Shorts filter, it also checks the technical IDs of on-screen elements, only in Instagram, YouTube and Facebook, to spot the short-video player. Nothing is stored or sent: the app has no Internet access.</string>
     <string name="pause_hint_blocked">Come back tomorrow.</string>
     <string name="pause_hint_breathe">Breathe in as the circle grows, out as it shrinks.</string>
+    <string name="pause_hint_breathe_static">Follow the steps: breathe in, hold, breathe out.</string>
+    <string name="pause_phase_inhale">Breathe in</string>
+    <string name="pause_phase_hold">Hold</string>
+    <string name="pause_phase_exhale">Breathe out</string>
+    <string name="pause_phase_progress_cd">Step %1$d of %2$d: %3$s, %4$d s</string>
+    <string name="pause_haptics_on">Gentle haptics: on</string>
+    <string name="pause_haptics_off">Gentle haptics: off</string>
     <string name="pause_hint_ready">If it’s really useful, go ahead.</string>
     <string name="pause_title_blocked">Daily limit reached.</string>
     <string name="pause_title_session">Still going?</string>

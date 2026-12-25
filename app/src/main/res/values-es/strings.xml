@@ -4,6 +4,13 @@
     <string name="service_description">Respire detecta qué app pasa a primer plano para mostrar una pausa antes de las que elegiste. Si activas el filtro de Reels o Shorts, también consulta los identificadores técnicos de los elementos en pantalla, solo en Instagram, YouTube y Facebook, para detectar el reproductor de vídeos cortos. No se guarda ni se envía nada: la app no tiene acceso a Internet.</string>
     <string name="pause_hint_blocked">Vuelve mañana.</string>
     <string name="pause_hint_breathe">Inspira cuando el círculo crece, espira cuando se encoge.</string>
+    <string name="pause_hint_breathe_static">Sigue los pasos: inspirar, mantener, espirar.</string>
+    <string name="pause_phase_inhale">Inspirar</string>
+    <string name="pause_phase_hold">Mantener</string>
+    <string name="pause_phase_exhale">Espirar</string>
+    <string name="pause_phase_progress_cd">Paso %1$d de %2$d: %3$s, %4$d s</string>
+    <string name="pause_haptics_on">Vibración suave: activada</string>
+    <string name="pause_haptics_off">Vibración suave: desactivada</string>
     <string name="pause_hint_ready">Si de verdad es útil, adelante.</string>
     <string name="pause_title_blocked">Límite diario alcanzado.</string>
     <string name="pause_title_session">¿De verdad sigues?</string>

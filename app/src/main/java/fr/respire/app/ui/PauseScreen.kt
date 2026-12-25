@@ -1,8 +1,10 @@
 package fr.respire.app.ui
 
+import android.view.HapticFeedbackConstants
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -12,6 +14,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -21,27 +24,39 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
-import fr.respire.app.R
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import fr.respire.app.R
+import fr.respire.shared.BreathingGuide
 
 data class PauseUi(
     val appLabel: String,
@@ -67,8 +82,39 @@ fun PauseScreen(
     remaining: Int,
     onClose: () -> Unit,
     onOpen: () -> Unit,
+    breathElapsedMs: Long = 0L,
+    reduceMotion: Boolean = rememberSystemReduceMotion(),
+    hapticsEnabled: Boolean = true,
+    onToggleHaptics: ((Boolean) -> Unit)? = null,
 ) {
-    var selectedReason by remember { mutableStateOf<Int?>(null) }
+    var selectedReason by rememberSaveable { mutableStateOf<Int?>(null) }
+    val breath = BreathingGuide.stateAt(breathElapsedMs)
+    val guidingActive = !ui.blocked && remaining > 0
+
+    val view = LocalView.current
+    var previousPhase by remember { mutableStateOf<BreathingGuide.Phase?>(null) }
+    LaunchedEffect(breath.phase, hapticsEnabled, guidingActive) {
+        if (!guidingActive) {
+            previousPhase = null
+            return@LaunchedEffect
+        }
+        val cue = BreathingGuide.hapticCueForTransition(
+            previous = previousPhase,
+            current = breath.phase,
+            enabled = hapticsEnabled,
+        )
+        previousPhase = breath.phase
+        when (cue) {
+            BreathingGuide.HapticCue.INHALE_START ->
+                view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+            BreathingGuide.HapticCue.HOLD_START ->
+                view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+            BreathingGuide.HapticCue.EXHALE_START ->
+                view.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK)
+            BreathingGuide.HapticCue.NONE -> Unit
+        }
+    }
+
     // L'écran défile (petit écran, police agrandie) ; la hauteur minimale garde les Spacer à poids
     // en place quand tout tient : Column utilise alors cette hauteur minimale comme cible.
     BoxWithConstraints(
@@ -87,17 +133,21 @@ fun PauseScreen(
         ) {
             AppChip(ui.appLabel, ui.appIcon)
 
-            Spacer(Modifier.weight(0.6f))
+            Spacer(Modifier.weight(0.5f))
 
             BreathingCircles(
-                Modifier
-                    .fillMaxWidth(0.72f)
-                    .widthIn(max = 300.dp)
-                    .aspectRatio(1f)
+                modifier = Modifier
+                    .fillMaxWidth(0.68f)
+                    .widthIn(max = 280.dp)
+                    .aspectRatio(1f),
+                elapsedMs = breathElapsedMs,
+                reduceMotion = reduceMotion,
             ) {
                 if (remaining > 0) {
+                    val countdownCd = stringResource(R.string.fmt_seconds, remaining)
                     Text(
                         remaining.toString(),
+                        modifier = Modifier.semantics { contentDescription = countdownCd },
                         fontFamily = Fraunces,
                         fontWeight = FontWeight.Normal,
                         fontSize = 64.sp,
@@ -106,19 +156,59 @@ fun PauseScreen(
                 }
             }
 
+            if (guidingActive) {
+                BreathingPhaseGuide(
+                    state = breath,
+                    reduceMotion = reduceMotion,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 18.dp),
+                )
+            }
+
             Text(
                 text = when {
                     ui.riskBlocked -> stringResource(R.string.pause_hint_risk)
                     ui.blocked -> stringResource(R.string.pause_hint_blocked)
+                    remaining > 0 && reduceMotion -> stringResource(R.string.pause_hint_breathe_static)
                     remaining > 0 -> stringResource(R.string.pause_hint_breathe)
                     else -> stringResource(R.string.pause_hint_ready)
                 },
-                modifier = Modifier.padding(top = 20.dp),
+                modifier = Modifier.padding(top = 14.dp),
                 fontFamily = Nunito,
                 fontSize = 15.sp,
                 color = Calme.Muted,
                 textAlign = TextAlign.Center,
             )
+
+            if (onToggleHaptics != null && !ui.blocked) {
+                val hapticsLabel = stringResource(
+                    if (hapticsEnabled) R.string.pause_haptics_on else R.string.pause_haptics_off,
+                )
+                Box(
+                    modifier = Modifier
+                        .padding(top = 10.dp)
+                        .heightIn(min = 48.dp)
+                        .clip(RoundedCornerShape(50))
+                        .background(if (hapticsEnabled) Calme.SageTint else Calme.Chip)
+                        .toggleable(
+                            value = hapticsEnabled,
+                            role = Role.Switch,
+                            onValueChange = onToggleHaptics,
+                        )
+                        .padding(horizontal = 16.dp, vertical = 10.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        text = hapticsLabel,
+                        fontFamily = Nunito,
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 14.sp,
+                        color = if (hapticsEnabled) Calme.SageDark else Calme.InkSoft,
+                        textAlign = TextAlign.Center,
+                    )
+                }
+            }
 
             Text(
                 text = when {
@@ -127,7 +217,9 @@ fun PauseScreen(
                     ui.sessionEnd -> stringResource(R.string.pause_title_session)
                     else -> stringResource(R.string.pause_title_open)
                 },
-                modifier = Modifier.padding(top = 32.dp),
+                modifier = Modifier
+                    .padding(top = 24.dp)
+                    .semantics { heading() },
                 fontFamily = Fraunces,
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 28.sp,
@@ -159,6 +251,7 @@ fun PauseScreen(
                 fontFamily = Nunito,
                 fontSize = 15.sp,
                 color = Calme.Muted,
+                textAlign = TextAlign.Center,
             )
 
             if (!ui.blocked && !ui.sessionEnd) {
@@ -168,7 +261,6 @@ fun PauseScreen(
                     R.string.pause_reason_habit,
                 )
                 // FlowRow et non Row : trois pastilles ne tiennent pas toujours sur une ligne (écran étroit, police agrandie).
-                // Avec une Row, la dernière était écrasée et son libellé coupé lettre par lettre ; ici la pastille passe à la ligne entière.
                 FlowRow(
                     Modifier.padding(top = 14.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
@@ -178,16 +270,22 @@ fun PauseScreen(
                         val chosen = selectedReason == idx
                         Box(
                             Modifier
+                                .heightIn(min = 48.dp)
                                 .clip(RoundedCornerShape(50))
                                 .background(if (chosen) Calme.SageTint else Calme.Chip)
-                                .clickable(role = Role.RadioButton) { selectedReason = if (chosen) null else idx }
-                                .padding(horizontal = 12.dp, vertical = 6.dp),
+                                .selectable(
+                                    selected = chosen,
+                                    role = Role.RadioButton,
+                                    onClick = { selectedReason = if (chosen) null else idx },
+                                )
+                                .padding(horizontal = 14.dp, vertical = 10.dp),
+                            contentAlignment = Alignment.Center,
                         ) {
                             Text(
                                 stringResource(resId),
                                 fontFamily = Nunito,
                                 fontWeight = if (chosen) FontWeight.Bold else FontWeight.SemiBold,
-                                fontSize = 13.sp,
+                                fontSize = 14.sp,
                                 textAlign = TextAlign.Center,
                                 color = if (chosen) Calme.SageDark else Calme.InkSoft,
                             )
@@ -208,19 +306,132 @@ fun PauseScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(top = 8.dp)
-                        .height(48.dp),
+                        .heightIn(min = 48.dp),
                 ) {
                     Text(
                         if (remaining > 0) stringResource(R.string.pause_wait, verb, remaining) else verb,
                         fontFamily = Nunito,
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 15.sp,
+                        textAlign = TextAlign.Center,
                         color = if (remaining == 0) Calme.SageDark else Calme.Muted,
                     )
                 }
             }
         }
     }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun BreathingPhaseGuide(
+    state: BreathingGuide.State,
+    reduceMotion: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    val activeLabel = phaseLabel(state.phase)
+    val secondsLabel = stringResource(R.string.fmt_seconds, state.phaseSecondsRemaining)
+    val progressFraction = if (reduceMotion) state.steppedPhaseProgress else state.phaseProgress
+    val progressCd = stringResource(
+        R.string.pause_phase_progress_cd,
+        state.activeStepIndex + 1,
+        state.totalSteps,
+        activeLabel,
+        state.phaseSecondsRemaining,
+    )
+
+    Column(
+        modifier = modifier,
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        // Seul le nom de phase porte liveRegion = Polite : TalkBack annonce chaque changement
+        // de phase une seule fois, sans répéter toutes les secondes.
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Text(
+                text = activeLabel,
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                fontFamily = Fraunces,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 22.sp,
+                color = Calme.Ink,
+            )
+            Text(
+                text = "· $secondsLabel",
+                fontFamily = Nunito,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 18.sp,
+                color = Calme.SageDark,
+            )
+        }
+
+        // Progression calme (lisse en mode normal, par paliers d'une seconde en reduceMotion).
+        Box(
+            modifier = Modifier
+                .padding(top = 10.dp)
+                .fillMaxWidth(0.72f)
+                .widthIn(max = 260.dp)
+                .height(6.dp)
+                .clip(RoundedCornerShape(50))
+                .background(Calme.Chip)
+                .clearAndSetSemantics { contentDescription = progressCd },
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxHeight()
+                    .fillMaxWidth(progressFraction.coerceIn(0f, 1f))
+                    .clip(RoundedCornerShape(50))
+                    .background(Calme.Sage),
+            )
+        }
+
+        // Frise des trois étapes lisible sans couleur (bordure + graisse + fond) et sans animation.
+        FlowRow(
+            modifier = Modifier
+                .padding(top = 10.dp)
+                .clearAndSetSemantics { },
+            horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            val steps = listOf(
+                BreathingGuide.Phase.INHALE,
+                BreathingGuide.Phase.HOLD,
+                BreathingGuide.Phase.EXHALE,
+            )
+            steps.forEach { step ->
+                val isActive = step == state.phase
+                val border = if (isActive) {
+                    BorderStroke(1.5.dp, Calme.SageDark)
+                } else {
+                    BorderStroke(1.dp, Calme.Divider)
+                }
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(50))
+                        .background(if (isActive) Calme.SageTint else Calme.Chip)
+                        .border(border, RoundedCornerShape(50))
+                        .padding(horizontal = 10.dp, vertical = 4.dp),
+                ) {
+                    Text(
+                        text = phaseLabel(step),
+                        fontFamily = Nunito,
+                        fontWeight = if (isActive) FontWeight.Bold else FontWeight.Normal,
+                        fontSize = 13.sp,
+                        color = if (isActive) Calme.SageDark else Calme.InkSoft,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun phaseLabel(phase: BreathingGuide.Phase): String = when (phase) {
+    BreathingGuide.Phase.INHALE -> stringResource(R.string.pause_phase_inhale)
+    BreathingGuide.Phase.HOLD -> stringResource(R.string.pause_phase_hold)
+    BreathingGuide.Phase.EXHALE -> stringResource(R.string.pause_phase_exhale)
 }
 
 @Composable
