@@ -156,17 +156,19 @@ class PauseService : AccessibilityService() {
             scheduleShortCheck(pre.delayMs)
             return
         }
-        val explore = (pre as ShortFormGuard.PreScan.Scan).explore
+        val explore = BuildConfig.DEBUG && (pre as ShortFormGuard.PreScan.Scan).explore
 
-        val roots = ShortFormBlocker.roots(this, pkg) { prefs.recordShortFailure(Prefs.FAIL_TREE_ERROR) }
+        val roots = ShortFormBlocker.roots(this, pkg) {
+            if (BuildConfig.DEBUG) prefs.recordShortFailure(Prefs.FAIL_TREE_ERROR)
+        }
         if (roots.isEmpty()) {
-            prefs.recordShortFailure(Prefs.FAIL_NO_WINDOW)
+            if (BuildConfig.DEBUG) prefs.recordShortFailure(Prefs.FAIL_NO_WINDOW)
             return
         }
 
         val result = ShortFormBlocker.scan(roots, pkg, explore)
         val post = shortGuard.afterScan(now, result)
-        if (post.saveDiagnostic) {
+        if (BuildConfig.DEBUG && post.saveDiagnostic) {
             prefs.saveShortDiagnostic(pkg, result)
         }
 
@@ -198,7 +200,7 @@ class PauseService : AccessibilityService() {
         if (pkg in ShortFormBlocker.PACKAGES) {
             onShortFormCandidate(pkg)
             // Facebook : on garde le nom technique des écrans pour le diagnostic.
-            if (pkg == ShortFormBlocker.FACEBOOK && prefs.blockFacebookReels &&
+            if (BuildConfig.DEBUG && pkg == ShortFormBlocker.FACEBOOK && prefs.blockFacebookReels &&
                 event.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
             ) {
                 event.className?.toString()?.takeIf { it.startsWith("com.facebook") }
