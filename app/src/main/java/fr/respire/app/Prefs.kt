@@ -243,7 +243,11 @@ class Prefs(context: Context) {
             val screens = sp.getString("scr_$pkg", null)
             if (!screens.isNullOrEmpty()) append('\n').append("écrans récents : ").append(screens)
         }
-        sp.edit().putString("diag_$pkg", text).apply()
+        val edit = sp.edit().putString("diag_$pkg", text)
+        if (pkg == ShortFormBlocker.FACEBOOK && r.method == "exploration") {
+            edit.putString(K_FB_EXPLORATION, text)
+        }
+        edit.apply()
     }
 
     /**
@@ -272,6 +276,7 @@ class Prefs(context: Context) {
     fun shortDiagnostic(): String {
         val screens = listOf(ShortFormBlocker.YOUTUBE, ShortFormBlocker.INSTAGRAM, ShortFormBlocker.FACEBOOK)
             .mapNotNull { sp.getString("diag_$it", null) }
+        val facebookExploration = sp.getString(K_FB_EXPLORATION, null)
         val fails = listOf(FAIL_NO_WINDOW to "aucune fenêtre lisible", FAIL_TREE_ERROR to "erreur de lecture de l'arbre")
             .mapNotNull { (kind, label) ->
                 val n = sp.getInt("fail_$kind", 0)
@@ -280,7 +285,8 @@ class Prefs(context: Context) {
                     .format(java.util.Date(sp.getLong("fail_at_$kind", 0L)))
                 "$label : $n fois, dernière le $at"
             }
-        return (screens + listOfNotNull(fails.takeIf { it.isNotEmpty() }?.joinToString("\n")))
+        return (screens + listOfNotNull(facebookExploration)).distinct()
+            .plus(listOfNotNull(fails.takeIf { it.isNotEmpty() }?.joinToString("\n")))
             .joinToString("\n\n")
     }
 
@@ -420,6 +426,7 @@ class Prefs(context: Context) {
         private const val K_REELS = "block_reels"
         private const val K_SHORTS = "block_shorts"
         const val K_FB_REELS = "block_fb_reels"
+        private const val K_FB_EXPLORATION = "diag_fb_exploration"
         val SHORT_FILTER_KEYS = setOf(K_REELS, K_SHORTS, K_FB_REELS)
         private const val K_RISK_ON = "risk_on"
         private const val K_RISK_START = "risk_start"

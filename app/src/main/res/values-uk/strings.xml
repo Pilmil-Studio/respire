@@ -78,10 +78,8 @@
     <string name="picker_search">Пошук застосунку</string>
     <string name="picker_loading">Завантаження…</string>
     <string name="short_fb_title">Приховати Facebook Reels (Facebook англійською)</string>
-    <string name="short_fb_note">Працює, коли Facebook налаштований англійською; інші мови ще збираємо. Відкрийте Reel у Facebook, скопіюйте діагностику нижче й надішліть її через «Залишити відгук», щоб додати вашу мову.</string>
     <string name="picker_suggest_title">Часто відкриваються машинально</string>
     <string name="picker_all_title">Усі застосунки</string>
-    <string name="diag_link">Не працює? Діагностика</string>
     <string name="diag_title">Діагностика Reels і Shorts</string>
     <string name="diag_hint">Відкрийте Short у YouTube або Reel в Instagram, поверніться сюди й скопіюйте текст.</string>
     <string name="diag_empty">Ще немає даних.</string>
