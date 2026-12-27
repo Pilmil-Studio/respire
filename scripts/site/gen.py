@@ -63,20 +63,20 @@ T = {
     foot_license="Respire, by Pilmil Studio. Free software under the MPL-2.0 license.",
     foot_src="Source code", foot_privacy="Privacy policy",
     p_title="Privacy policy",
-    p_date="Last updated: 28 October 2026",
+    p_date="Last updated: 27 December 2026",
     p_sections=[
         ("In short", ["Respire collects no personal data. It has no Internet permission, no analytics, no ads and no account. Everything it records stays on your phone."]),
         ("What Respire accesses", [
             "<ul><li>The name of the app coming to the foreground, through Android's accessibility service, to show a pause before the apps you chose.</li>"
-            "<li>If you turn on the Reels or Shorts filter: the technical IDs of on-screen elements, only inside Instagram, YouTube and Facebook, to detect the short-video player. Text, messages and images are never read.</li>"
+            "<li>If you turn on a Reels or Shorts filter, Respire checks technical element IDs in Instagram and YouTube, or accessibility labels for player elements in Facebook. It uses these to detect the short-video player.</li>"
             "<li>The list of installed apps that have an icon, so you can choose which ones to slow down.</li></ul>"]),
         ("What Respire stores, on your phone only", [
             "<ul><li>Your settings and the apps you chose.</li>"
             "<li>The times of recent pauses and opens (last 24 hours), used for waits and limits.</li>"
             "<li>Daily and hourly counts of pauses, opens, times you gave up and Reels or Shorts skipped, kept for up to 60 days.</li>"
-            "<li>A short diagnostic text listing technical element IDs, if you use the filters.</li></ul>",
+            "<li>Older versions and development builds may store a diagnostic report with technical IDs and Facebook accessibility labels. An older report can remain in app storage after an update.</li></ul>",
             "This data stays in the app's private storage. Other apps cannot read it, and it is not included in Android cloud backups."]),
-        ("What Respire shares", ["Nothing. Without the Internet permission, the app cannot send data. The diagnostic text only leaves the app if you tap Copy and paste it yourself."]),
+        ("What Respire shares", ["Nothing. Without the Internet permission, the app cannot send data. Versions with a diagnostic screen let you copy the report yourself."]),
         ("Deleting your data", ["Uninstall Respire, or clear its storage in Settings, Apps, Respire, Storage."]),
         ("Changes", ["Any change to this policy will be published on this page with a new date."]),
         ("Contact", [f'Respire is published by Pilmil Studio, an independent developer. Questions about this policy: <a href="mailto:{MAIL}">{MAIL}</a>, or open an issue on <a href="{ISSUES}">GitHub</a>.']),
@@ -134,20 +134,20 @@ T = {
     foot_license="Respire, par Pilmil Studio. Logiciel libre sous licence MPL-2.0.",
     foot_src="Code source", foot_privacy="Politique de confidentialité",
     p_title="Politique de confidentialité",
-    p_date="Dernière mise à jour : 28 octobre 2026",
+    p_date="Dernière mise à jour : 27 décembre 2026",
     p_sections=[
         ("En bref", ["Respire ne collecte aucune donnée personnelle. Elle n’a ni permission Internet, ni outil de mesure d’audience, ni publicité, ni compte. Tout ce qu’elle enregistre reste sur ton téléphone."]),
         ("Ce à quoi Respire accède", [
             "<ul><li>Le nom de l’appli qui passe au premier plan, via le service d’accessibilité d’Android, pour afficher une pause avant les applis que tu as choisies.</li>"
-            "<li>Si tu actives le filtre Reels ou Shorts : les identifiants techniques des éléments affichés, uniquement dans Instagram, YouTube et Facebook, pour repérer le lecteur de vidéos courtes. Les textes, messages et images ne sont jamais lus.</li>"
+            "<li>Lorsqu’un filtre Reels ou Shorts est activé, Respire consulte les identifiants techniques des éléments dans Instagram et YouTube, ou les libellés d’accessibilité des éléments du lecteur dans Facebook. Ces éléments servent à repérer le lecteur de vidéos courtes.</li>"
             "<li>La liste des applis installées qui ont une icône, pour que tu choisisses celles à freiner.</li></ul>"]),
         ("Ce que Respire enregistre, uniquement sur ton téléphone", [
             "<ul><li>Tes réglages et les applis choisies.</li>"
             "<li>Les heures des pauses et ouvertures récentes (dernières 24 heures), utilisées pour les attentes et les limites.</li>"
             "<li>Les comptes par jour et par heure des pauses, ouvertures, renoncements et Reels ou Shorts écartés, conservés 60 jours au plus.</li>"
-            "<li>Un court texte de diagnostic listant des identifiants techniques, si tu utilises les filtres.</li></ul>",
+            "<li>Les anciennes versions et les versions de développement peuvent conserver un relevé de diagnostic avec des identifiants techniques et des libellés d’accessibilité de Facebook. Un ancien relevé peut rester dans le stockage de l’appli après une mise à jour.</li></ul>",
             "Ces données restent dans le stockage privé de l’appli. Les autres applis ne peuvent pas les lire, et elles ne sont pas incluses dans les sauvegardes Android dans le cloud."]),
-        ("Ce que Respire partage", ["Rien. Sans permission Internet, l’appli ne peut pas envoyer de données. Le texte de diagnostic ne sort de l’appli que si tu appuies sur Copier et que tu le colles toi-même."]),
+        ("Ce que Respire partage", ["Rien. Sans permission Internet, l’appli ne peut pas envoyer de données. Le relevé peut être copié manuellement depuis les versions qui comportent un écran de diagnostic."]),
         ("Supprimer tes données", ["Désinstalle Respire, ou vide son stockage dans Paramètres, Applications, Respire, Stockage."]),
         ("Modifications", ["Toute modification de cette politique sera publiée sur cette page avec une nouvelle date."]),
         ("Contact", [f'Respire est publiée par Pilmil Studio, développeur indépendant. Pour toute question sur cette politique : <a href="mailto:{MAIL}">{MAIL}</a>, ou ouvre une issue sur <a href="{ISSUES}">GitHub</a>.']),

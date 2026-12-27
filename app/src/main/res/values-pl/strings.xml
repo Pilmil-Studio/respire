@@ -78,10 +78,8 @@
     <string name="picker_search">Szukaj aplikacji</string>
     <string name="picker_loading">Wczytywanie aplikacji…</string>
     <string name="short_fb_title">Ukryj Facebook Reels (Facebook po angielsku)</string>
-    <string name="short_fb_note">Działa, gdy Facebook jest ustawiony na angielski; inne języki są w trakcie zbierania. Otwórz Reela na Facebooku, skopiuj diagnostykę poniżej i prześlij ją przez „Wyślij opinię”, aby dodać twój język.</string>
     <string name="picker_suggest_title">Często otwierane odruchowo</string>
     <string name="picker_all_title">Wszystkie aplikacje</string>
-    <string name="diag_link">Nie działa? Diagnostyka</string>
     <string name="diag_title">Diagnostyka Reels i Shorts</string>
     <string name="diag_hint">Otwórz Shorta w YouTube (lub Reela na Instagramie), wróć tutaj i skopiuj ten tekst.</string>
     <string name="diag_empty">Brak danych. Włącz filtr i otwórz YouTube lub Instagram.</string>

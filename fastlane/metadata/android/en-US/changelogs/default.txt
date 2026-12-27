@@ -1,4 +1,3 @@
 • The Reels filter now also works in Facebook when Facebook is set to English; other languages are still being collected.
-• The diagnostic lists Facebook interface labels and can be copied in one tap.
 • TalkBack labels on the "+" buttons of the app list.
 • Texts completed in all six languages, concurrency fix in the counters.

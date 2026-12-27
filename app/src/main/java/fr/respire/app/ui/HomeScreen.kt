@@ -71,7 +71,7 @@ data class HomeUi(
     val blockFacebookReels: Boolean = false,
     val facebookInstalled: Boolean = false,
     val shortsBlockedToday: Int,
-    val diagnostic: String,
+    val diagnostic: String?,
     val days: List<DayDetail>,
     val risk: RiskUi,
     /** Version installée, affichée en bas de l'accueil pour vérifier une mise à jour. */
@@ -171,7 +171,6 @@ fun HomeScreen(
                             ui = ui,
                             onEnable = { onSetShortForm(it, true) },
                             onRequestDisable = { disabling = it },
-                            onShowDiag = { showDiag = true },
                         )
                     }
                 }
@@ -227,7 +226,7 @@ fun HomeScreen(
                             onOpenPrivacy = { onOpenLink(privacyUrl) },
                             onOpenFeedback = { onOpenLink("https://github.com/Pilmil-Studio/respire/issues") },
                             onOpenSource = { onOpenLink("https://github.com/Pilmil-Studio/respire") },
-                            onShowDiag = { showDiag = true },
+                            onShowDiag = if (ui.diagnostic != null) ({ showDiag = true }) else null,
                             onReplayOnboarding = onReplayOnboarding,
                             onShowDisclosure = { showDisclosure = true },
                         )
@@ -253,7 +252,7 @@ fun HomeScreen(
         AppDialog(app, appWeek(app.pkg), ui.weekLabels.takeLast(7)) { openApp = null }
     }
 
-    if (showDiag) {
+    if (showDiag && ui.diagnostic != null) {
         DiagnosticDialog(ui.diagnostic) { showDiag = false }
     }
 

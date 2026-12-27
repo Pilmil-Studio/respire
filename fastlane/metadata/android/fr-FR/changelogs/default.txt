@@ -1,4 +1,3 @@
 • Le filtre Reels fonctionne aussi dans Facebook quand Facebook est en anglais ; autres langues en cours de relevé.
-• Le diagnostic relève les libellés d'écran de Facebook et se copie en un geste.
 • Libellés TalkBack sur les boutons « + » de la liste d'applis.
 • Textes complétés dans les six langues, correctif de concurrence dans les compteurs.

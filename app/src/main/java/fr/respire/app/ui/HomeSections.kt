@@ -92,13 +92,12 @@ internal fun AppsSection(
     }
 }
 
-/** Section « Vidéos courtes » : interrupteurs Reels / Shorts / Facebook et lien vers le diagnostic. */
+/** Section « Vidéos courtes » : interrupteurs Reels / Shorts / Facebook. */
 @Composable
 internal fun ShortFormSection(
     ui: HomeUi,
     onEnable: (ShortKind) -> Unit,
     onRequestDisable: (ShortKind) -> Unit,
-    onShowDiag: () -> Unit,
 ) {
     Column {
         SectionTitle(stringResource(R.string.section_short))
@@ -115,27 +114,11 @@ internal fun ShortFormSection(
                 ShortRow(stringResource(R.string.short_fb_title), ui.blockFacebookReels) { on ->
                     if (on) onEnable(ShortKind.FACEBOOK) else onRequestDisable(ShortKind.FACEBOOK)
                 }
-                if (ui.blockFacebookReels) {
-                    Text(
-                        stringResource(R.string.short_fb_note),
-                        modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp),
-                        fontFamily = Nunito, fontSize = 13.sp, color = Calme.Muted,
-                    )
-                }
             }
             Text(
                 stringResource(R.string.short_note),
-                modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp),
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 16.dp),
                 fontFamily = Nunito, fontSize = 13.sp, color = Calme.Muted,
-            )
-            Text(
-                stringResource(R.string.diag_link),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp)
-                    .clickable(role = Role.Button, onClick = onShowDiag)
-                    .padding(16.dp),
-                fontFamily = Nunito, fontWeight = FontWeight.Bold, fontSize = 14.sp, color = Calme.Sage,
             )
         }
     }
@@ -333,7 +316,7 @@ internal fun AboutSection(
     onOpenPrivacy: () -> Unit,
     onOpenFeedback: () -> Unit,
     onOpenSource: () -> Unit,
-    onShowDiag: () -> Unit,
+    onShowDiag: (() -> Unit)?,
     onReplayOnboarding: () -> Unit,
     onShowDisclosure: () -> Unit,
 ) {
@@ -382,19 +365,21 @@ internal fun AboutSection(
                 color = Calme.Sage,
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center,
             )
-            Text(
-                stringResource(R.string.diag_title),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp)
-                    .clickable(role = Role.Button, onClick = onShowDiag)
-                    .padding(top = 8.dp),
-                fontFamily = Nunito,
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 13.sp,
-                color = Calme.Sage,
-                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-            )
+            if (onShowDiag != null) {
+                Text(
+                    stringResource(R.string.diag_title),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
+                        .clickable(role = Role.Button, onClick = onShowDiag)
+                        .padding(top = 8.dp),
+                    fontFamily = Nunito,
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 13.sp,
+                    color = Calme.Sage,
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                )
+            }
             PilmilLegalBlock()
         }
     }
