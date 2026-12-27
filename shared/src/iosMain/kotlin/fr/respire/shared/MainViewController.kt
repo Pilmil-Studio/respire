@@ -286,7 +286,6 @@ fun MainViewController(): UIViewController = ComposeUIViewController {
                             reminderState = ReminderStateLogic.afterToggle(requested, granted)
                         }
                     },
-                    modifier = Modifier.heightIn(min = 48.dp),
                 ) {
                     Text(
                         text = if (reminderState == ReminderState.ENABLED) {
