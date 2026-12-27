@@ -1,4 +1,3 @@
 • El filtro de Reels también funciona en Facebook cuando Facebook está en inglés; otros idiomas, en recopilación.
-• El diagnóstico recoge las etiquetas de pantalla de Facebook y se copia con un toque.
 • Etiquetas de TalkBack en los botones «+» de la lista de apps.
 • Textos completados en los seis idiomas, corrección de concurrencia en los contadores.
