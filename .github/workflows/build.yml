@@ -57,6 +57,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: respire
+          retention-days: 3
           path: |
             Respire.apk
             Respire.aab
