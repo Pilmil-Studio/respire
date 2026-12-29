@@ -25,10 +25,10 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: Lancer les tests et le lint
+      - name: Lancer les tests, le lint et la qualité
         run: |
           chmod +x gradlew
-          ./gradlew testReleaseUnitTest lintDebug --no-daemon
+          ./gradlew testReleaseUnitTest lintDebug detekt ktlintCheck --no-daemon
 
       - name: Récupérer la clé d'envoi (si les secrets existent)
         env:

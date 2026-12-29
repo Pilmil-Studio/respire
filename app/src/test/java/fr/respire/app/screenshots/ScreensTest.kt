@@ -68,7 +68,7 @@ abstract class ScreensBase(locale: String, echantillon: () -> SampleBase) {
             selected = setOf(Sample.flux.pkg, Sample.videos.pkg, Sample.reseau.pkg),
             onToggle = { _, _ -> },
             onBack = {},
-    )
+        )
     }
 
     /** Le geste principal : la respiration avant l'ouverture d'une appli (compte à rebours en cours). */
@@ -85,7 +85,7 @@ abstract class ScreensBase(locale: String, echantillon: () -> SampleBase) {
             remaining = 7,
             onClose = {},
             onOpen = {},
-    )
+        )
     }
 
     /** Quota du jour atteint : l'appli reste fermée. */
@@ -102,7 +102,7 @@ abstract class ScreensBase(locale: String, echantillon: () -> SampleBase) {
             remaining = 0,
             onClose = {},
             onOpen = {},
-    )
+        )
     }
 }
 
