@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="service_label">Respire: pausa antes de las apps</string>
-    <string name="service_description">Respire detecta qué app pasa a primer plano para mostrar una pausa antes de las que elegiste. Si activas el filtro de Reels o Shorts, también consulta los identificadores técnicos de los elementos en pantalla, solo en Instagram, YouTube y Facebook, para detectar el reproductor de vídeos cortos. No se guarda ni se envía nada: la app no tiene acceso a Internet.</string>
+    <string name="service_description">Respire detecta qué app pasa a primer plano para mostrar una pausa antes de las que elegiste. Si activas un filtro de vídeos cortos, también consulta los identificadores técnicos de los elementos en pantalla, solo en Instagram, YouTube, Facebook, TikTok y Snapchat, para detectar el reproductor de vídeos cortos. No se guarda ni se envía nada: la app no tiene acceso a Internet.</string>
     <string name="pause_hint_blocked">Vuelve mañana.</string>
     <string name="pause_hint_breathe">Inspira cuando el círculo crece, espira cuando se encoge.</string>
     <string name="pause_hint_ready">Si de verdad es útil, adelante.</string>
@@ -47,9 +47,13 @@
     <string name="section_short">Vídeos cortos</string>
     <string name="short_reels_title">Ocultar los Reels de Instagram</string>
     <string name="short_shorts_title">Ocultar los Shorts de YouTube</string>
+    <string name="short_tiktok_title">Ocultar el feed de TikTok</string>
+    <string name="short_spotlight_title">Ocultar Snapchat Spotlight</string>
     <string name="short_note">El resto de la app sigue disponible. Un Reel que te envían por mensaje se abre igualmente.</string>
     <string name="toast_reels_blocked">Reels ocultados por Respire</string>
     <string name="toast_shorts_blocked">Shorts ocultados por Respire</string>
+    <string name="toast_tiktok_blocked">Feed de TikTok ocultado por Respire</string>
+    <string name="toast_spotlight_blocked">Spotlight ocultado por Respire</string>
     <string name="loosen_short_title">¿Desactivar este filtro?</string>
     <string name="loosen_short_what">Los %1$s volverán a verse.</string>
     <string name="loosen_short_confirm">Desactivar</string>
@@ -122,7 +126,7 @@
 
 A qué accede:
 • El nombre de la app que pasa a primer plano, para mostrar una pausa antes de las apps que elegiste.
-• Si activas el filtro de Reels o Shorts: los identificadores técnicos de los elementos en pantalla, solo en Instagram, YouTube y Facebook, para detectar el reproductor de vídeos cortos. Nunca se leen textos, mensajes ni imágenes.
+• Si activas un filtro de vídeos cortos: los identificadores técnicos de los elementos en pantalla, solo en Instagram, YouTube, Facebook, TikTok y Snapchat, para detectar el reproductor de vídeos cortos. Nunca se leen textos, mensajes ni imágenes.
 
 Qué hace con ello: se usa solo en tu teléfono, en el momento en que se lee. No se recopila, envía ni comparte nada. Respire no tiene permiso de Internet.</string>
     <string name="disclosure_accept">Acepto</string>

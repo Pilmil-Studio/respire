@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="service_label">Respire: пауза перед відкриттям застосунків</string>
-    <string name="service_description">Respire визначає, який застосунок відкривається на передньому плані, щоб показати коротку дихальну паузу. Якщо увімкнено фільтр Reels або Shorts, перевіряються лише технічні ідентифікатори елементів в Instagram, YouTube та Facebook. Жодні дані не зберігаються і не передаються: застосунок не має доступу до Інтернету.</string>
+    <string name="service_description">Respire визначає, який застосунок відкривається на передньому плані, щоб показати коротку дихальну паузу. Якщо увімкнено фільтр коротких відео, перевіряються лише технічні ідентифікатори елементів в Instagram, YouTube, Facebook, TikTok та Snapchat. Жодні дані не зберігаються і не передаються: застосунок не має доступу до Інтернету.</string>
     <string name="pause_hint_blocked">Повертайтеся завтра.</string>
     <string name="pause_hint_breathe">Вдихайте, коли коло росте, видихайте, коли зменшується.</string>
     <string name="pause_hint_ready">Якщо це справді потрібно — відкривайте.</string>
@@ -48,9 +48,13 @@
     <string name="section_short">Короткі відео</string>
     <string name="short_reels_title">Приховати Instagram Reels</string>
     <string name="short_shorts_title">Приховати YouTube Shorts</string>
+    <string name="short_tiktok_title">Приховати стрічку TikTok</string>
+    <string name="short_spotlight_title">Приховати Snapchat Spotlight</string>
     <string name="short_note">Інші функції застосунку працюють як зазвичай.</string>
     <string name="toast_reels_blocked">Reels приховано Respire</string>
     <string name="toast_shorts_blocked">Shorts приховано Respire</string>
+    <string name="toast_tiktok_blocked">Стрічку TikTok приховано Respire</string>
+    <string name="toast_spotlight_blocked">Spotlight приховано Respire</string>
     <string name="loosen_short_title">Вимкнути цей фільтр?</string>
     <string name="loosen_short_what">%1$s знову відображатимуться.</string>
     <string name="loosen_short_confirm">Вимкнути</string>
@@ -123,7 +127,7 @@
 
 До чого має доступ:
 • Назва застосунку на передньому плані, щоб показати дихальну паузу.
-• Якщо увімкнено фільтр Reels або Shorts: технічні ідентифікатори елементів в Instagram, YouTube та Facebook. Тексти, повідомлення та зображення ніколи не зчитуються.
+• Якщо увімкнено фільтр коротких відео: технічні ідентифікатори елементів в Instagram, YouTube, Facebook, TikTok та Snapchat. Тексти, повідомлення та зображення ніколи не зчитуються.
 
 Усі дані залишаються виключно на вашому телефоні. Respire не має дозволу на доступ до Інтернету.</string>
     <string name="disclosure_accept">Погоджуюся</string>

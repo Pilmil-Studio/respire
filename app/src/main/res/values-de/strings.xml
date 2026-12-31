@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="service_label">Respire: Pause vor Apps</string>
-    <string name="service_description">Respire erkennt, welche App in den Vordergrund kommt, um vor den von dir gewählten Apps eine Pause anzuzeigen. Wenn du den Reels- oder Shorts-Filter aktivierst, prüft es außerdem die technischen IDs der Bildschirmelemente, nur in Instagram, YouTube und Facebook, um den Kurzvideo-Player zu erkennen. Nichts wird gespeichert oder gesendet: Die App hat keinen Internetzugriff.</string>
+    <string name="service_description">Respire erkennt, welche App in den Vordergrund kommt, um vor den von dir gewählten Apps eine Pause anzuzeigen. Wenn du einen Kurzvideo-Filter aktivierst, prüft es außerdem die technischen IDs der Bildschirmelemente, nur in Instagram, YouTube, Facebook, TikTok und Snapchat, um den Kurzvideo-Player zu erkennen. Nichts wird gespeichert oder gesendet: Die App hat keinen Internetzugriff.</string>
     <string name="pause_hint_blocked">Komm morgen wieder.</string>
     <string name="pause_hint_breathe">Atme ein, wenn der Kreis wächst, und aus, wenn er schrumpft.</string>
     <string name="pause_hint_ready">Wenn es wirklich nützlich ist, nur zu.</string>
@@ -46,9 +46,13 @@
     <string name="section_short">Kurzvideos</string>
     <string name="short_reels_title">Instagram Reels ausblenden</string>
     <string name="short_shorts_title">YouTube Shorts ausblenden</string>
+    <string name="short_tiktok_title">TikTok-Feed ausblenden</string>
+    <string name="short_spotlight_title">Snapchat Spotlight ausblenden</string>
     <string name="short_note">Der Rest der App bleibt nutzbar. Ein Reel, das dir jemand per Nachricht schickt, öffnet sich trotzdem.</string>
     <string name="toast_reels_blocked">Reels von Respire ausgeblendet</string>
     <string name="toast_shorts_blocked">Shorts von Respire ausgeblendet</string>
+    <string name="toast_tiktok_blocked">TikTok-Feed von Respire ausgeblendet</string>
+    <string name="toast_spotlight_blocked">Spotlight von Respire ausgeblendet</string>
     <string name="loosen_short_title">Diesen Filter ausschalten?</string>
     <string name="loosen_short_what">%1$s werden wieder angezeigt.</string>
     <string name="loosen_short_confirm">Ausschalten</string>
@@ -121,7 +125,7 @@
 
 Worauf sie zugreift:
 • Den Namen der App, die in den Vordergrund kommt, um vor den von dir gewählten Apps eine Pause anzuzeigen.
-• Wenn du den Reels- oder Shorts-Filter aktivierst: die technischen IDs der Bildschirmelemente, nur in Instagram, YouTube und Facebook, um den Kurzvideo-Player zu erkennen. Texte, Nachrichten und Bilder werden nie gelesen.
+• Wenn du einen Kurzvideo-Filter aktivierst: die technischen IDs der Bildschirmelemente, nur in Instagram, YouTube, Facebook, TikTok und Snapchat, um den Kurzvideo-Player zu erkennen. Texte, Nachrichten und Bilder werden nie gelesen.
 
 Was damit passiert: Die Daten werden nur auf deinem Handy verwendet, in dem Moment, in dem sie gelesen werden. Nichts wird erfasst, gesendet oder geteilt. Respire hat keine Internetberechtigung.</string>
     <string name="disclosure_accept">Ich stimme zu</string>

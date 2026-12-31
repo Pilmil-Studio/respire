@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="service_label">Respire: oddech przed otwarciem aplikacji</string>
-    <string name="service_description">Respire wykrywa, która aplikacja pojawia się na pierwszym planie, aby wyświetlić chwilę oddechu przed wybranymi aplikacjami. Jeśli włączysz filtr Reels lub Shorts, sprawdza również techniczne identyfikatory widoków wyłącznie w Instagramie, YouTube i Facebooku, aby rozpoznać odtwarzacz krótkich filmów. Nic nie jest zapisywane ani wysyłane: aplikacja nie ma dostępu do Internetu.</string>
+    <string name="service_description">Respire wykrywa, która aplikacja pojawia się na pierwszym planie, aby wyświetlić chwilę oddechu przed wybranymi aplikacjami. Jeśli włączysz filtr krótkich filmów, sprawdza również techniczne identyfikatory widoków wyłącznie w Instagramie, YouTube, Facebooku, TikToku i Snapchacie, aby rozpoznać odtwarzacz krótkich filmów. Nic nie jest zapisywane ani wysyłane: aplikacja nie ma dostępu do Internetu.</string>
     <string name="pause_hint_blocked">Wróć jutro.</string>
     <string name="pause_hint_breathe">Weź wdech, gdy koło rośnie, i wydech, gdy maleje.</string>
     <string name="pause_hint_ready">Jeśli to naprawdę potrzebne, śmiało.</string>
@@ -48,9 +48,13 @@
     <string name="section_short">Krótkie filmy</string>
     <string name="short_reels_title">Ukryj Instagram Reels</string>
     <string name="short_shorts_title">Ukryj YouTube Shorts</string>
+    <string name="short_tiktok_title">Ukryj kanał TikTok</string>
+    <string name="short_spotlight_title">Ukryj Snapchat Spotlight</string>
     <string name="short_note">Reszta aplikacji działa normalnie. Reel wysłany w wiadomości prywatnej nadal się otworzy.</string>
     <string name="toast_reels_blocked">Reels ukryte przez Respire</string>
     <string name="toast_shorts_blocked">Shorts ukryte przez Respire</string>
+    <string name="toast_tiktok_blocked">Kanał TikTok ukryty przez Respire</string>
+    <string name="toast_spotlight_blocked">Spotlight ukryty przez Respire</string>
     <string name="loosen_short_title">Wyłączyć ten filtr?</string>
     <string name="loosen_short_what">%1$s będą znów widoczne.</string>
     <string name="loosen_short_confirm">Wyłącz</string>
@@ -123,7 +127,7 @@
 
 Do czego ma dostęp:
 • Nazwa aplikacji otwieranej na pierwszym planie, aby wyświetlić chwilę oddechu.
-• Jeśli włączysz filtr Reels lub Shorts: techniczne identyfikatory widoków w Instagramie, YouTube i Facebooku, aby rozpoznać odtwarzacz krótkich filmów. Teksty, wiadomości i obrazy nigdy nie są odczytywane.
+• Jeśli włączysz filtr krótkich filmów: techniczne identyfikatory widoków wyłącznie w Instagramie, YouTube, Facebooku, TikToku i Snapchacie, aby rozpoznać odtwarzacz krótkich filmów. Teksty, wiadomości i obrazy nigdy nie są odczytywane.
 
 Co dzieje się z danymi: wszystko zostaje wyłącznie w telefonie. Respire nie ma uprawnień do Internetu.</string>
     <string name="disclosure_accept">Rozumiem i akceptuję</string>
