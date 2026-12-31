@@ -287,6 +287,36 @@ class PrefsTest {
         assertTrue(sp.contains("keep_me"))
     }
 
+    @Test
+    fun facebookDiagnostic_keepsLatestExplorationAfterQuickScan() {
+        val pkg = ShortFormBlocker.FACEBOOK
+        val exploration = ShortFormBlocker.Result(
+            blocked = false,
+            windows = 1,
+            method = "exploration",
+            nodes = 12,
+            durationMs = 20,
+            seen = emptyList(),
+            reason = "lecteur non trouvé",
+            descriptions = listOf("Libellé de test"),
+        )
+        prefs.saveShortDiagnostic(pkg, exploration)
+        assertEquals(1, prefs.shortDiagnostic().split("méthode exploration").size - 1)
+
+        prefs.saveShortDiagnostic(
+            pkg,
+            exploration.copy(method = "rapide", nodes = 0, durationMs = 3, descriptions = emptyList()),
+        )
+        val diag = Prefs(FakeContext(sp)).shortDiagnostic()
+        assertTrue(diag.contains("méthode rapide"))
+        assertTrue(diag.contains("méthode exploration"))
+        assertTrue(diag.contains("Libellé de test"))
+
+        prefs.saveShortDiagnostic(pkg, exploration.copy(descriptions = listOf("Libellé suivant")))
+        assertTrue(prefs.shortDiagnostic().contains("Libellé suivant"))
+        assertFalse(prefs.shortDiagnostic().contains("Libellé de test"))
+    }
+
     private class FakeContext(private val prefs: SharedPreferences) : ContextWrapper(null) {
         override fun getApplicationContext(): Context = this
         override fun getSharedPreferences(name: String?, mode: Int): SharedPreferences = prefs

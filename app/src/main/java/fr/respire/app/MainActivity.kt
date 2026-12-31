@@ -271,7 +271,7 @@ class MainActivity : ComponentActivity() {
             blockFacebookReels = prefs.blockFacebookReels,
             facebookInstalled = packageManager.getLaunchIntentForPackage(ShortFormBlocker.FACEBOOK) != null,
             shortsBlockedToday = prefs.shortsBlockedToday(),
-            diagnostic = prefs.shortDiagnostic(),
+            diagnostic = if (BuildConfig.DEBUG) prefs.shortDiagnostic() else null,
             days = weekDays(),
             risk = RiskUi(
                 enabled = prefs.riskEnabled,
