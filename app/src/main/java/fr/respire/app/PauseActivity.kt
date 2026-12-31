@@ -42,6 +42,7 @@ class PauseActivity : ComponentActivity() {
     private var remainingMs: Long = 0L
     private val remaining = mutableIntStateOf(0)
     private val breathElapsedMs = mutableLongStateOf(0L)
+    private val clockRunning = mutableStateOf(false)
     private val reduceMotion = mutableStateOf(false)
     private val hapticsEnabled = mutableStateOf(true)
 
@@ -141,6 +142,7 @@ class PauseActivity : ComponentActivity() {
                     onClose = ::giveUp,
                     onOpen = ::openAnyway,
                     breathElapsedMs = breathElapsedMs.longValue,
+                    clockRunning = clockRunning.value,
                     reduceMotion = reduceMotion.value,
                     hapticsEnabled = hapticsEnabled.value,
                     onToggleHaptics = { enabled ->
@@ -167,6 +169,7 @@ class PauseActivity : ComponentActivity() {
         // Le compte à rebours et le rythme respiratoire n'avancent que si l'écran est visible.
         handler.removeCallbacks(tick)
         running = true
+        clockRunning.value = true
         lastTickElapsedMs = SystemClock.elapsedRealtime()
         handler.postDelayed(tick, BreathingGuide.tickIntervalMs(reduceMotion.value))
     }
@@ -177,6 +180,7 @@ class PauseActivity : ComponentActivity() {
             flushClock()
             running = false
         }
+        clockRunning.value = false
         handler.removeCallbacks(tick)
         super.onPause()
     }
@@ -194,6 +198,7 @@ class PauseActivity : ComponentActivity() {
 
     override fun onDestroy() {
         running = false
+        clockRunning.value = false
         handler.removeCallbacksAndMessages(null)
         super.onDestroy()
     }

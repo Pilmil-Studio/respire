@@ -151,8 +151,12 @@ object BreathingGuide {
         }
     }
 
-    /** Intervalle de rafraîchissement recommandé : 250 ms pour la lecture des phases et secondes sans recomposer tout l'écran. */
-    fun tickIntervalMs(reduceMotion: Boolean): Long = 250L
+    const val TICK_INTERVAL_MS = 250L
+    const val REDUCED_MOTION_TICK_INTERVAL_MS = 500L
+
+    /** Intervalle de rafraîchissement recommandé : 250 ms en mode fluide, 500 ms en mode sans mouvement. */
+    fun tickIntervalMs(reduceMotion: Boolean): Long =
+        if (reduceMotion) REDUCED_MOTION_TICK_INTERVAL_MS else TICK_INTERVAL_MS
 
     private fun easeInOut(t: Float): Float {
         val clamped = t.coerceIn(0f, 1f)

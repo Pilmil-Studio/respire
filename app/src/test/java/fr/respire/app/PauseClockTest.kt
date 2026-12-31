@@ -58,4 +58,39 @@ class PauseClockTest {
         assertEquals(0L, PauseClock.resolveInitialBreathElapsedMs(-50L))
         assertEquals(3_200L, PauseClock.resolveInitialBreathElapsedMs(3_200L))
     }
+
+    @Test
+    fun translucentPauseAndResumeResyncsDiscInterpolationIncludingAtZeroCountdown() {
+        // À t = 2 s (« Inspirer »), une activité translucide recouvre la pause pendant 5 s sans onStop.
+        val pausedAtMs = 2_000L
+        // Pendant onPause (clockRunning = false), l'interpolation ne dérive pas malgré 5 s écoulées.
+        assertEquals(
+            2_000L,
+            PauseClock.interpolateBreathElapsedMs(
+                anchorElapsedMs = pausedAtMs,
+                frameDeltaMs = 5_000L,
+                clockRunning = false,
+            ),
+        )
+        // À onResume (y compris si remainingMs vaut déjà 0), l'interpolation repart de 2 000 ms.
+        assertEquals(0L, PauseClock.advanceRemainingMs(0L, 250L))
+        assertEquals(
+            2_080L,
+            PauseClock.interpolateBreathElapsedMs(
+                anchorElapsedMs = pausedAtMs,
+                frameDeltaMs = 80L,
+                clockRunning = true,
+            ),
+        )
+        val afterFirstTick = PauseClock.advanceBreathElapsedMs(pausedAtMs, 250L)
+        assertEquals(2_250L, afterFirstTick)
+        assertEquals(
+            2_310L,
+            PauseClock.interpolateBreathElapsedMs(
+                anchorElapsedMs = afterFirstTick,
+                frameDeltaMs = 60L,
+                clockRunning = true,
+            ),
+        )
+    }
 }

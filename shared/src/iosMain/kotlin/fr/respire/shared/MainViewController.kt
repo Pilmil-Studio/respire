@@ -43,18 +43,27 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.platform.Font
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.ComposeUIViewController
 import kotlin.time.TimeSource
+import kotlinx.cinterop.ExperimentalForeignApi
+import kotlinx.cinterop.addressOf
+import kotlinx.cinterop.usePinned
 import kotlinx.coroutines.delay
+import platform.Foundation.NSBundle
+import platform.Foundation.NSData
 import platform.Foundation.NSUserDefaults
+import platform.Foundation.dataWithContentsOfFile
 import platform.UIKit.UIAccessibilityIsReduceMotionEnabled
 import platform.UIKit.UIImpactFeedbackGenerator
 import platform.UIKit.UIImpactFeedbackStyle
 import platform.UIKit.UIViewController
+import platform.posix.memcpy
 
 private const val PREF_IOS_HAPTICS = "respire_ios_haptic_guidance"
 
@@ -75,6 +84,41 @@ private fun phaseLabelFr(phase: BreathingGuide.Phase): String = when (phase) {
     BreathingGuide.Phase.INHALE -> "Inspirer"
     BreathingGuide.Phase.HOLD -> "Retenir"
     BreathingGuide.Phase.EXHALE -> "Expirer"
+}
+
+@OptIn(ExperimentalForeignApi::class)
+private fun loadBundledFontBytes(name: String): ByteArray? {
+    val path = NSBundle.mainBundle.pathForResource(name, ofType = "ttf")
+        ?: NSBundle.mainBundle.pathForResource(name, ofType = "ttf", inDirectory = "Fonts")
+        ?: return null
+    val data = NSData.dataWithContentsOfFile(path) ?: return null
+    val length = data.length.toInt()
+    if (length <= 0) return null
+    val bytes = ByteArray(length)
+    bytes.usePinned { pinned ->
+        memcpy(pinned.addressOf(0), data.bytes, data.length)
+    }
+    return bytes
+}
+
+private fun iosGuideSansFamily(): FontFamily {
+    val regular = loadBundledFontBytes("plus_jakarta_sans_regular") ?: return FontFamily.SansSerif
+    val semiBold = loadBundledFontBytes("plus_jakarta_sans_semibold") ?: regular
+    val bold = loadBundledFontBytes("plus_jakarta_sans_bold") ?: semiBold
+    return FontFamily(
+        Font(identity = "plus_jakarta_sans_regular", data = regular, weight = FontWeight.Normal),
+        Font(identity = "plus_jakarta_sans_semibold", data = semiBold, weight = FontWeight.SemiBold),
+        Font(identity = "plus_jakarta_sans_bold", data = bold, weight = FontWeight.Bold),
+    )
+}
+
+private fun iosGuideMonoFamily(): FontFamily {
+    val regular = loadBundledFontBytes("jetbrains_mono_regular") ?: return FontFamily.Monospace
+    val semiBold = loadBundledFontBytes("jetbrains_mono_semibold") ?: regular
+    return FontFamily(
+        Font(identity = "jetbrains_mono_regular", data = regular, weight = FontWeight.Normal),
+        Font(identity = "jetbrains_mono_semibold", data = semiBold, weight = FontWeight.SemiBold),
+    )
 }
 
 /** Point d'entrée iOS de Respire (guidage respiratoire multimodal et rappel local ; pas d'interception d'applis tant que l'entitlement Screen Time n'est pas accordé). */
@@ -145,6 +189,9 @@ fun MainViewController(): UIViewController = ComposeUIViewController {
 
     val activePhaseText = phaseLabelFr(state.phase)
     val progressFraction = if (reduceMotion) state.steppedPhaseProgress else state.phaseProgress
+    val sansFamily = remember { iosGuideSansFamily() }
+    val monoFamily = remember { iosGuideMonoFamily() }
+    val controlShape = RoundedCornerShape(4.dp)
 
     MaterialTheme {
         Surface(modifier = Modifier.fillMaxSize(), color = bgColor) {
@@ -160,6 +207,7 @@ fun MainViewController(): UIViewController = ComposeUIViewController {
                     text = "Respire",
                     modifier = Modifier.semantics { heading() },
                     color = titleColor,
+                    fontFamily = FontFamily.Serif,
                     fontSize = 24.sp,
                     fontWeight = FontWeight.SemiBold,
                 )
@@ -178,8 +226,9 @@ fun MainViewController(): UIViewController = ComposeUIViewController {
                         text = "${state.phaseSecondsRemaining} s",
                         modifier = Modifier.clearAndSetSemantics { },
                         color = Color.White,
-                        fontSize = 32.sp,
-                        fontWeight = FontWeight.Bold,
+                        fontFamily = monoFamily,
+                        fontSize = 30.sp,
+                        fontWeight = FontWeight.SemiBold,
                     )
                 }
                 Spacer(Modifier.height(22.dp))
@@ -191,13 +240,15 @@ fun MainViewController(): UIViewController = ComposeUIViewController {
                         text = activePhaseText,
                         modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                         color = titleColor,
+                        fontFamily = FontFamily.Serif,
                         fontSize = 22.sp,
                         fontWeight = FontWeight.SemiBold,
                     )
                     Text(
                         text = "· ${state.phaseSecondsRemaining} s",
                         color = subColor,
-                        fontSize = 18.sp,
+                        fontFamily = monoFamily,
+                        fontSize = 17.sp,
                         fontWeight = FontWeight.SemiBold,
                     )
                 }
@@ -207,7 +258,7 @@ fun MainViewController(): UIViewController = ComposeUIViewController {
                         .fillMaxWidth(0.75f)
                         .widthIn(max = 260.dp)
                         .height(6.dp)
-                        .clip(RoundedCornerShape(50))
+                        .clip(controlShape)
                         .background(chipColor)
                         .clearAndSetSemantics {
                             contentDescription =
@@ -218,7 +269,7 @@ fun MainViewController(): UIViewController = ComposeUIViewController {
                         modifier = Modifier
                             .fillMaxHeight()
                             .fillMaxWidth(progressFraction.coerceIn(0f, 1f))
-                            .clip(RoundedCornerShape(50))
+                            .clip(controlShape)
                             .background(barFill),
                     )
                 }
@@ -232,17 +283,18 @@ fun MainViewController(): UIViewController = ComposeUIViewController {
                         val isActive = step == state.phase
                         Box(
                             modifier = Modifier
-                                .clip(RoundedCornerShape(50))
+                                .clip(controlShape)
                                 .background(if (isActive) activeTint else chipColor)
                                 .border(
                                     BorderStroke(if (isActive) 1.5.dp else 1.dp, if (isActive) activeBorder else inactiveBorder),
-                                    RoundedCornerShape(50),
+                                    controlShape,
                                 )
                                 .padding(horizontal = 10.dp, vertical = 4.dp),
                         ) {
                             Text(
                                 text = phaseLabelFr(step),
                                 color = if (isActive) titleColor else mutedColor,
+                                fontFamily = sansFamily,
                                 fontSize = 13.sp,
                                 fontWeight = if (isActive) FontWeight.Bold else FontWeight.Normal,
                             )
@@ -257,6 +309,7 @@ fun MainViewController(): UIViewController = ComposeUIViewController {
                         "Cadence 4 s / 6 s : inspirer, expirer."
                     },
                     color = mutedColor,
+                    fontFamily = sansFamily,
                     fontSize = 14.sp,
                     textAlign = TextAlign.Center,
                 )
@@ -267,17 +320,20 @@ fun MainViewController(): UIViewController = ComposeUIViewController {
                         hapticsEnabled = next
                         saveIosHapticsEnabled(next)
                     },
+                    shape = controlShape,
                     modifier = Modifier.heightIn(min = 48.dp),
                 ) {
                     Text(
                         text = if (hapticsEnabled) "Repère tactile : activé" else "Repère tactile : désactivé",
                         color = titleColor,
+                        fontFamily = sansFamily,
                         textAlign = TextAlign.Center,
                     )
                 }
                 Spacer(Modifier.height(12.dp))
                 OutlinedButton(
                     modifier = Modifier.heightIn(min = 48.dp),
+                    shape = controlShape,
                     onClick = {
                         val requested = reminderState != ReminderState.ENABLED
                         IosBreathingReminder.setEnabled(requested) { granted ->

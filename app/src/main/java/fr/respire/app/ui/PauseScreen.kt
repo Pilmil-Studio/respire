@@ -82,6 +82,7 @@ fun PauseScreen(
     onClose: () -> Unit,
     onOpen: () -> Unit,
     breathElapsedMs: Long = 0L,
+    clockRunning: Boolean = true,
     pattern: BreathingGuide.Pattern = BreathingGuide.Pattern.COHERENCE,
     reduceMotion: Boolean = rememberSystemReduceMotion(),
     hapticsEnabled: Boolean = true,
@@ -142,6 +143,7 @@ fun PauseScreen(
                     .widthIn(max = 220.dp)
                     .aspectRatio(1f),
                 elapsedMs = breathElapsedMs,
+                clockRunning = clockRunning,
                 pattern = pattern,
                 reduceMotion = reduceMotion,
             ) {
@@ -150,9 +152,9 @@ fun PauseScreen(
                     Text(
                         remaining.toString(),
                         modifier = Modifier.semantics { contentDescription = countdownCd },
-                        fontFamily = Fraunces,
-                        fontWeight = FontWeight.Normal,
-                        fontSize = 56.sp,
+                        fontFamily = JetBrainsMono,
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 48.sp,
                         color = Calme.Ink,
                     )
                 }
@@ -178,7 +180,7 @@ fun PauseScreen(
                     else -> stringResource(R.string.pause_hint_ready)
                 },
                 modifier = Modifier.padding(top = 10.dp),
-                fontFamily = Nunito,
+                fontFamily = PlusJakartaSans,
                 fontSize = 15.sp,
                 color = Calme.Muted,
                 textAlign = TextAlign.Center,
@@ -192,8 +194,15 @@ fun PauseScreen(
                     modifier = Modifier
                         .padding(top = 8.dp)
                         .heightIn(min = 48.dp)
-                        .clip(RoundedCornerShape(50))
+                        .clip(RoundedCornerShape(4.dp))
                         .background(if (hapticsEnabled) Calme.SageTint else Calme.Chip)
+                        .border(
+                            BorderStroke(
+                                if (hapticsEnabled) 1.5.dp else 1.dp,
+                                if (hapticsEnabled) Calme.SageDark else Calme.Divider,
+                            ),
+                            RoundedCornerShape(4.dp),
+                        )
                         .toggleable(
                             value = hapticsEnabled,
                             role = Role.Switch,
@@ -204,7 +213,7 @@ fun PauseScreen(
                 ) {
                     Text(
                         text = hapticsLabel,
-                        fontFamily = Nunito,
+                        fontFamily = PlusJakartaSans,
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 14.sp,
                         color = if (hapticsEnabled) Calme.SageDark else Calme.InkSoft,
@@ -363,9 +372,9 @@ private fun BreathingPhaseGuide(
             )
             Text(
                 text = "· $secondsLabel",
-                fontFamily = Nunito,
+                fontFamily = JetBrainsMono,
                 fontWeight = FontWeight.SemiBold,
-                fontSize = 18.sp,
+                fontSize = 17.sp,
                 color = Calme.SageDark,
             )
         }
@@ -378,7 +387,7 @@ private fun BreathingPhaseGuide(
                 .fillMaxWidth(0.72f)
                 .widthIn(max = 260.dp)
                 .height(6.dp)
-                .clip(RoundedCornerShape(50))
+                .clip(RoundedCornerShape(4.dp))
                 .background(Calme.Chip)
                 .clearAndSetSemantics { },
         ) {
@@ -386,7 +395,7 @@ private fun BreathingPhaseGuide(
                 modifier = Modifier
                     .fillMaxHeight()
                     .fillMaxWidth(progressFraction.coerceIn(0f, 1f))
-                    .clip(RoundedCornerShape(50))
+                    .clip(RoundedCornerShape(4.dp))
                     .background(Calme.Sage),
             )
         }
@@ -408,14 +417,14 @@ private fun BreathingPhaseGuide(
                 }
                 Box(
                     modifier = Modifier
-                        .clip(RoundedCornerShape(50))
+                        .clip(RoundedCornerShape(4.dp))
                         .background(if (isActive) Calme.SageTint else Calme.Chip)
-                        .border(border, RoundedCornerShape(50))
+                        .border(border, RoundedCornerShape(4.dp))
                         .padding(horizontal = 10.dp, vertical = 4.dp),
                 ) {
                     Text(
                         text = phaseLabel(step),
-                        fontFamily = Nunito,
+                        fontFamily = PlusJakartaSans,
                         fontWeight = if (isActive) FontWeight.Bold else FontWeight.Normal,
                         fontSize = 13.sp,
                         color = if (isActive) Calme.SageDark else Calme.InkSoft,

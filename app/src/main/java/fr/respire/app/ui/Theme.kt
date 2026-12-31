@@ -39,6 +39,17 @@ val Nunito = FontFamily(
     Font(R.font.nunito_bold, FontWeight.Bold),
 )
 
+val PlusJakartaSans = FontFamily(
+    Font(R.font.plus_jakarta_sans_regular, FontWeight.Normal),
+    Font(R.font.plus_jakarta_sans_semibold, FontWeight.SemiBold),
+    Font(R.font.plus_jakarta_sans_bold, FontWeight.Bold),
+)
+
+val JetBrainsMono = FontFamily(
+    Font(R.font.jetbrains_mono_regular, FontWeight.Normal),
+    Font(R.font.jetbrains_mono_semibold, FontWeight.SemiBold),
+)
+
 private val scheme = lightColorScheme(
     primary = Calme.Sage,
     onPrimary = Color.White,

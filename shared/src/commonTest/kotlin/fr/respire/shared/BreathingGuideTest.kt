@@ -137,7 +137,7 @@ class BreathingGuideTest {
     @Test
     fun tickIntervalAndPatternValidation() {
         assertEquals(250L, BreathingGuide.tickIntervalMs(reduceMotion = false))
-        assertEquals(250L, BreathingGuide.tickIntervalMs(reduceMotion = true))
+        assertEquals(500L, BreathingGuide.tickIntervalMs(reduceMotion = true))
         assertFailsWith<IllegalArgumentException> { BreathingGuide.Pattern(0L, 1_000L, 5_000L) }
         assertFailsWith<IllegalArgumentException> { BreathingGuide.Pattern(4_000L, -1L, 5_000L) }
         assertFailsWith<IllegalArgumentException> { BreathingGuide.Pattern(4_000L, 1_000L, 0L) }

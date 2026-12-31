@@ -37,4 +37,22 @@ object PauseClock {
     /** Avance l'horloge respiratoire d'un intervalle monotone [deltaMs] >= 0. */
     fun advanceBreathElapsedMs(breathElapsedMs: Long, deltaMs: Long): Long =
         breathElapsedMs.coerceAtLeast(0L) + deltaMs.coerceAtLeast(0L)
+
+    /**
+     * Interpole la position respiratoire entre deux battements de l'activité.
+     * En pause ([clockRunning] == false), fige exactement sur [anchorElapsedMs] sans dérive.
+     * En marche, borne l'avance locale à [maxFrameLeadMs] au-delà du dernier battement reçu afin
+     * qu'une suspension suivie d'une reprise (sans recréation, même à compte à rebours nul)
+     * garde toujours les disques alignés sur le guidage textuel.
+     */
+    fun interpolateBreathElapsedMs(
+        anchorElapsedMs: Long,
+        frameDeltaMs: Long,
+        clockRunning: Boolean,
+        maxFrameLeadMs: Long = 300L,
+    ): Long {
+        val base = anchorElapsedMs.coerceAtLeast(0L)
+        if (!clockRunning) return base
+        return base + frameDeltaMs.coerceIn(0L, maxFrameLeadMs.coerceAtLeast(0L))
+    }
 }

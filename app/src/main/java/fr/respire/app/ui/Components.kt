@@ -59,6 +59,7 @@ import androidx.compose.ui.unit.sp
 fun BreathingCircles(
     modifier: Modifier = Modifier,
     elapsedMs: Long? = null,
+    clockRunning: Boolean = true,
     pattern: BreathingGuide.Pattern = BreathingGuide.Pattern.COHERENCE,
     reduceMotion: Boolean = rememberSystemReduceMotion(),
     content: @Composable BoxScope.() -> Unit,
@@ -72,18 +73,23 @@ fun BreathingCircles(
         s2 = s1
         s3 = s1
     } else if (elapsedMs != null) {
-        var frameOffsetMs by remember { mutableLongStateOf(0L) }
-        val baseElapsedMs = remember { elapsedMs }
-        LaunchedEffect(pattern, reduceMotion) {
-            var startFrameMs = -1L
-            while (true) {
-                withFrameMillis { now ->
-                    if (startFrameMs < 0L) startFrameMs = now
-                    frameOffsetMs = (now - startFrameMs).coerceAtLeast(0L)
+        var frameDeltaMs by remember(elapsedMs, clockRunning) { mutableLongStateOf(0L) }
+        if (clockRunning) {
+            LaunchedEffect(elapsedMs, clockRunning, pattern, reduceMotion) {
+                var startFrameMs = -1L
+                while (true) {
+                    withFrameMillis { now ->
+                        if (startFrameMs < 0L) startFrameMs = now
+                        frameDeltaMs = (now - startFrameMs).coerceAtLeast(0L)
+                    }
                 }
             }
         }
-        val smoothMs = if (frameOffsetMs > 0L) baseElapsedMs + frameOffsetMs else elapsedMs
+        val smoothMs = fr.respire.app.PauseClock.interpolateBreathElapsedMs(
+            anchorElapsedMs = elapsedMs,
+            frameDeltaMs = frameDeltaMs,
+            clockRunning = clockRunning,
+        )
         s1 = BreathingGuide.discScaleAt(smoothMs, 0L, pattern, reduceMotion = false)
         s2 = BreathingGuide.discScaleAt(smoothMs, 400L, pattern, reduceMotion = false)
         s3 = BreathingGuide.discScaleAt(smoothMs, 800L, pattern, reduceMotion = false)
