@@ -8,9 +8,9 @@ SITE = Path(__file__).resolve().parent
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else SITE.parents[1] / "docs"
 
 EN = {
-    "title": 'Respire: a pause before the apps you open on autopilot',
-    "description": 'Free, open-source Android app against doomscrolling. A breathing pause before the apps you open without thinking, session and daily limits, Reels and Shorts filter. No trackers.',
-    "lead": 'Respire is a free Android app that puts a breathing pause in front of the apps you open without thinking. Close them in one tap, or wait a few seconds and open them on purpose.',
+    "title": 'Reduce mindless scrolling on Android | Respire',
+    "description": 'Take a breathing pause before opening selected Android apps. Respire also offers time limits and a Reels and Shorts filter. Free and offline.',
+    "lead": 'You unlock your phone to check the time and your thumb is already heading for a feed. On Android, Respire puts a short breathing pause before the apps you choose. Then you decide whether to open them.',
 
     # Guides et réglages du téléphone
     "guides_title": 'Guides: less screen time | Respire',
@@ -25,9 +25,9 @@ EN = {
 }
 
 FR = {
-    "title": 'Respire : une pause avant les applis ouvertes par réflexe',
-    "description": 'Appli Android qui place une courte pause de respiration devant les applis que vous choisissez, avec des limites que vous réglez et un filtre pour les Reels et les Shorts. Gratuite, libre, sans accès à Internet.',
-    "lead": 'Respire place quelques secondes de respiration devant les applis Android que vous choisissez, le temps de décider si vous voulez vraiment les ouvrir.',
+    "title": 'Réduire le défilement par réflexe sur Android | Respire',
+    "description": 'Faites une pause avant les applis ouvertes par réflexe. Respire propose aussi des limites et un filtre Reels et Shorts. Gratuit et hors ligne.',
+    "lead": 'Vous déverrouillez votre téléphone pour regarder l’heure et votre pouce file déjà vers un fil d’actualité. Sur Android, Respire place une courte pause de respiration devant les applis que vous choisissez. Ensuite, vous décidez si vous voulez les ouvrir.',
 
     # Limites et liens de la page d’accueil
     "limits": 'Les limites.',
