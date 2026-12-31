@@ -15,6 +15,28 @@ class PauseClockTest {
     }
 
     @Test
+    fun unblockBeforeRecreationAppliesFreshDelayInsteadOfZero() {
+        assertEquals(
+            10_000L,
+            PauseClock.resolveInitialRemainingMs(
+                savedRemainingMs = 0L,
+                blocked = false,
+                computedDelaySeconds = 10,
+                wasBlocked = true,
+            ),
+        )
+        assertEquals(
+            0L,
+            PauseClock.resolveInitialRemainingMs(
+                savedRemainingMs = 0L,
+                blocked = false,
+                computedDelaySeconds = 10,
+                wasBlocked = false,
+            ),
+        )
+    }
+
+    @Test
     fun remainingSecondsRoundsUpUntilZero() {
         assertEquals(0, PauseClock.remainingSeconds(0L))
         assertEquals(0, PauseClock.remainingSeconds(-10L))

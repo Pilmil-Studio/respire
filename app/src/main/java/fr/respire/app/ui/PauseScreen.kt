@@ -7,7 +7,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -83,12 +82,13 @@ fun PauseScreen(
     onClose: () -> Unit,
     onOpen: () -> Unit,
     breathElapsedMs: Long = 0L,
+    pattern: BreathingGuide.Pattern = BreathingGuide.Pattern.COHERENCE,
     reduceMotion: Boolean = rememberSystemReduceMotion(),
     hapticsEnabled: Boolean = true,
     onToggleHaptics: ((Boolean) -> Unit)? = null,
 ) {
     var selectedReason by rememberSaveable { mutableStateOf<Int?>(null) }
-    val breath = BreathingGuide.stateAt(breathElapsedMs)
+    val breath = BreathingGuide.stateAt(breathElapsedMs, pattern)
     val guidingActive = !ui.blocked && remaining > 0
 
     val view = LocalView.current
@@ -115,9 +115,9 @@ fun PauseScreen(
         }
     }
 
-    // L'écran défile (petit écran, police agrandie) ; la hauteur minimale garde les Spacer à poids
-    // en place quand tout tient : Column utilise alors cette hauteur minimale comme cible.
-    BoxWithConstraints(
+    // Les boutons d'action (« Fermer » / « Ouvrir ») restent ancrés en bas hors de la zone défilante :
+    // même sur un petit écran (360×740 dp) ou à grande police, la sortie est toujours visible.
+    Column(
         Modifier
             .fillMaxSize()
             .background(Calme.Ground)
@@ -125,22 +125,24 @@ fun PauseScreen(
     ) {
         Column(
             Modifier
+                .weight(1f)
                 .fillMaxWidth()
-                .heightIn(min = maxHeight)
                 .verticalScroll(rememberScrollState())
-                .padding(start = 28.dp, end = 28.dp, top = 28.dp, bottom = 20.dp),
+                .padding(start = 24.dp, end = 24.dp, top = 16.dp, bottom = 12.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
         ) {
             AppChip(ui.appLabel, ui.appIcon)
 
-            Spacer(Modifier.weight(0.5f))
+            Spacer(Modifier.height(14.dp))
 
             BreathingCircles(
                 modifier = Modifier
-                    .fillMaxWidth(0.68f)
-                    .widthIn(max = 280.dp)
+                    .fillMaxWidth(0.56f)
+                    .widthIn(max = 220.dp)
                     .aspectRatio(1f),
                 elapsedMs = breathElapsedMs,
+                pattern = pattern,
                 reduceMotion = reduceMotion,
             ) {
                 if (remaining > 0) {
@@ -150,7 +152,7 @@ fun PauseScreen(
                         modifier = Modifier.semantics { contentDescription = countdownCd },
                         fontFamily = Fraunces,
                         fontWeight = FontWeight.Normal,
-                        fontSize = 64.sp,
+                        fontSize = 56.sp,
                         color = Calme.Ink,
                     )
                 }
@@ -159,10 +161,11 @@ fun PauseScreen(
             if (guidingActive) {
                 BreathingPhaseGuide(
                     state = breath,
+                    pattern = pattern,
                     reduceMotion = reduceMotion,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = 18.dp),
+                        .padding(top = 12.dp),
                 )
             }
 
@@ -174,7 +177,7 @@ fun PauseScreen(
                     remaining > 0 -> stringResource(R.string.pause_hint_breathe)
                     else -> stringResource(R.string.pause_hint_ready)
                 },
-                modifier = Modifier.padding(top = 14.dp),
+                modifier = Modifier.padding(top = 10.dp),
                 fontFamily = Nunito,
                 fontSize = 15.sp,
                 color = Calme.Muted,
@@ -187,7 +190,7 @@ fun PauseScreen(
                 )
                 Box(
                     modifier = Modifier
-                        .padding(top = 10.dp)
+                        .padding(top = 8.dp)
                         .heightIn(min = 48.dp)
                         .clip(RoundedCornerShape(50))
                         .background(if (hapticsEnabled) Calme.SageTint else Calme.Chip)
@@ -218,12 +221,12 @@ fun PauseScreen(
                     else -> stringResource(R.string.pause_title_open)
                 },
                 modifier = Modifier
-                    .padding(top = 24.dp)
+                    .padding(top = 16.dp)
                     .semantics { heading() },
                 fontFamily = Fraunces,
                 fontWeight = FontWeight.SemiBold,
-                fontSize = 28.sp,
-                lineHeight = 34.sp,
+                fontSize = 26.sp,
+                lineHeight = 32.sp,
                 color = Calme.Ink,
                 textAlign = TextAlign.Center,
             )
@@ -231,7 +234,7 @@ fun PauseScreen(
             if (ui.sessionEnd && ui.usageOpens > 0) {
                 Text(
                     text = pluralStringResource(R.plurals.pause_usage, ui.usageOpens, ui.usageMinutes, ui.usageOpens),
-                    modifier = Modifier.padding(top = 12.dp),
+                    modifier = Modifier.padding(top = 8.dp),
                     fontFamily = Nunito,
                     fontSize = 15.sp,
                     color = Calme.Ink,
@@ -247,7 +250,7 @@ fun PauseScreen(
                 } else {
                     stringResource(R.string.pause_opens, ui.opensToday)
                 },
-                modifier = Modifier.padding(top = 12.dp),
+                modifier = Modifier.padding(top = 8.dp),
                 fontFamily = Nunito,
                 fontSize = 15.sp,
                 color = Calme.Muted,
@@ -262,7 +265,7 @@ fun PauseScreen(
                 )
                 // FlowRow et non Row : trois pastilles ne tiennent pas toujours sur une ligne (écran étroit, police agrandie).
                 FlowRow(
-                    Modifier.padding(top = 14.dp),
+                    Modifier.padding(top = 10.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
@@ -293,9 +296,15 @@ fun PauseScreen(
                     }
                 }
             }
+        }
 
-            Spacer(Modifier.weight(1f))
-
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .background(Calme.Ground)
+                .padding(start = 24.dp, end = 24.dp, top = 8.dp, bottom = 16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
             PillButton(stringResource(R.string.pause_close), onClick = onClose)
 
             if (!ui.blocked) {
@@ -305,7 +314,7 @@ fun PauseScreen(
                     enabled = remaining == 0,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = 8.dp)
+                        .padding(top = 4.dp)
                         .heightIn(min = 48.dp),
                 ) {
                     Text(
@@ -326,19 +335,13 @@ fun PauseScreen(
 @Composable
 private fun BreathingPhaseGuide(
     state: BreathingGuide.State,
+    pattern: BreathingGuide.Pattern,
     reduceMotion: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val activeLabel = phaseLabel(state.phase)
     val secondsLabel = stringResource(R.string.fmt_seconds, state.phaseSecondsRemaining)
     val progressFraction = if (reduceMotion) state.steppedPhaseProgress else state.phaseProgress
-    val progressCd = stringResource(
-        R.string.pause_phase_progress_cd,
-        state.activeStepIndex + 1,
-        state.totalSteps,
-        activeLabel,
-        state.phaseSecondsRemaining,
-    )
 
     Column(
         modifier = modifier,
@@ -368,15 +371,16 @@ private fun BreathingPhaseGuide(
         }
 
         // Progression calme (lisse en mode normal, par paliers d'une seconde en reduceMotion).
+        // Masquée à TalkBack car phase et secondes sont déjà lues juste au-dessus.
         Box(
             modifier = Modifier
-                .padding(top = 10.dp)
+                .padding(top = 8.dp)
                 .fillMaxWidth(0.72f)
                 .widthIn(max = 260.dp)
                 .height(6.dp)
                 .clip(RoundedCornerShape(50))
                 .background(Calme.Chip)
-                .clearAndSetSemantics { contentDescription = progressCd },
+                .clearAndSetSemantics { },
         ) {
             Box(
                 modifier = Modifier
@@ -387,20 +391,15 @@ private fun BreathingPhaseGuide(
             )
         }
 
-        // Frise des trois étapes lisible sans couleur (bordure + graisse + fond) et sans animation.
+        // Frise des étapes construite depuis le rythme actif, lisible sans couleur ni animation.
         FlowRow(
             modifier = Modifier
-                .padding(top = 10.dp)
+                .padding(top = 8.dp)
                 .clearAndSetSemantics { },
             horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            val steps = listOf(
-                BreathingGuide.Phase.INHALE,
-                BreathingGuide.Phase.HOLD,
-                BreathingGuide.Phase.EXHALE,
-            )
-            steps.forEach { step ->
+            pattern.phases.forEach { step ->
                 val isActive = step == state.phase
                 val border = if (isActive) {
                     BorderStroke(1.5.dp, Calme.SageDark)

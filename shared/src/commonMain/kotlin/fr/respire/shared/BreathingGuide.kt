@@ -60,7 +60,7 @@ object BreathingGuide {
         val totalSteps: Int,
     )
 
-    fun stateAt(elapsedMs: Long, pattern: Pattern = Pattern.GUIDED): State {
+    fun stateAt(elapsedMs: Long, pattern: Pattern = Pattern.COHERENCE): State {
         val cycleMs = pattern.cycleMs
         val wrapped = ((elapsedMs % cycleMs) + cycleMs) % cycleMs
         val holdEnd = pattern.inhaleMs + pattern.holdMs
@@ -118,7 +118,7 @@ object BreathingGuide {
     fun discScaleAt(
         elapsedMs: Long,
         offsetMs: Long = 0L,
-        pattern: Pattern = Pattern.GUIDED,
+        pattern: Pattern = Pattern.COHERENCE,
         reduceMotion: Boolean = false,
         minScale: Float = 0.62f,
         maxScale: Float = 1.0f,
@@ -151,8 +151,8 @@ object BreathingGuide {
         }
     }
 
-    /** Intervalle de rafraîchissement recommandé : 250 ms en mode animations réduites pour économiser la batterie. */
-    fun tickIntervalMs(reduceMotion: Boolean): Long = if (reduceMotion) 250L else 50L
+    /** Intervalle de rafraîchissement recommandé : 250 ms pour la lecture des phases et secondes sans recomposer tout l'écran. */
+    fun tickIntervalMs(reduceMotion: Boolean): Long = 250L
 
     private fun easeInOut(t: Float): Float {
         val clamped = t.coerceIn(0f, 1f)

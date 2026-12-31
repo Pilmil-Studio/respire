@@ -26,8 +26,12 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -55,7 +59,7 @@ import androidx.compose.ui.unit.sp
 fun BreathingCircles(
     modifier: Modifier = Modifier,
     elapsedMs: Long? = null,
-    pattern: BreathingGuide.Pattern = BreathingGuide.Pattern.GUIDED,
+    pattern: BreathingGuide.Pattern = BreathingGuide.Pattern.COHERENCE,
     reduceMotion: Boolean = rememberSystemReduceMotion(),
     content: @Composable BoxScope.() -> Unit,
 ) {
@@ -68,9 +72,21 @@ fun BreathingCircles(
         s2 = s1
         s3 = s1
     } else if (elapsedMs != null) {
-        s1 = BreathingGuide.discScaleAt(elapsedMs, 0L, pattern, reduceMotion = false)
-        s2 = BreathingGuide.discScaleAt(elapsedMs, 400L, pattern, reduceMotion = false)
-        s3 = BreathingGuide.discScaleAt(elapsedMs, 800L, pattern, reduceMotion = false)
+        var frameOffsetMs by remember { mutableLongStateOf(0L) }
+        val baseElapsedMs = remember { elapsedMs }
+        LaunchedEffect(pattern, reduceMotion) {
+            var startFrameMs = -1L
+            while (true) {
+                withFrameMillis { now ->
+                    if (startFrameMs < 0L) startFrameMs = now
+                    frameOffsetMs = (now - startFrameMs).coerceAtLeast(0L)
+                }
+            }
+        }
+        val smoothMs = if (frameOffsetMs > 0L) baseElapsedMs + frameOffsetMs else elapsedMs
+        s1 = BreathingGuide.discScaleAt(smoothMs, 0L, pattern, reduceMotion = false)
+        s2 = BreathingGuide.discScaleAt(smoothMs, 400L, pattern, reduceMotion = false)
+        s3 = BreathingGuide.discScaleAt(smoothMs, 800L, pattern, reduceMotion = false)
     } else {
         val transition = rememberInfiniteTransition(label = "respiration")
         val a1 by transition.breath(0)

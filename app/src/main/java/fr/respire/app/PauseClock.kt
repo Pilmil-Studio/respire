@@ -15,9 +15,10 @@ object PauseClock {
         savedRemainingMs: Long?,
         blocked: Boolean,
         computedDelaySeconds: Int,
+        wasBlocked: Boolean = false,
     ): Long {
         if (blocked) return 0L
-        if (savedRemainingMs != null) return savedRemainingMs.coerceAtLeast(0L)
+        if (savedRemainingMs != null && !wasBlocked) return savedRemainingMs.coerceAtLeast(0L)
         return computedDelaySeconds.coerceAtLeast(0) * 1000L
     }
 

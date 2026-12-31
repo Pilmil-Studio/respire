@@ -110,9 +110,11 @@ fun MainViewController(): UIViewController = ComposeUIViewController {
         }
     }
 
-    val state = BreathingGuide.stateAt(elapsedMs)
+    val pattern = BreathingGuide.Pattern.COHERENCE
+    val state = BreathingGuide.stateAt(elapsedMs, pattern)
     val scale = BreathingGuide.discScaleAt(
         elapsedMs = elapsedMs,
+        pattern = pattern,
         reduceMotion = reduceMotion,
         minScale = 0.72f,
         maxScale = 1.0f,
@@ -226,11 +228,7 @@ fun MainViewController(): UIViewController = ComposeUIViewController {
                     horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    listOf(
-                        BreathingGuide.Phase.INHALE,
-                        BreathingGuide.Phase.HOLD,
-                        BreathingGuide.Phase.EXHALE,
-                    ).forEach { step ->
+                    pattern.phases.forEach { step ->
                         val isActive = step == state.phase
                         Box(
                             modifier = Modifier
@@ -254,9 +252,9 @@ fun MainViewController(): UIViewController = ComposeUIViewController {
                 Spacer(Modifier.height(12.dp))
                 Text(
                     text = if (reduceMotion) {
-                        "Animations réduites : suis les étapes inspirer, retenir, expirer."
+                        "Animations réduites : suivez les étapes inspirer, expirer."
                     } else {
-                        "Cadence 4 s / 1 s / 5 s : inspirer, retenir, expirer."
+                        "Cadence 4 s / 6 s : inspirer, expirer."
                     },
                     color = mutedColor,
                     fontSize = 14.sp,
@@ -300,7 +298,7 @@ fun MainViewController(): UIViewController = ComposeUIViewController {
                 if (reminderState == ReminderState.PERMISSION_DENIED) {
                     Spacer(Modifier.height(10.dp))
                     Text(
-                        text = "Les notifications sont désactivées pour Respire. Autorise-les dans Réglages > Respire pour activer le rappel quotidien.",
+                        text = "Les notifications sont désactivées pour Respire. Autorisez-les dans Réglages > Respire pour activer le rappel quotidien.",
                         modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                         color = warnColor,
                         fontSize = 13.sp,

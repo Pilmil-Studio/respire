@@ -107,7 +107,8 @@ class PauseActivity : ComponentActivity() {
             null
         }
 
-        remainingMs = PauseClock.resolveInitialRemainingMs(savedRemainingMs, blocked, computedDelay)
+        val wasBlocked = savedInstanceState?.getBoolean(KEY_WAS_BLOCKED, false) ?: false
+        remainingMs = PauseClock.resolveInitialRemainingMs(savedRemainingMs, blocked, computedDelay, wasBlocked)
         remaining.intValue = PauseClock.remainingSeconds(remainingMs)
         breathElapsedMs.longValue = PauseClock.resolveInitialBreathElapsedMs(savedBreathMs)
         reduceMotion.value = isReduceMotionEnabled()
@@ -153,6 +154,7 @@ class PauseActivity : ComponentActivity() {
 
     override fun onSaveInstanceState(outState: Bundle) {
         if (running) flushClock()
+        outState.putBoolean(KEY_WAS_BLOCKED, blocked)
         outState.putLong(KEY_REMAINING_MS, remainingMs)
         outState.putLong(KEY_BREATH_ELAPSED_MS, breathElapsedMs.longValue)
         super.onSaveInstanceState(outState)
@@ -258,6 +260,7 @@ class PauseActivity : ComponentActivity() {
         const val MODE_OPEN = "open"
         const val MODE_SESSION_END = "session_end"
 
+        private const val KEY_WAS_BLOCKED = "pause_was_blocked"
         private const val KEY_REMAINING_MS = "pause_remaining_ms"
         private const val KEY_BREATH_ELAPSED_MS = "pause_breath_elapsed_ms"
 
