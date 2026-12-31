@@ -194,7 +194,7 @@ internal fun StatsCard(ui: HomeUi) {
                 fontFamily = Nunito, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = Calme.Ink,
             )
         }
-        if (ui.blockReels || ui.blockShorts || ui.blockFacebookReels) {
+        if (ui.blockReels || ui.blockShorts || ui.blockFacebookReels || ui.blockTikTok || ui.blockSnapchatSpotlight) {
             Text(
                 stringResource(R.string.stats_shorts, ui.shortsBlockedToday),
                 modifier = Modifier.padding(top = 10.dp),

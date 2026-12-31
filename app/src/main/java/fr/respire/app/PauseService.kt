@@ -25,7 +25,7 @@ import androidx.core.content.ContextCompat
  *  1. Ouverture : passage d'une autre appli vers une appli ciblée.
  *  2. Fin de session : l'utilisateur est toujours dans l'appli quand la session autorisée expire.
  *
- * Reels / Shorts (options) : dans Instagram, YouTube et Facebook uniquement, les identifiants
+ * Filtres de vidéos courtes : dans les applications activées uniquement, les identifiants
  * techniques des vues (et, dans Facebook, des libellés d'accessibilité d'éléments d'interface) sont
  * consultés pour repérer le lecteur plein écran (voir ShortFormBlocker).
  */
@@ -123,10 +123,12 @@ class PauseService : AccessibilityService() {
     }
 
     private fun onShortFormCandidate(pkg: String) {
-        val enabled = when (pkg) {
-            ShortFormBlocker.INSTAGRAM -> prefs.blockReels
-            ShortFormBlocker.YOUTUBE -> prefs.blockShorts
-            ShortFormBlocker.FACEBOOK -> prefs.blockFacebookReels
+        val enabled = when {
+            pkg == ShortFormBlocker.INSTAGRAM -> prefs.blockReels
+            pkg == ShortFormBlocker.YOUTUBE -> prefs.blockShorts
+            pkg in ShortFormBlocker.FACEBOOK_PACKAGES -> prefs.blockFacebookReels
+            pkg in ShortFormBlocker.TIKTOK_PACKAGES -> prefs.blockTikTok
+            pkg == ShortFormBlocker.SNAPCHAT -> prefs.blockSnapchatSpotlight
             else -> false
         }
         if (!enabled) return
@@ -183,7 +185,12 @@ class PauseService : AccessibilityService() {
                 ShortFormBlocker.goBack(this)
                 prefs.recordShortBlocked(System.currentTimeMillis(), pkg)
                 if (action.showToast) {
-                    val msg = if (pkg == ShortFormBlocker.YOUTUBE) R.string.toast_shorts_blocked else R.string.toast_reels_blocked
+                    val msg = when {
+                        pkg == ShortFormBlocker.YOUTUBE -> R.string.toast_shorts_blocked
+                        pkg in ShortFormBlocker.TIKTOK_PACKAGES -> R.string.toast_tiktok_blocked
+                        pkg == ShortFormBlocker.SNAPCHAT -> R.string.toast_spotlight_blocked
+                        else -> R.string.toast_reels_blocked
+                    }
                     handler.post { Toast.makeText(this, msg, Toast.LENGTH_SHORT).show() }
                 }
                 // Vérification de contrôle à la fin de la transition.

@@ -10,6 +10,7 @@ import fr.respire.app.ui.PauseUi
 import fr.respire.app.ui.PickerScreen
 import fr.respire.app.ui.RespireTab
 import fr.respire.app.ui.RespireTheme
+import fr.respire.app.ui.ShortFormSection
 import org.junit.Rule
 import org.junit.Test
 
@@ -58,6 +59,10 @@ abstract class ScreensBase(locale: String, echantillon: () -> SampleBase) {
         accueil(Sample.accueil(serviceActif = false, cibles = emptyList()), RespireTab.APPS)
     }
 
+    @Test fun formatsCourts() = shot("formats_courts") {
+        ShortFormSection(Sample.accueil(), onEnable = {}, onRequestDisable = {})
+    }
+
     @Test fun statistiques() = shot("statistiques") { accueil(Sample.accueil(), RespireTab.STATS) }
 
     @Test fun reglages() = shot("reglages") { accueil(Sample.accueil(), RespireTab.SETTINGS) }
@@ -68,7 +73,7 @@ abstract class ScreensBase(locale: String, echantillon: () -> SampleBase) {
             selected = setOf(Sample.flux.pkg, Sample.videos.pkg, Sample.reseau.pkg),
             onToggle = { _, _ -> },
             onBack = {},
-    )
+        )
     }
 
     /** Le geste principal : la respiration avant l'ouverture d'une appli (compte à rebours en cours). */
@@ -85,7 +90,7 @@ abstract class ScreensBase(locale: String, echantillon: () -> SampleBase) {
             remaining = 7,
             onClose = {},
             onOpen = {},
-    )
+        )
     }
 
     /** Quota du jour atteint : l'appli reste fermée. */
@@ -102,7 +107,7 @@ abstract class ScreensBase(locale: String, echantillon: () -> SampleBase) {
             remaining = 0,
             onClose = {},
             onOpen = {},
-    )
+        )
     }
 }
 

@@ -9,6 +9,7 @@ plugins {
     id("app.cash.paparazzi") version "1.3.5" apply false
     id("org.jetbrains.kotlinx.kover") version "0.9.1"
     id("io.gitlab.arturbosch.detekt") version "1.23.8" apply false
+    id("org.jlleitschuh.gradle.ktlint") version "12.1.2" apply false
 }
 
 dependencies {
@@ -19,11 +20,19 @@ dependencies {
 subprojects {
     apply(plugin = "org.jetbrains.kotlinx.kover")
     apply(plugin = "io.gitlab.arturbosch.detekt")
+    apply(plugin = "org.jlleitschuh.gradle.ktlint")
 
     extensions.configure<io.gitlab.arturbosch.detekt.extensions.DetektExtension> {
         buildUponDefaultConfig = true
         config.setFrom(rootProject.files("config/detekt/detekt.yml"))
         parallel = true
+    }
+
+    extensions.configure<org.jlleitschuh.gradle.ktlint.KtlintExtension> {
+        ignoreFailures.set(false)
+        filter {
+            exclude("**/build/**")
+        }
     }
 
     tasks.withType<io.gitlab.arturbosch.detekt.Detekt>().configureEach {

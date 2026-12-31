@@ -45,6 +45,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import fr.respire.app.R
 import fr.respire.app.ServiceStatus
@@ -92,35 +93,49 @@ internal fun AppsSection(
     }
 }
 
-/** Section « Vidéos courtes » : interrupteurs Reels / Shorts / Facebook. */
+/** Filtres des vidéos courtes. */
 @Composable
 internal fun ShortFormSection(
     ui: HomeUi,
     onEnable: (ShortKind) -> Unit,
     onRequestDisable: (ShortKind) -> Unit,
 ) {
-    Column {
-        SectionTitle(stringResource(R.string.section_short))
-        CalmeCard(radius = 24.dp, padding = 0.dp) {
-            ShortRow(stringResource(R.string.short_reels_title), ui.blockReels) { on ->
-                if (on) onEnable(ShortKind.REELS) else onRequestDisable(ShortKind.REELS)
-            }
-            HorizontalDivider(Modifier.padding(horizontal = 16.dp), color = Calme.Divider)
-            ShortRow(stringResource(R.string.short_shorts_title), ui.blockShorts) { on ->
-                if (on) onEnable(ShortKind.SHORTS) else onRequestDisable(ShortKind.SHORTS)
-            }
-            if (ui.facebookInstalled || ui.blockFacebookReels) {
-                HorizontalDivider(Modifier.padding(horizontal = 16.dp), color = Calme.Divider)
-                ShortRow(stringResource(R.string.short_fb_title), ui.blockFacebookReels) { on ->
-                    if (on) onEnable(ShortKind.FACEBOOK) else onRequestDisable(ShortKind.FACEBOOK)
-                }
-            }
-            Text(
-                stringResource(R.string.short_note),
-                modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 16.dp),
-                fontFamily = Nunito, fontSize = 13.sp, color = Calme.Muted,
-            )
+    Column(Modifier.background(Color(0xFFF9F8F6))) {
+        Text(
+            stringResource(R.string.section_short).uppercase(),
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+            fontFamily = JetBrainsMono, fontSize = 11.sp, letterSpacing = 0.08.em, color = Color(0xFF141413),
+        )
+        ShortRow(stringResource(R.string.short_reels_title), ui.blockReels) { on ->
+            if (on) onEnable(ShortKind.REELS) else onRequestDisable(ShortKind.REELS)
         }
+        HorizontalDivider(Modifier.padding(horizontal = 16.dp), thickness = 1.dp, color = Calme.Divider)
+        ShortRow(stringResource(R.string.short_shorts_title), ui.blockShorts) { on ->
+            if (on) onEnable(ShortKind.SHORTS) else onRequestDisable(ShortKind.SHORTS)
+        }
+        if (ui.facebookInstalled || ui.blockFacebookReels) {
+            HorizontalDivider(Modifier.padding(horizontal = 16.dp), thickness = 1.dp, color = Calme.Divider)
+            ShortRow(stringResource(R.string.short_fb_title), ui.blockFacebookReels) { on ->
+                if (on) onEnable(ShortKind.FACEBOOK) else onRequestDisable(ShortKind.FACEBOOK)
+            }
+        }
+        if (ui.tikTokInstalled || ui.blockTikTok) {
+            HorizontalDivider(Modifier.padding(horizontal = 16.dp), thickness = 1.dp, color = Calme.Divider)
+            ShortRow(stringResource(R.string.short_tiktok_title), ui.blockTikTok) { on ->
+                if (on) onEnable(ShortKind.TIKTOK) else onRequestDisable(ShortKind.TIKTOK)
+            }
+        }
+        if (ui.snapchatInstalled || ui.blockSnapchatSpotlight) {
+            HorizontalDivider(Modifier.padding(horizontal = 16.dp), thickness = 1.dp, color = Calme.Divider)
+            ShortRow(stringResource(R.string.short_spotlight_title), ui.blockSnapchatSpotlight) { on ->
+                if (on) onEnable(ShortKind.SPOTLIGHT) else onRequestDisable(ShortKind.SPOTLIGHT)
+            }
+        }
+        Text(
+            stringResource(R.string.short_note),
+            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 16.dp),
+            fontFamily = PlusJakartaSans, fontSize = 13.sp, color = Calme.Muted,
+        )
     }
 }
 
@@ -161,7 +176,7 @@ internal fun ShortRow(title: String, checked: Boolean, onChange: (Boolean) -> Un
         Text(
             title,
             modifier = Modifier.weight(1f),
-            fontFamily = Nunito, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, color = Calme.Ink,
+            fontFamily = PlusJakartaSans, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, color = Color(0xFF141413),
         )
         Switch(
             checked = checked,

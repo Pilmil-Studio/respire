@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="service_label">Respire: pausa antes de las apps</string>
-    <string name="service_description">Respire detecta qué app pasa a primer plano para mostrar una pausa antes de las que elegiste. Si activas el filtro de Reels o Shorts, también consulta los identificadores técnicos de los elementos en pantalla, solo en Instagram, YouTube y Facebook, para detectar el reproductor de vídeos cortos. No se guarda ni se envía nada: la app no tiene acceso a Internet.</string>
+    <string name="service_description">Respire detecta qué app pasa a primer plano para mostrar una pausa antes de las que elegiste. Si activas un filtro de vídeos cortos, también consulta los identificadores técnicos de los elementos en pantalla, solo en Instagram, YouTube, Facebook, TikTok y Snapchat, para detectar el reproductor de vídeos cortos. No se guarda ni se envía nada: la app no tiene acceso a Internet.</string>
     <string name="pause_hint_blocked">Vuelve mañana.</string>
     <string name="pause_hint_breathe">Inspira cuando el círculo crece, espira cuando se encoge.</string>
     <string name="pause_hint_breathe_static">Sigue los pasos: inspirar, espirar.</string>
@@ -40,7 +40,7 @@
     <string name="stats_today">HOY</string>
     <string name="stats_none">ninguna pausa\npor ahora</string>
     <string name="stats_week">Renuncias en 7 días</string>
-    <string name="stats_shorts">Reels y Shorts evitados hoy: %1$d</string>
+    <string name="stats_shorts">Vídeos cortos evitados hoy: %1$d</string>
     <string name="stats_time_saved">≈ %1$d min ahorrados hoy (estimación) · %2$d min en 7 días</string>
     <string name="stats_share">Compartir mi balance de 7 días</string>
     <string name="widget_description">Renuncias de hoy y tiempo estimado ahorrado</string>
@@ -54,9 +54,13 @@
     <string name="section_short">Vídeos cortos</string>
     <string name="short_reels_title">Ocultar los Reels de Instagram</string>
     <string name="short_shorts_title">Ocultar los Shorts de YouTube</string>
+    <string name="short_tiktok_title">Ocultar el feed de TikTok</string>
+    <string name="short_spotlight_title">Ocultar Snapchat Spotlight</string>
     <string name="short_note">El resto de la app sigue disponible. Un Reel que te envían por mensaje se abre igualmente.</string>
     <string name="toast_reels_blocked">Reels ocultados por Respire</string>
     <string name="toast_shorts_blocked">Shorts ocultados por Respire</string>
+    <string name="toast_tiktok_blocked">Feed de TikTok ocultado por Respire</string>
+    <string name="toast_spotlight_blocked">Spotlight ocultado por Respire</string>
     <string name="loosen_short_title">¿Desactivar este filtro?</string>
     <string name="loosen_short_what">Los %1$s volverán a verse.</string>
     <string name="loosen_short_confirm">Desactivar</string>
@@ -86,9 +90,9 @@
     <string name="short_fb_title">Ocultar los Reels de Facebook (Facebook en inglés)</string>
     <string name="picker_suggest_title">Se suelen abrir por inercia</string>
     <string name="picker_all_title">Todas las apps</string>
-    <string name="diag_title">Diagnóstico de Reels y Shorts</string>
+    <string name="diag_title">Diagnóstico de vídeos cortos</string>
     <string name="diag_hint">Abre un Short en YouTube (o un Reel en Instagram o Facebook), vuelve aquí y copia este texto. Si indica que no hay ventana legible, desactiva y vuelve a activar Respire en los ajustes de accesibilidad.</string>
-    <string name="diag_empty">Aún no se ha analizado nada. Activa un filtro y abre YouTube, Instagram o Facebook.</string>
+    <string name="diag_empty">Aún no se ha analizado nada. Activa un filtro y abre la aplicación correspondiente.</string>
     <string name="diag_hint_fb">Facebook: abre un Reel en Facebook, vuelve aquí y copia estas líneas. Léelas antes de compartirlas: vienen de tu pantalla.</string>
     <string name="cd_add">Añadir</string>
     <string name="diag_copy">Copiar</string>
@@ -100,7 +104,7 @@
     <string name="hours_empty">No se registró ninguna tentación ese día.</string>
     <string name="hours_attempts">Tentaciones</string>
     <string name="hours_giveups">Renuncias</string>
-    <string name="hours_totals">Pausas: %1$d · renuncias: %2$d · Reels/Shorts evitados: %3$d</string>
+    <string name="hours_totals">Pausas: %1$d · renuncias: %2$d · vídeos cortos evitados: %3$d</string>
     <string name="hours_note">El seguimiento por horas empezó con la versión 3.5. Los días anteriores solo tienen el total diario.</string>
     <string name="section_risk">Horas de riesgo</string>
     <string name="risk_title">Reglas reforzadas en una franja</string>
@@ -129,7 +133,7 @@
 
 A qué accede:
 • El nombre de la app que pasa a primer plano, para mostrar una pausa antes de las apps que elegiste.
-• Si activas el filtro de Reels o Shorts: los identificadores técnicos de los elementos en pantalla, solo en Instagram, YouTube y Facebook, para detectar el reproductor de vídeos cortos. Nunca se leen textos, mensajes ni imágenes.
+• Si activas un filtro de vídeos cortos: los identificadores técnicos de los elementos en pantalla, solo en Instagram, YouTube, Facebook, TikTok y Snapchat, para detectar el reproductor de vídeos cortos. Nunca se leen textos, mensajes ni imágenes.
 
 Qué hace con ello: se usa solo en tu teléfono, en el momento en que se lee. No se recopila, envía ni comparte nada. Respire no tiene permiso de Internet.</string>
     <string name="disclosure_accept">Acepto</string>

@@ -27,9 +27,20 @@ class ShortFormBlockerTest {
     @Test
     fun packages_containsSupportedApps() {
         assertEquals(
-            setOf(ShortFormBlocker.INSTAGRAM, ShortFormBlocker.YOUTUBE, ShortFormBlocker.FACEBOOK),
+            setOf(
+                ShortFormBlocker.INSTAGRAM,
+                ShortFormBlocker.YOUTUBE,
+                ShortFormBlocker.FACEBOOK,
+                ShortFormBlocker.FACEBOOK_LITE,
+                ShortFormBlocker.TIKTOK,
+                ShortFormBlocker.TIKTOK_TRILL,
+                ShortFormBlocker.TIKTOK_LITE,
+                ShortFormBlocker.SNAPCHAT,
+            ),
             ShortFormBlocker.PACKAGES,
         )
+        assertTrue("vertical_view_pager" in ShortFormBlocker.knownIds(ShortFormBlocker.TIKTOK))
+        assertTrue("spotlight_feed_container" in ShortFormBlocker.knownIds(ShortFormBlocker.SNAPCHAT))
     }
 
     @Test

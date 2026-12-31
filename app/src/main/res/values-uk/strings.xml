@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="service_label">Respire: пауза перед відкриттям застосунків</string>
-    <string name="service_description">Respire визначає, який застосунок відкривається на передньому плані, щоб показати коротку дихальну паузу. Якщо увімкнено фільтр Reels або Shorts, перевіряються лише технічні ідентифікатори елементів в Instagram, YouTube та Facebook. Жодні дані не зберігаються і не передаються: застосунок не має доступу до Інтернету.</string>
+    <string name="service_description">Respire визначає, який застосунок відкривається на передньому плані, щоб показати коротку дихальну паузу. Якщо увімкнено фільтр коротких відео, перевіряються лише технічні ідентифікатори елементів в Instagram, YouTube, Facebook, TikTok та Snapchat. Жодні дані не зберігаються і не передаються: застосунок не має доступу до Інтернету.</string>
     <string name="pause_hint_blocked">Повертайтеся завтра.</string>
     <string name="pause_hint_breathe">Вдихайте, коли коло росте, видихайте, коли зменшується.</string>
     <string name="pause_hint_breathe_static">Слідуйте крокам: вдих, видих.</string>
@@ -41,7 +41,7 @@
     <string name="stats_today">СЬОГОДНІ</string>
     <string name="stats_none">ще немає\nпауз</string>
     <string name="stats_week">Відмови від відкриття за 7 днів</string>
-    <string name="stats_shorts">Пропущено Reels і Shorts сьогодні: %1$d</string>
+    <string name="stats_shorts">Пропущено коротких відео сьогодні: %1$d</string>
     <string name="stats_time_saved">≈ %1$d хв збережено сьогодні (оцінка) · %2$d хв за 7 днів</string>
     <string name="stats_share">Поділитися підсумком за 7 днів</string>
     <string name="widget_description">Скасовані відкриття та збережений час</string>
@@ -55,9 +55,13 @@
     <string name="section_short">Короткі відео</string>
     <string name="short_reels_title">Приховати Instagram Reels</string>
     <string name="short_shorts_title">Приховати YouTube Shorts</string>
+    <string name="short_tiktok_title">Приховати стрічку TikTok</string>
+    <string name="short_spotlight_title">Приховати Snapchat Spotlight</string>
     <string name="short_note">Інші функції застосунку працюють як зазвичай.</string>
     <string name="toast_reels_blocked">Reels приховано Respire</string>
     <string name="toast_shorts_blocked">Shorts приховано Respire</string>
+    <string name="toast_tiktok_blocked">Стрічку TikTok приховано Respire</string>
+    <string name="toast_spotlight_blocked">Spotlight приховано Respire</string>
     <string name="loosen_short_title">Вимкнути цей фільтр?</string>
     <string name="loosen_short_what">%1$s знову відображатимуться.</string>
     <string name="loosen_short_confirm">Вимкнути</string>
@@ -87,7 +91,7 @@
     <string name="short_fb_title">Приховати Facebook Reels (Facebook англійською)</string>
     <string name="picker_suggest_title">Часто відкриваються машинально</string>
     <string name="picker_all_title">Усі застосунки</string>
-    <string name="diag_title">Діагностика Reels і Shorts</string>
+    <string name="diag_title">Діагностика коротких відео</string>
     <string name="diag_hint">Відкрийте Short у YouTube або Reel в Instagram, поверніться сюди й скопіюйте текст.</string>
     <string name="diag_empty">Ще немає даних.</string>
     <string name="diag_hint_fb">Facebook: відкрийте Reel у Facebook, поверніться сюди й скопіюйте ці рядки. Перегляньте їх перед надсиланням: вони взяті з вашого екрана.</string>
@@ -101,7 +105,7 @@
     <string name="hours_empty">Цього дня спроб не зафіксовано.</string>
     <string name="hours_attempts">Спроби</string>
     <string name="hours_giveups">Відмови</string>
-    <string name="hours_totals">Паузи: %1$d · відмови: %2$d · пропущено Reels/Shorts: %3$d</string>
+    <string name="hours_totals">Паузи: %1$d · відмови: %2$d · пропущено коротких відео: %3$d</string>
     <string name="hours_note">Погодинний облік ведеться з версії 3.5.</string>
     <string name="section_risk">Вразливі години</string>
     <string name="risk_title">Суворіші правила у вибрані години</string>
@@ -130,7 +134,7 @@
 
 До чого має доступ:
 • Назва застосунку на передньому плані, щоб показати дихальну паузу.
-• Якщо увімкнено фільтр Reels або Shorts: технічні ідентифікатори елементів в Instagram, YouTube та Facebook. Тексти, повідомлення та зображення ніколи не зчитуються.
+• Якщо увімкнено фільтр коротких відео: технічні ідентифікатори елементів в Instagram, YouTube, Facebook, TikTok та Snapchat. Тексти, повідомлення та зображення ніколи не зчитуються.
 
 Усі дані залишаються виключно на вашому телефоні. Respire не має дозволу на доступ до Інтернету.</string>
     <string name="disclosure_accept">Погоджуюся</string>

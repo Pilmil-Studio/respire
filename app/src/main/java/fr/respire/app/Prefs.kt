@@ -54,9 +54,19 @@ class Prefs(context: Context) {
         get() = sp.getBoolean(K_FB_REELS, false)
         set(v) = sp.edit().putBoolean(K_FB_REELS, v).apply()
 
-    /** Au moins un des filtres Reels / Shorts est activé. */
+    /** Masquer le flux vidéo vertical TikTok. */
+    var blockTikTok: Boolean
+        get() = sp.getBoolean(K_TIKTOK, false)
+        set(v) = sp.edit().putBoolean(K_TIKTOK, v).apply()
+
+    /** Masquer Snapchat Spotlight. */
+    var blockSnapchatSpotlight: Boolean
+        get() = sp.getBoolean(K_SNAP_SPOTLIGHT, false)
+        set(v) = sp.edit().putBoolean(K_SNAP_SPOTLIGHT, v).apply()
+
+    /** Au moins un des filtres formats courts est activé. */
     val anyShortFilter: Boolean
-        get() = blockReels || blockShorts || blockFacebookReels
+        get() = blockReels || blockShorts || blockFacebookReels || blockTikTok || blockSnapchatSpotlight
 
     /** Prévient quand un des réglages de filtre Reels / Shorts change. Garder l'écouteur en référence forte. */
     fun registerShortFilterListener(listener: SharedPreferences.OnSharedPreferenceChangeListener) =
@@ -279,8 +289,7 @@ class Prefs(context: Context) {
     }
 
     fun shortDiagnostic(): String {
-        val screens = listOf(ShortFormBlocker.YOUTUBE, ShortFormBlocker.INSTAGRAM, ShortFormBlocker.FACEBOOK)
-            .mapNotNull { sp.getString("diag_$it", null) }
+        val screens = ShortFormBlocker.PACKAGES.mapNotNull { sp.getString("diag_$it", null) }
         val facebookExploration = sp.getString(K_FB_EXPLORATION, null)
         val fails = listOf(FAIL_NO_WINDOW to "aucune fenêtre lisible", FAIL_TREE_ERROR to "erreur de lecture de l'arbre")
             .mapNotNull { (kind, label) ->
@@ -431,8 +440,10 @@ class Prefs(context: Context) {
         private const val K_REELS = "block_reels"
         private const val K_SHORTS = "block_shorts"
         const val K_FB_REELS = "block_fb_reels"
+        private const val K_TIKTOK = "block_tiktok"
+        private const val K_SNAP_SPOTLIGHT = "block_snap_spotlight"
         private const val K_FB_EXPLORATION = "diag_fb_exploration"
-        val SHORT_FILTER_KEYS = setOf(K_REELS, K_SHORTS, K_FB_REELS)
+        val SHORT_FILTER_KEYS = setOf(K_REELS, K_SHORTS, K_FB_REELS, K_TIKTOK, K_SNAP_SPOTLIGHT)
         private const val K_RISK_ON = "risk_on"
         private const val K_RISK_START = "risk_start"
         private const val K_RISK_END = "risk_end"

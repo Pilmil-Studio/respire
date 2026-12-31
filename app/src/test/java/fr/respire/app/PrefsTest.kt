@@ -63,6 +63,19 @@ class PrefsTest {
     }
 
     @Test
+    fun shortFilters_areIndependentAndDisabledByDefault() {
+        assertFalse(prefs.anyShortFilter)
+        prefs.blockTikTok = true
+        assertTrue(Prefs(FakeContext(sp)).anyShortFilter)
+        assertFalse(prefs.blockSnapchatSpotlight)
+        prefs.blockSnapchatSpotlight = true
+        prefs.blockTikTok = false
+        assertTrue(Prefs(FakeContext(sp)).anyShortFilter)
+        prefs.blockSnapchatSpotlight = false
+        assertFalse(prefs.anyShortFilter)
+    }
+
+    @Test
     fun settingsAndAllow_roundTrip() {
         prefs.targets = setOf("com.instagram.android", "com.google.android.youtube")
         prefs.baseDelay = 15

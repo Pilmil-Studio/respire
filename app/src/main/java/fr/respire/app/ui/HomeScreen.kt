@@ -9,14 +9,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -70,6 +68,10 @@ data class HomeUi(
     /** Filtre Reels de Facebook (en test) : proposé seulement si Facebook est installé. */
     val blockFacebookReels: Boolean = false,
     val facebookInstalled: Boolean = false,
+    val blockTikTok: Boolean = false,
+    val tikTokInstalled: Boolean = false,
+    val blockSnapchatSpotlight: Boolean = false,
+    val snapchatInstalled: Boolean = false,
     val shortsBlockedToday: Int,
     val diagnostic: String?,
     val days: List<DayDetail>,
@@ -83,7 +85,7 @@ data class HomeUi(
     val showReviewPrompt: Boolean = false,
 )
 
-enum class ShortKind { REELS, SHORTS, FACEBOOK }
+enum class ShortKind { REELS, SHORTS, FACEBOOK, TIKTOK, SPOTLIGHT }
 
 enum class RespireTab { APPS, STATS, SETTINGS }
 
@@ -265,6 +267,8 @@ fun HomeScreen(
             ShortKind.REELS -> "Reels"
             ShortKind.SHORTS -> "Shorts"
             ShortKind.FACEBOOK -> "Reels (Facebook)"
+            ShortKind.TIKTOK -> "TikTok"
+            ShortKind.SPOTLIGHT -> "Snapchat Spotlight"
         }
         LoosenDialog(
             title = stringResource(R.string.loosen_short_title),
