@@ -13,15 +13,15 @@ EN = {
     "lead": 'You unlock your phone to check the time and your thumb is already heading for a feed. On Android, Respire puts a short breathing pause before the apps you choose. Then you decide whether to open them.',
 
     # Guides et réglages du téléphone
-    "guides_title": 'Guides: take back your attention : Respire',
-    "guides_heading": 'Guides: take back your attention',
-    "guides_lead": 'Simple settings, small habits and what the research says. Practical guides to put a little friction back where the platforms removed it.',
-    "settings_title": 'Take back control of your phone without installing anything',
-    "purpose": 'The aim is to break the automatic gesture: a few seconds are enough to ask yourself whether you really want to go in.',
-    "greyscale": 'Bright icons and videos catch the eye. In <span class="path">greyscale</span>, the phone becomes a tool rather than a shop window.',
-    "browser": '<strong>Use the browser</strong> for social networks: the web version is often less comfortable, which is the point.',
-    "settings_limits": 'They help, but they have two limits. They can be bypassed in two taps, exactly when the urge is strongest. And they treat an app as a whole: you cannot keep Instagram messages while cutting only Reels.',
-    "pause": 'Respire adds what is missing: a short breathing pause before opening the apps you choose, a wait that grows with each new attempt, and a filter that leaves the Reels and Shorts player while keeping messages available. A bit of friction before opening reduces how often people open an app (Grüning et al., <em>PNAS</em>, 2023). The app is free, with no account, no ads, and no Internet access.',
+    "guides_title": 'Guides: less screen time | Respire',
+    "guides_heading": 'Guides: less screen time',
+    "guides_lead": 'Settings, small habits and what the research says. Practical guides to put a little friction back where the platforms removed it.',
+    "settings_title": 'Cut down your screen time with your phone’s own settings',
+    "purpose": 'The aim is to break the automatic gesture: a few seconds are enough to ask yourself whether you want to go in.',
+    "greyscale": 'Bright icons and videos catch the eye. In <span class="path">greyscale</span>, the phone looks less like a shop window.',
+    "browser": '<strong>Use the browser</strong> for social networks: the web version is often less comfortable, which slows you down.',
+    "settings_limits": 'They help, but they have two limits. You can bypass them just when the urge is strongest. And they treat an app as a whole: you cannot keep Instagram messages while cutting only Reels.',
+    "pause": 'Respire adds a short breathing pause before opening the apps you choose, a wait that grows with each new attempt, and a filter that leaves the Reels and Shorts player while keeping messages available. A bit of friction before opening reduces how often people open an app (Grüning et al., <em>PNAS</em>, 2023). The app is free, with no account, no ads, and no Internet access.',
 }
 
 FR = {
@@ -30,21 +30,21 @@ FR = {
     "lead": 'Vous déverrouillez votre téléphone pour regarder l’heure et votre pouce file déjà vers un fil d’actualité. Sur Android, Respire place une courte pause de respiration devant les applis que vous choisissez. Ensuite, vous décidez si vous voulez les ouvrir.',
 
     # Limites et liens de la page d’accueil
-    "limits": 'Les limites, dites franchement.',
-    "health_notice": '<h3>Ce n’est pas un soin</h3><p>Respire est un outil pour vous aider à ouvrir vos applis en conscience : elle ne soigne rien et ne remplace pas un avis professionnel. Si votre usage du téléphone vous pèse, touche à votre sommeil ou à votre humeur, parlez-en à un médecin ou à un professionnel de santé.</p>',
-    "settings_link": 'Reprendre la main sans rien installer',
+    "limits": 'Les limites.',
+    "health_notice": '<h3>Ceci n’est pas un soin</h3><p>Respire ne soigne rien et ne remplace pas un avis professionnel. Si votre usage du téléphone vous pèse, touche à votre sommeil ou à votre humeur, parlez-en à un médecin ou à un professionnel de santé.</p>',
+    "settings_link": 'Limiter son temps d’écran avec les réglages du téléphone',
 
     # Guides et réglages du téléphone
-    "guides_title": 'Guides : reprendre la main sur son attention : Respire',
-    "guides_heading": 'Guides : reprendre la main sur son attention',
-    "guides_lead": "Des réglages simples, de petites habitudes et ce que disent les études. Des guides pratiques pour remettre un peu de friction là où les plateformes l'ont enlevée.",
-    "settings_title": 'Reprendre la main sur son téléphone, sans rien installer',
-    "purpose": 'Le but est de casser le geste automatique : quelques secondes suffisent pour se demander si on veut vraiment y aller.',
-    "development": 'Comment l’appli est fabriquée',
-    "greyscale": 'Les couleurs vives des icônes et des vidéos attirent l’œil. En <span class="path">niveaux de gris</span>, le téléphone devient un outil plus qu’une vitrine.',
-    "browser": '<strong>Passez par le navigateur</strong> pour les réseaux sociaux : la version web est souvent moins confortable, et c’est le but.',
-    "settings_limits": 'Ils sont utiles, mais ils ont deux limites. Ils se contournent en deux gestes, au moment précis où l’envie est la plus forte. Et ils traitent une appli en bloc : impossible de garder les messages d’Instagram en coupant seulement les Reels.',
-    "pause": 'Respire ajoute ce qui manque : une courte pause de respiration avant d’ouvrir les applis choisies, une attente qui s’allonge à chaque nouvelle tentative, et un filtre qui quitte le lecteur de Reels et de Shorts en laissant les messages accessibles. Une friction avant l’ouverture réduit le nombre d’ouvertures (Grüning et al., <em>PNAS</em>, 2023). L’appli est gratuite, sans compte, sans pub, et n’a pas accès à Internet.',
+    "guides_title": 'Guides : moins de temps d’écran | Respire',
+    "guides_heading": 'Guides : moins de temps d’écran',
+    "guides_lead": "Des réglages, de petites habitudes et ce que disent les études. Des guides pratiques pour remettre un peu de friction là où les plateformes l'ont enlevée.",
+    "settings_title": 'Limiter son temps d’écran avec les réglages du téléphone',
+    "purpose": 'Le but est de casser le geste automatique : quelques secondes suffisent pour se demander si on veut y aller.',
+    "development": 'Comment l’appli est développée',
+    "greyscale": 'Les couleurs vives des icônes et des vidéos attirent l’œil. En <span class="path">niveaux de gris</span>, le téléphone ressemble moins à une vitrine.',
+    "browser": '<strong>Passez par le navigateur</strong> pour les réseaux sociaux : la version web est souvent moins confortable, ce qui freine.',
+    "settings_limits": 'Ils sont utiles, mais ils ont deux limites. On peut les contourner au moment où l’envie est la plus forte. Et ils traitent une appli en bloc : impossible de garder les messages d’Instagram en coupant seulement les Reels.',
+    "pause": 'Respire ajoute une courte pause de respiration avant d’ouvrir les applis choisies, une attente qui s’allonge à chaque nouvelle tentative, et un filtre qui quitte le lecteur de Reels et de Shorts en laissant les messages accessibles. Une friction avant l’ouverture réduit le nombre d’ouvertures (Grüning et al., <em>PNAS</em>, 2023). L’appli est gratuite, sans compte, sans pub, et n’a pas accès à Internet.',
 }
 
 # Les scripts des pages utilisent déjà les interpolations JavaScript en dollar.
