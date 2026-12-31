@@ -41,7 +41,7 @@
     <string name="stats_today">СЬОГОДНІ</string>
     <string name="stats_none">ще немає\nпауз</string>
     <string name="stats_week">Відмови від відкриття за 7 днів</string>
-    <string name="stats_shorts">Пропущено Reels і Shorts сьогодні: %1$d</string>
+    <string name="stats_shorts">Пропущено коротких відео сьогодні: %1$d</string>
     <string name="stats_time_saved">≈ %1$d хв збережено сьогодні (оцінка) · %2$d хв за 7 днів</string>
     <string name="stats_share">Поділитися підсумком за 7 днів</string>
     <string name="widget_description">Скасовані відкриття та збережений час</string>
@@ -91,7 +91,7 @@
     <string name="short_fb_title">Приховати Facebook Reels (Facebook англійською)</string>
     <string name="picker_suggest_title">Часто відкриваються машинально</string>
     <string name="picker_all_title">Усі застосунки</string>
-    <string name="diag_title">Діагностика Reels і Shorts</string>
+    <string name="diag_title">Діагностика коротких відео</string>
     <string name="diag_hint">Відкрийте Short у YouTube або Reel в Instagram, поверніться сюди й скопіюйте текст.</string>
     <string name="diag_empty">Ще немає даних.</string>
     <string name="diag_hint_fb">Facebook: відкрийте Reel у Facebook, поверніться сюди й скопіюйте ці рядки. Перегляньте їх перед надсиланням: вони взяті з вашого екрана.</string>
@@ -105,7 +105,7 @@
     <string name="hours_empty">Цього дня спроб не зафіксовано.</string>
     <string name="hours_attempts">Спроби</string>
     <string name="hours_giveups">Відмови</string>
-    <string name="hours_totals">Паузи: %1$d · відмови: %2$d · пропущено Reels/Shorts: %3$d</string>
+    <string name="hours_totals">Паузи: %1$d · відмови: %2$d · пропущено коротких відео: %3$d</string>
     <string name="hours_note">Погодинний облік ведеться з версії 3.5.</string>
     <string name="section_risk">Вразливі години</string>
     <string name="risk_title">Суворіші правила у вибрані години</string>

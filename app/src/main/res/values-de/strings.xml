@@ -39,7 +39,7 @@
     <string name="stats_today">HEUTE</string>
     <string name="stats_none">noch keine\nPausen</string>
     <string name="stats_week">Verzichtet, letzte 7 Tage</string>
-    <string name="stats_shorts">Heute übersprungene Reels und Shorts: %1$d</string>
+    <string name="stats_shorts">Heute übersprungene Kurzvideos: %1$d</string>
     <string name="stats_time_saved">≈ %1$d Min. heute gespart (Schätzung) · %2$d Min. in 7 Tagen</string>
     <string name="stats_share">Meine 7-Tage-Bilanz teilen</string>
     <string name="widget_description">Verzichtete Öffnungen und gesparte Zeit</string>
@@ -89,9 +89,9 @@
     <string name="short_fb_title">Facebook-Reels ausblenden (Facebook auf Englisch)</string>
     <string name="picker_suggest_title">Oft aus Gewohnheit geöffnet</string>
     <string name="picker_all_title">Alle Apps</string>
-    <string name="diag_title">Diagnose Reels und Shorts</string>
+    <string name="diag_title">Kurzvideo-Diagnose</string>
     <string name="diag_hint">Öffne ein Short in YouTube (oder ein Reel in Instagram oder Facebook), komm hierher zurück und kopiere diesen Text. Wenn kein lesbares Fenster gemeldet wird, schalte Respire in den Bedienungshilfen aus und wieder ein.</string>
-    <string name="diag_empty">Noch nichts analysiert. Aktiviere einen Filter und öffne dann YouTube, Instagram oder Facebook.</string>
+    <string name="diag_empty">Noch nichts analysiert. Aktiviere einen Filter und öffne die zugehörige App.</string>
     <string name="diag_hint_fb">Facebook: Öffne ein Reel in Facebook, komm hierher zurück und kopiere diese Zeilen. Lies sie vor dem Teilen durch: Sie stammen von deinem Bildschirm.</string>
     <string name="cd_add">Hinzufügen</string>
     <string name="diag_copy">Kopieren</string>
@@ -103,7 +103,7 @@
     <string name="hours_empty">An diesem Tag wurde keine Versuchung erfasst.</string>
     <string name="hours_attempts">Versuchungen</string>
     <string name="hours_giveups">Verzichtet</string>
-    <string name="hours_totals">Pausen: %1$d · verzichtet: %2$d · übersprungene Reels/Shorts: %3$d</string>
+    <string name="hours_totals">Pausen: %1$d · verzichtet: %2$d · übersprungene Kurzvideos: %3$d</string>
     <string name="hours_note">Die stündliche Erfassung begann mit Version 3.5. Frühere Tage haben nur die Tagessumme.</string>
     <string name="section_risk">Risikozeiten</string>
     <string name="risk_title">Strengere Regeln zu festen Zeiten</string>

@@ -41,7 +41,7 @@
     <string name="stats_today">DZISIAJ</string>
     <string name="stats_none">jeszcze brak\nprzerw</string>
     <string name="stats_week">Rezygnacje z otwarcia (ostatnie 7 dni)</string>
-    <string name="stats_shorts">Pominięte dziś Reels i Shorts: %1$d</string>
+    <string name="stats_shorts">Pominięte dziś krótkie filmy: %1$d</string>
     <string name="stats_time_saved">≈ %1$d min zaoszczędzone dziś (szacunek) · %2$d min w 7 dni</string>
     <string name="stats_share">Udostępnij podsumowanie 7 dni</string>
     <string name="widget_description">Uniknięte otwarcia i szacowany zaoszczędzony czas</string>
@@ -91,9 +91,9 @@
     <string name="short_fb_title">Ukryj Facebook Reels (Facebook po angielsku)</string>
     <string name="picker_suggest_title">Często otwierane odruchowo</string>
     <string name="picker_all_title">Wszystkie aplikacje</string>
-    <string name="diag_title">Diagnostyka Reels i Shorts</string>
+    <string name="diag_title">Diagnostyka krótkich filmów</string>
     <string name="diag_hint">Otwórz Shorta w YouTube (lub Reela na Instagramie), wróć tutaj i skopiuj ten tekst.</string>
-    <string name="diag_empty">Brak danych. Włącz filtr i otwórz YouTube lub Instagram.</string>
+    <string name="diag_empty">Brak danych. Włącz filtr i otwórz odpowiednią aplikację.</string>
     <string name="diag_hint_fb">Facebook: otwórz Reela na Facebooku, wróć tutaj i skopiuj te wiersze. Przeczytaj je przed udostępnieniem: pochodzą z twojego ekranu.</string>
     <string name="cd_add">Dodaj</string>
     <string name="diag_copy">Kopiuj</string>
@@ -105,7 +105,7 @@
     <string name="hours_empty">Brak zarejestrowanych prób tego dnia.</string>
     <string name="hours_attempts">Próby</string>
     <string name="hours_giveups">Rezygnacje</string>
-    <string name="hours_totals">Przerwy: %1$d · rezygnacje: %2$d · pominięte Reels/Shorts: %3$d</string>
+    <string name="hours_totals">Przerwy: %1$d · rezygnacje: %2$d · pominięte krótkie filmy: %3$d</string>
     <string name="hours_note">Szczegóły godzinowe są zapisywane od wersji 3.5.</string>
     <string name="section_risk">Godziny wrażliwe</string>
     <string name="risk_title">Ściślejsze zasady w wybranych godzinach</string>

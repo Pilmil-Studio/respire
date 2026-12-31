@@ -40,7 +40,7 @@
     <string name="stats_today">TODAY</string>
     <string name="stats_none">no pauses\nyet</string>
     <string name="stats_week">Gave up, last 7 days</string>
-    <string name="stats_shorts">Reels and Shorts skipped today: %1$d</string>
+    <string name="stats_shorts">Short videos skipped today: %1$d</string>
     <string name="stats_time_saved">≈ %1$d min saved today (estimate) · %2$d min over 7 days</string>
     <string name="stats_share">Share my 7-day summary</string>
     <string name="widget_description">Avoided openings and estimated time saved</string>
@@ -92,9 +92,9 @@
     <string name="short_fb_title">Hide Facebook Reels (works with Facebook in English)</string>
     <string name="picker_suggest_title">Often opened on autopilot</string>
     <string name="picker_all_title">All apps</string>
-    <string name="diag_title">Reels and Shorts diagnostic</string>
+    <string name="diag_title">Short video diagnostic</string>
     <string name="diag_hint">Open a Short in YouTube (or a Reel in Instagram or Facebook), come back here and copy this text. If it says no readable window, turn Respire off and on again in Accessibility settings.</string>
-    <string name="diag_empty">Nothing analysed yet. Turn on a filter, then open YouTube, Instagram or Facebook.</string>
+    <string name="diag_empty">Nothing analysed yet. Turn on a filter and open the corresponding app.</string>
     <string name="diag_hint_fb">Facebook: open a Reel, come back here and copy these lines. Read them before sharing: they come from your screen.</string>
     <string name="cd_add">Add</string>
     <string name="diag_copy">Copy</string>
@@ -106,7 +106,7 @@
     <string name="hours_empty">No temptation recorded that day.</string>
     <string name="hours_attempts">Temptations</string>
     <string name="hours_giveups">Gave up</string>
-    <string name="hours_totals">Pauses: %1$d · gave up: %2$d · Reels/Shorts skipped: %3$d</string>
+    <string name="hours_totals">Pauses: %1$d · gave up: %2$d · short videos skipped: %3$d</string>
     <string name="hours_note">Hourly tracking started with version 3.5. Earlier days only have daily totals.</string>
     <string name="section_risk">Risky hours</string>
     <string name="risk_title">Stricter rules at set hours</string>

@@ -289,13 +289,7 @@ class Prefs(context: Context) {
     }
 
     fun shortDiagnostic(): String {
-        val screens = listOf(
-            ShortFormBlocker.YOUTUBE,
-            ShortFormBlocker.INSTAGRAM,
-            ShortFormBlocker.FACEBOOK,
-            ShortFormBlocker.TIKTOK,
-            ShortFormBlocker.SNAPCHAT,
-        ).mapNotNull { sp.getString("diag_$it", null) }
+        val screens = ShortFormBlocker.PACKAGES.mapNotNull { sp.getString("diag_$it", null) }
         val facebookExploration = sp.getString(K_FB_EXPLORATION, null)
         val fails = listOf(FAIL_NO_WINDOW to "aucune fenêtre lisible", FAIL_TREE_ERROR to "erreur de lecture de l'arbre")
             .mapNotNull { (kind, label) ->

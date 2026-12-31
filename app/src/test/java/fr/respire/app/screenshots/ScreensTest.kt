@@ -10,6 +10,7 @@ import fr.respire.app.ui.PauseUi
 import fr.respire.app.ui.PickerScreen
 import fr.respire.app.ui.RespireTab
 import fr.respire.app.ui.RespireTheme
+import fr.respire.app.ui.ShortFormSection
 import org.junit.Rule
 import org.junit.Test
 
@@ -56,6 +57,10 @@ abstract class ScreensBase(locale: String, echantillon: () -> SampleBase) {
     /** Première utilisation : la liste de démarrage (service coupé, aucune appli choisie). */
     @Test fun demarrage() = shot("demarrage") {
         accueil(Sample.accueil(serviceActif = false, cibles = emptyList()), RespireTab.APPS)
+    }
+
+    @Test fun formatsCourts() = shot("formats_courts") {
+        ShortFormSection(Sample.accueil(), onEnable = {}, onRequestDisable = {})
     }
 
     @Test fun statistiques() = shot("statistiques") { accueil(Sample.accueil(), RespireTab.STATS) }

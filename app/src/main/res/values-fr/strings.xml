@@ -40,7 +40,7 @@
     <string name="stats_today">AUJOURD’HUI</string>
     <string name="stats_none">aucune pause\npour l’instant</string>
     <string name="stats_week">Renoncements sur 7 jours</string>
-    <string name="stats_shorts">Reels et Shorts écartés aujourd’hui : %1$d</string>
+    <string name="stats_shorts">Vidéos courtes écartées aujourd’hui : %1$d</string>
     <string name="stats_time_saved">≈ %1$d min épargnées aujourd’hui (estimation) · %2$d min sur 7 jours</string>
     <string name="stats_share">Partager mon bilan sur 7 jours</string>
     <string name="widget_description">Renoncements du jour et temps estimé épargné</string>
@@ -90,9 +90,9 @@
     <string name="short_fb_title">Masquer les Reels de Facebook (Facebook en anglais)</string>
     <string name="picker_suggest_title">Souvent ouvertes par réflexe</string>
     <string name="picker_all_title">Toutes les applis</string>
-    <string name="diag_title">Diagnostic Reels et Shorts</string>
+    <string name="diag_title">Diagnostic des vidéos courtes</string>
     <string name="diag_hint">Ouvre un Short dans YouTube (ou un Reel dans Instagram ou Facebook), reviens ici et copie ce texte. S’il indique « aucune fenêtre lisible », désactive puis réactive Respire dans les paramètres d’accessibilité.</string>
-    <string name="diag_empty">Rien d’analysé pour l’instant. Active un filtre, puis ouvre YouTube, Instagram ou Facebook.</string>
+    <string name="diag_empty">Rien d’analysé pour l’instant. Active un filtre, puis ouvre l’appli correspondante.</string>
     <string name="diag_hint_fb">Facebook : ouvre un Reel dans Facebook, reviens ici et copie ces lignes. Relis-les avant de les partager : elles viennent de ton écran.</string>
     <string name="cd_add">Ajouter</string>
     <string name="diag_copy">Copier</string>
@@ -104,7 +104,7 @@
     <string name="hours_empty">Aucune tentation enregistrée ce jour-là.</string>
     <string name="hours_attempts">Tentations</string>
     <string name="hours_giveups">Renoncements</string>
-    <string name="hours_totals">Pauses : %1$d · renoncements : %2$d · Reels/Shorts écartés : %3$d</string>
+    <string name="hours_totals">Pauses : %1$d · renoncements : %2$d · vidéos courtes écartées : %3$d</string>
     <string name="hours_note">Le suivi par heure a commencé avec la version 3.5. Les jours précédents n’ont que le total quotidien.</string>
     <string name="section_risk">Heures à risque</string>
     <string name="risk_title">Règles renforcées sur une plage</string>

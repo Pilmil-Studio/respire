@@ -200,10 +200,6 @@ object ShortFormBlocker {
                 if (hit) return id
             }
         }
-        if (pkg in TIKTOK_PACKAGES || pkg == SNAPCHAT) {
-            val snapshots = roots.map { ShortFormNodes.fromAndroid(it, MAX_NODES) }
-            return matchSnapshots(snapshots, pkg)
-        }
         return null
     }
 
@@ -279,9 +275,8 @@ object ShortFormBlocker {
             val spotlightActive = all.any { node ->
                 node.visible && (
                     node.shortId in snapchatSpotlightMarkers ||
-                        (node.shortId == "ngs_spotlight_icon" && node.selected) ||
-                        (node.selected && node.contentDescription == "Spotlight")
-                    )
+                        (node.shortId == "ngs_spotlight_icon" && node.selected)
+                )
             }
             if (spotlightActive) return "$SNAPCHAT_OPERA_PAGE+spotlight"
         }
@@ -310,7 +305,7 @@ object ShortFormBlocker {
                 if (node.visible && node.className == EDIT_TEXT_CLASS) {
                     inputs.add(node.bounds.toFacebookBox())
                 }
-                val nextAncestors = (ancestorHeights + h).takeLast(3)
+                val nextAncestors = if (node === root) emptyList() else (ancestorHeights + h).takeLast(3)
                 for (child in node.children) walk(child, nextAncestors)
             }
 
@@ -464,8 +459,9 @@ object ShortFormBlocker {
         var cur: AccessibilityNodeInfo? = n.parent
         var depth = 0
         while (cur != null && depth < 3) {
-            best = maxOf(best, boxOf(cur).height)
             val next = cur.parent
+            // La racine couvre toujours la fenêtre, même pour une vignette.
+            if (next != null) best = maxOf(best, boxOf(cur).height)
             recycleNode(cur)
             cur = next
             depth++
@@ -513,9 +509,6 @@ object ShortFormBlocker {
                 }
             }
         }
-        if (pkg in TIKTOK_PACKAGES || pkg == SNAPCHAT) {
-            return hasNegativeSnapshots(roots.map { ShortFormNodes.fromAndroid(it, MAX_NODES) }, pkg)
-        }
         return false
     }
 
@@ -550,7 +543,7 @@ object ShortFormBlocker {
     )
 
     fun fullScan(roots: List<AccessibilityNodeInfo>, pkg: String): FullScan =
-        fullScanSnapshots(roots.map { ShortFormNodes.fromAndroid(it, MAX_NODES) }, pkg)
+        fullScanSnapshots(roots.map { ShortFormNodes.fromAndroid(it, MAX_NODES, diagnosticFacebook = pkg in FACEBOOK_PACKAGES) }, pkg)
 
     @Suppress("DEPRECATION")
     private fun recycleNode(node: AccessibilityNodeInfo) {
@@ -613,6 +606,10 @@ object ShortFormBlocker {
         val start = SystemClock.uptimeMillis()
         if (roots.isEmpty()) {
             return evaluateScan(0, null, null, dm = false, negative = false, durationMs = 0)
+        }
+        if (pkg in TIKTOK_PACKAGES || pkg == SNAPCHAT) {
+            val snapshots = roots.map { ShortFormNodes.fromAndroid(it, MAX_NODES) }
+            return scanSnapshots(snapshots, pkg, explore).copy(durationMs = SystemClock.uptimeMillis() - start)
         }
         val match = quickMatch(roots, pkg)
         val full = if (match == null && explore) fullScan(roots, pkg) else null

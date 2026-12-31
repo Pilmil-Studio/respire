@@ -25,7 +25,7 @@ import androidx.core.content.ContextCompat
  *  1. Ouverture : passage d'une autre appli vers une appli ciblée.
  *  2. Fin de session : l'utilisateur est toujours dans l'appli quand la session autorisée expire.
  *
- * Reels / Shorts (options) : dans Instagram, YouTube et Facebook uniquement, les identifiants
+ * Filtres de vidéos courtes : dans les applications activées uniquement, les identifiants
  * techniques des vues (et, dans Facebook, des libellés d'accessibilité d'éléments d'interface) sont
  * consultés pour repérer le lecteur plein écran (voir ShortFormBlocker).
  */

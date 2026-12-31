@@ -269,7 +269,11 @@ class MainActivity : ComponentActivity() {
             blockReels = prefs.blockReels,
             blockShorts = prefs.blockShorts,
             blockFacebookReels = prefs.blockFacebookReels,
-            facebookInstalled = packageManager.getLaunchIntentForPackage(ShortFormBlocker.FACEBOOK) != null,
+            facebookInstalled = ShortFormBlocker.FACEBOOK_PACKAGES.any { packageManager.getLaunchIntentForPackage(it) != null },
+            blockTikTok = prefs.blockTikTok,
+            tikTokInstalled = ShortFormBlocker.TIKTOK_PACKAGES.any { packageManager.getLaunchIntentForPackage(it) != null },
+            blockSnapchatSpotlight = prefs.blockSnapchatSpotlight,
+            snapchatInstalled = packageManager.getLaunchIntentForPackage(ShortFormBlocker.SNAPCHAT) != null,
             shortsBlockedToday = prefs.shortsBlockedToday(),
             diagnostic = if (BuildConfig.DEBUG) prefs.shortDiagnostic() else null,
             days = weekDays(),
@@ -320,6 +324,8 @@ class MainActivity : ComponentActivity() {
             ShortKind.REELS -> prefs.blockReels = on
             ShortKind.SHORTS -> prefs.blockShorts = on
             ShortKind.FACEBOOK -> prefs.blockFacebookReels = on
+            ShortKind.TIKTOK -> prefs.blockTikTok = on
+            ShortKind.SPOTLIGHT -> prefs.blockSnapchatSpotlight = on
         }
         refresh()
     }

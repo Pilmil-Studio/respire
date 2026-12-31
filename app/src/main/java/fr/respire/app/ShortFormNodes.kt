@@ -16,7 +16,7 @@ data class NodeBounds(
     val width: Int get() = (right - left).coerceAtLeast(0)
     val height: Int get() = (bottom - top).coerceAtLeast(0)
 
-    fun contains(x: Int, y: Int): Boolean = x in left..right && y in top..bottom
+    fun contains(x: Int, y: Int): Boolean = x in left until right && y in top until bottom
 
     fun toFacebookBox(): FacebookReels.Box = FacebookReels.Box(left, top, right, bottom)
 }
@@ -48,20 +48,21 @@ object ShortFormNodes {
     fun fromAndroid(
         root: AccessibilityNodeInfo,
         maxNodes: Int = DEFAULT_MAX_NODES,
+        diagnosticFacebook: Boolean = false,
     ): NodeSnapshot {
         var visited = 0
 
-        fun capture(node: AccessibilityNodeInfo): NodeSnapshot {
+        fun capture(node: AccessibilityNodeInfo, depth: Int): NodeSnapshot {
             visited++
             val rect = Rect()
             node.getBoundsInScreen(rect)
-            val children = if (visited < maxNodes && node.childCount > 0) {
-                val list = ArrayList<NodeSnapshot>(node.childCount)
+            val children = if (visited < maxNodes && depth < 64 && node.childCount > 0) {
+                val list = ArrayList<NodeSnapshot>(minOf(node.childCount, maxNodes - visited))
                 for (i in 0 until node.childCount) {
                     if (visited >= maxNodes) break
                     val child = node.getChild(i) ?: continue
                     try {
-                        list.add(capture(child))
+                        list.add(capture(child, depth + 1))
                     } finally {
                         recycleIfNeeded(child)
                     }
@@ -73,7 +74,11 @@ object ShortFormNodes {
             return NodeSnapshot(
                 viewId = node.viewIdResourceName,
                 className = node.className?.toString(),
-                contentDescription = node.contentDescription?.toString(),
+                contentDescription = if (diagnosticFacebook && node.isVisibleToUser && !node.isEditable) {
+                    node.contentDescription?.toString()
+                } else {
+                    null
+                },
                 visible = node.isVisibleToUser,
                 editable = node.isEditable,
                 selected = node.isSelected,
@@ -82,7 +87,7 @@ object ShortFormNodes {
             )
         }
 
-        return capture(root)
+        return capture(root, 0)
     }
 
     @Suppress("DEPRECATION")
