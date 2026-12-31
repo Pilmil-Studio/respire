@@ -1,5 +1,6 @@
 """Régénère les pages bilingues et leur icône dans docs ou le dossier indiqué."""
 
+import shutil
 import sys
 from pathlib import Path
 from string import Template
@@ -62,3 +63,11 @@ for source in (SITE / "templates").rglob("*.html"):
 
 (OUT / "assets").mkdir(parents=True, exist_ok=True)
 (OUT / "assets" / "icon.svg").write_text('<svg viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg"><rect width="108" height="108" rx="30" fill="#4E7363"/><circle cx="54" cy="54" r="22" fill="none" stroke="#EDEEE6" stroke-width="3"/><circle cx="54" cy="54" r="9" fill="#EDEEE6"/></svg>', encoding="utf-8")
+
+
+# Les ressources statiques ont leur source dans docs.
+public = SITE.parents[1] / "docs"
+if OUT.resolve() != public.resolve():
+    for name in ("lecture.css", "robots.txt", "sitemap.xml", "pilmil.css"):
+        shutil.copyfile(public / name, OUT / name)
+    shutil.copytree(public / "assets", OUT / "assets", dirs_exist_ok=True)
