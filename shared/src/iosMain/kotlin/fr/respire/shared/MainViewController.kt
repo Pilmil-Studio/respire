@@ -43,10 +43,13 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.platform.Font
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.ComposeUIViewController
@@ -240,8 +243,8 @@ fun MainViewController(): UIViewController = ComposeUIViewController {
                         text = activePhaseText,
                         modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                         color = titleColor,
-                        fontFamily = FontFamily.Serif,
-                        fontSize = 22.sp,
+                        fontFamily = sansFamily,
+                        fontSize = 20.sp,
                         fontWeight = FontWeight.SemiBold,
                     )
                     Text(
@@ -304,9 +307,17 @@ fun MainViewController(): UIViewController = ComposeUIViewController {
                 Spacer(Modifier.height(12.dp))
                 Text(
                     text = if (reduceMotion) {
-                        "Animations réduites : suivez les étapes inspirer, expirer."
+                        buildAnnotatedString {
+                            append("Animations réduites : suivez les étapes inspirer, expirer.")
+                        }
                     } else {
-                        "Cadence 4 s / 6 s : inspirer, expirer."
+                        buildAnnotatedString {
+                            append("Cadence ")
+                            withStyle(SpanStyle(fontFamily = monoFamily, fontWeight = FontWeight.SemiBold)) {
+                                append("4 s / 6 s")
+                            }
+                            append(" : inspirer, expirer.")
+                        }
                     },
                     color = mutedColor,
                     fontFamily = sansFamily,

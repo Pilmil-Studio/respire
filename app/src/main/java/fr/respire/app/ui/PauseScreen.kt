@@ -365,9 +365,9 @@ private fun BreathingPhaseGuide(
             Text(
                 text = activeLabel,
                 modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-                fontFamily = Fraunces,
+                fontFamily = PlusJakartaSans,
                 fontWeight = FontWeight.SemiBold,
-                fontSize = 22.sp,
+                fontSize = 20.sp,
                 color = Calme.Ink,
             )
             Text(
