@@ -111,3 +111,77 @@ class ScreensTest : ScreensBase("fr", { Sample })
 
 /** Mêmes écrans en anglais, pour les visuels marketing en (docs/marketing/captures/en/). */
 class ScreensEnTest : ScreensBase("en", { SampleEn })
+
+/** Contrôle de l'écran de pause sur petit écran (360x740 dp). */
+class PauseCompactAuditTest {
+    @get:Rule
+    val paparazzi = Paparazzi(
+        deviceConfig = DeviceConfig.PIXEL_5.copy(
+            screenWidth = 720,
+            screenHeight = 1480,
+            xdpi = 320,
+            ydpi = 320,
+            density = com.android.resources.Density.XHIGH,
+            locale = "fr",
+        ),
+        useDeviceResolution = true,
+    )
+
+    @Test fun pause_compact_360x740() {
+        paparazzi.snapshot("pause_compact_360x740") {
+            RespireTheme {
+                PauseScreen(
+                    ui = PauseUi(
+                        appLabel = Sample.flux.label,
+                        appIcon = Sample.flux.icon,
+                        sessionEnd = false,
+                        blocked = false,
+                        opensToday = 3,
+                        quota = 5,
+                    ),
+                    remaining = 7,
+                    onClose = {},
+                    onOpen = {},
+                    breathElapsedMs = 2_000L,
+                    reduceMotion = false,
+                    onToggleHaptics = {},
+                )
+            }
+        }
+    }
+}
+
+/** Contrôle de l'écran de pause à grande police (200 %, allemand). */
+class PauseLargeFontAuditTest {
+    @get:Rule
+    val paparazzi = Paparazzi(
+        deviceConfig = DeviceConfig.PIXEL_5.copy(
+            locale = "de",
+            fontScale = 2f,
+        ),
+        useDeviceResolution = true,
+    )
+
+    @Test fun pause_font_scale_2_de() {
+        paparazzi.snapshot("pause_font_scale_2_de") {
+            RespireTheme {
+                PauseScreen(
+                    ui = PauseUi(
+                        appLabel = Sample.flux.label,
+                        appIcon = Sample.flux.icon,
+                        sessionEnd = false,
+                        blocked = false,
+                        opensToday = 3,
+                        quota = 5,
+                    ),
+                    remaining = 7,
+                    onClose = {},
+                    onOpen = {},
+                    breathElapsedMs = 5_000L,
+                    reduceMotion = true,
+                    onToggleHaptics = {},
+                )
+            }
+        }
+    }
+}
