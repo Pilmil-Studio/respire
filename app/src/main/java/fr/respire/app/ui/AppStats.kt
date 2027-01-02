@@ -123,7 +123,7 @@ private fun DayBars(totals: List<Int>, overlay: List<Int>, labels: List<String>,
                     Modifier
                         .weight(1f)
                         .fillMaxHeight((total.toFloat() / max).coerceAtLeast(0.05f))
-                        .background(if (total == 0) Calme.Chip else Calme.Ring2, RoundedCornerShape(5.dp)),
+                        .background(if (total == 0) Calme.Chip else Calme.Ring2, RoundedCornerShape(4.dp)),
                     contentAlignment = Alignment.BottomCenter,
                 ) {
                     if (part > 0) {
@@ -131,7 +131,7 @@ private fun DayBars(totals: List<Int>, overlay: List<Int>, labels: List<String>,
                             Modifier
                                 .fillMaxWidth()
                                 .fillMaxHeight(part.toFloat() / total)
-                                .background(Calme.Sage, RoundedCornerShape(5.dp))
+                                .background(Calme.Sage, RoundedCornerShape(4.dp))
                         )
                     }
                 }

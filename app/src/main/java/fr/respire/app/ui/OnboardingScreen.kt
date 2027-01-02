@@ -211,7 +211,7 @@ private fun AppsContent(ui: HomeUi, onAddApp: (String) -> Unit, onPickApps: () -
                     Modifier
                         .fillMaxWidth()
                         .heightIn(min = 52.dp)
-                        .clip(RoundedCornerShape(14.dp))
+                        .clip(RoundedCornerShape(4.dp))
                         .clickable(enabled = !added, role = Role.Button) { onAddApp(app.pkg) }
                         .semantics(mergeDescendants = true) { if (added) stateDescription = doneLabel }
                         .padding(horizontal = 8.dp, vertical = 4.dp),
@@ -310,7 +310,7 @@ internal fun TextAction(
         text,
         modifier = (if (fill) Modifier.fillMaxWidth() else Modifier)
             .heightIn(min = 48.dp)
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(4.dp))
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = if (center) 8.dp else 0.dp, vertical = 12.dp),
         fontFamily = Nunito, fontWeight = FontWeight.Bold, fontSize = 15.sp,

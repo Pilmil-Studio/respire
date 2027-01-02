@@ -199,7 +199,7 @@ private fun RiskDialog(
                         Modifier
                             .padding(top = 12.dp)
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(14.dp))
+                            .clip(RoundedCornerShape(4.dp))
                             .background(Calme.Ground)
                             .padding(start = 12.dp),
                         verticalAlignment = Alignment.CenterVertically,

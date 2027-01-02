@@ -175,7 +175,7 @@ private fun AppRow(app: AppItem, checked: Boolean, onClick: () -> Unit) {
         Modifier
             .fillMaxWidth()
             .heightIn(min = 64.dp)
-            .clip(RoundedCornerShape(20.dp))
+            .clip(RoundedCornerShape(4.dp))
             .background(if (checked) Calme.Card else Color.Transparent)
             .toggleable(value = checked, role = Role.Switch, onValueChange = { onClick() })
             .padding(horizontal = 14.dp),
