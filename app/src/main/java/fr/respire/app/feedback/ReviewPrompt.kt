@@ -4,9 +4,10 @@ import android.content.Context
 import java.time.LocalDate
 
 /**
- * Règle locale de déclenchement de l'invite d'avis Play Store.
+ * Règle pure hors ligne de déclenchement de l'invite d'avis Play Store.
  * Jamais avant [MIN_DAYS] jours distincts d'utilisation ni sans pause/action accomplie.
  * Ne jamais déclencher pendant une pause bloquante.
+ * Aucun SDK réseau (Play Core) : cette règle reste inactive tant qu'un renvoi hors ligne n'est pas branché.
  */
 object ReviewPrompt {
     const val MIN_DAYS = 5
