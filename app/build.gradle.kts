@@ -87,7 +87,8 @@ gradle.taskGraph.whenReady {
     val buildsRelease = allTasks.any { t ->
         t.project == project && Regex("^(assemble|bundle|package|sign|validateSigning).*Release$").matches(t.name)
     }
-    if (buildsRelease && project.extensions.getByType<com.android.build.api.dsl.ApplicationExtension>()
+    val allowUnsignedRelease = providers.gradleProperty("pilmil.unsigned").isPresent
+    if (buildsRelease && !allowUnsignedRelease && project.extensions.getByType<com.android.build.api.dsl.ApplicationExtension>()
             .signingConfigs.findByName("release") == null) {
         throw GradleException(
             "Signature release impossible : clé d'envoi absente. Définir les variables d'environnement " +
