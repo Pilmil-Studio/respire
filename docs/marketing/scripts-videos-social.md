@@ -61,7 +61,7 @@ Réglages par défaut : 10 s d'attente (+5 s à chaque tentative dans l'heure), 
 
 ---
 
-## Script 3 — Pourquoi Respire demande l'accessibilité (et pourquoi rien ne sort) (21 s)
+## Script 3 — Pourquoi Respire demande l'accessibilité (et pourquoi rien ne part tout seul) (21 s)
 
 **Accroche `0–2 s`** : doigt sur l'écran Android « Paramètres d'accessibilité ». Phrase d'ouverture : *« Une appli qui demande l'accessibilité, ça doit te rendre méfiant. Voici comment vérifier Respire. »*
 
@@ -74,7 +74,7 @@ Réglages par défaut : 10 s d'attente (+5 s à chaque tentative dans l'heure), 
 | `17–21 s` | Retour écran d'accueil Respire | Image stable | `Respire · sans compte · sans pub` | « Vérifier vaut mieux que croire. » |
 
 **Légende prête à poster** :
-Demander l'accessibilité Android impose une transparence totale. Respire n'a aucune permission Internet, aucun compte et aucun traceur : tout reste sur votre téléphone, et le code source est public (`github.com/Pilmil-Studio/respire`).
+Demander l'accessibilité Android impose une transparence totale. Respire n'a aucune permission Internet, aucun compte et aucun traceur : aucun envoi automatique (seul le bilan sur 7 jours peut être partagé manuellement via Android si vous le choisissez), et le code source est public (`github.com/Pilmil-Studio/respire`).
 
 **Premier commentaire épinglé** :
 Sur Android 13+, si l'interrupteur est grisé (« paramètre restreint ») après installation de l'APK : Paramètres > Applis > Respire > menu ⋮ > Autoriser les paramètres restreints.

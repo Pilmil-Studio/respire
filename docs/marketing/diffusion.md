@@ -30,7 +30,7 @@ I maintain Respire (`fr.respire.app`), a free MPL-2.0 screen-time app for Androi
 
 I wanted to stop getting pulled into Reels and Shorts without deleting Instagram (messages) or YouTube (chosen videos), so I built Respire as a free MPL-2.0 app with no account, no subscription and no Internet permission (no automatic network sending; only a manual 7-day summary share via the Android share sheet if you choose to share it). It keeps unlimited slowed apps, the short-video filter and local statistics free for everyone.
 
-It adds a short breathing countdown before apps you pick, sets a daily open limit and a session end, and leaves full-screen Reels/Shorts. Limits to know up front: a Reel sent in a DM still opens, and Android asks for Accessibility permission (which I explain plainly in the app and privacy page; no network permission exists to send anything anywhere).
+It adds a short breathing countdown before apps you pick, sets a daily open limit and a session end, and leaves full-screen Reels/Shorts. Limits to know up front: a Reel sent in a DM still opens, and Android asks for Accessibility permission (which I explain plainly in the app and privacy page; no network permission exists for automatic sending; only the 7-day summary can be shared manually if you choose).
 
 [Website and research notes](https://respire.pilmil.org/) · [APK and source](https://github.com/Pilmil-Studio/respire/releases/latest)
 
@@ -38,7 +38,7 @@ It adds a short breathing countdown before apps you pick, sets a daily open limi
 
 **Respire: offline breathing pause and Reels/Shorts exit with no Internet permission**
 
-Before installing any app that asks for Accessibility access, I check the manifest myself. Respire (`fr.respire.app`, MPL-2.0) declares no `INTERNET` permission, keeps every setting and stat local, and only watches the chosen apps plus the full-screen short-video player. Available in 6 languages.
+Before installing any app that asks for Accessibility access, I check the manifest myself. Respire (`fr.respire.app`, MPL-2.0) declares no `INTERNET` permission, keeps every setting and stat local (unless you manually share a 7-day summary), and only watches the chosen apps plus the full-screen short-video player. Available in 6 languages.
 
 I'd welcome feedback on two things: how clear the Android 13+ "restricted settings" onboarding feels, and whether Reels/Shorts detection misses cases on your device.
 
