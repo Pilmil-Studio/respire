@@ -60,7 +60,7 @@ internal fun AppsSection(
 ) {
     Column {
         SectionTitle(stringResource(R.string.section_apps))
-        CalmeCard(radius = 24.dp, padding = 0.dp) {
+        CalmeCard(padding = 0.dp) {
             if (targets.isEmpty()) {
                 Text(
                     stringResource(R.string.apps_empty),
@@ -337,7 +337,7 @@ internal fun AboutSection(
 ) {
     Column {
         SectionTitle(stringResource(R.string.section_about))
-        CalmeCard(radius = 24.dp, padding = 16.dp) {
+        CalmeCard(padding = 16.dp) {
             if (version.isNotEmpty()) {
                 Text(
                     stringResource(R.string.app_version, version),

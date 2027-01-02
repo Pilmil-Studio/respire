@@ -66,7 +66,7 @@ fun RiskCard(
     var editing by rememberSaveable { mutableStateOf(false) }
     var disabling by rememberSaveable { mutableStateOf(false) }
 
-    CalmeCard(radius = 24.dp, padding = 0.dp) {
+    CalmeCard(padding = 0.dp) {
         Row(
             Modifier
                 .fillMaxWidth()

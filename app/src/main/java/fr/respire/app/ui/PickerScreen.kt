@@ -94,7 +94,7 @@ fun PickerScreen(
                 .padding(horizontal = 20.dp, vertical = 12.dp),
             placeholder = { Text(stringResource(R.string.picker_search), fontFamily = Nunito, color = Calme.Muted) },
             singleLine = true,
-            shape = RoundedCornerShape(50),
+            shape = RoundedCornerShape(4.dp),
             textStyle = TextStyle(fontFamily = Nunito, fontSize = 16.sp, color = Calme.Ink),
             colors = OutlinedTextFieldDefaults.colors(
                 focusedBorderColor = Calme.Sage,
