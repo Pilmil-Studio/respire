@@ -6,7 +6,7 @@ Objectif : que Respire soit la réponse naturelle à « arrêter les Reels / Sho
 
 - Problème universel et immédiatement compris à l'écran : ouvrir Instagram ou YouTube par réflexe et se faire happer par le fil de vidéos courtes.
 - Atouts vérifiables : aucune limite sur le nombre d'applis freinées, filtre Reels et Shorts inclus gratuitement (sans abonnement), aucune permission Internet, code ouvert (MPL-2.0), 6 langues (`fr, en, es, de, pl, uk`).
-- Frein principal à l'adoption : l'installation APK (avant la sortie publique Google Play) et l'activation du service d'accessibilité Android (notamment le menu « Paramètres restreints » sous Android 13+). La pédagogie claire de cette étape et la transparence sur le rôle exact du service sont déterminantes.
+- Frein principal à l'adoption : l'installation (disponible sur Google Play et en APK sur GitHub Releases) et l'activation du service d'accessibilité Android (notamment le menu « Paramètres restreints » sous Android 13+ pour l'APK). La pédagogie claire de cette étape et la transparence sur le rôle exact du service sont déterminantes.
 
 ## Positionnement et mots-clés ASO
 
@@ -25,8 +25,8 @@ Objectif : que Respire soit la réponse naturelle à « arrêter les Reels / Sho
 
 ## Mesure sans traceur
 
-Aucun SDK d'analyse dans l'appli. Relevé mensuel externe : téléchargements APK GitHub Releases, installations et retours Google Play (une fois publié), étoiles/forks GitHub, tickets ouverts sur l'étape d'accessibilité ou le filtre Reels/Shorts.
+Aucun SDK d'analyse dans l'appli. Relevé mensuel externe : installations et retours Google Play (`https://play.google.com/store/apps/details?id=fr.respire.app`), téléchargements APK GitHub Releases, étoiles/forks GitHub, tickets ouverts sur l'étape d'accessibilité ou le filtre Reels/Shorts.
 
 ## Ce qui dépend de Quentin
 
-Sortie publique Google Play, dépôts IzzyOnDroid/F-Droid, tournage des 3 scripts sur téléphone réel, publication manuelle dans les communautés.
+Mises à jour Google Play, dépôts IzzyOnDroid/F-Droid, tournage des 3 scripts sur téléphone réel, publication manuelle dans les communautés.

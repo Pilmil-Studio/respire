@@ -2,7 +2,7 @@
 
 [Scripts TikTok, Instagram Reels et YouTube Shorts](scripts-videos-social.md) · [Plan de notoriété](plan-notoriete.md)
 
-Brouillons à adapter et à soumettre séparément, sans envoi en masse. Vérifier l'état de publication Google Play avant de remplacer le lien de release GitHub par le lien Play.
+Brouillons à adapter et à soumettre séparément, sans envoi en masse. Respire est disponible sur Google Play (`https://play.google.com/store/apps/details?id=fr.respire.app`) et en APK signé sur GitHub Releases.
 
 ## Annuaires
 
@@ -12,9 +12,9 @@ Brouillons à adapter et à soumettre séparément, sans envoi en masse. Vérifi
 
 Put a short breathing pause before the apps you open on autopilot, and leave Instagram Reels or YouTube Shorts while keeping messages, search and regular videos usable. Set session lengths, daily open limits and risky hours on as many apps as you want. No account, no ads, no subscription and no Internet permission.
 
-[Website](https://respire.pilmil.org/) · [Source and APK](https://github.com/Pilmil-Studio/respire/releases/latest)
+[Website](https://respire.pilmil.org/) · [Google Play](https://play.google.com/store/apps/details?id=fr.respire.app) · [Source and APK](https://github.com/Pilmil-Studio/respire/releases/latest)
 
-Applications comparables à proposer : one sec, ScreenZen, StayFree. Captures à joindre depuis `captures/en/` (accueil, pause respiration, choix des applis, quota).
+Applications comparables à proposer : one sec, ScreenZen, StayFree. Captures à joindre depuis `../../fastlane/metadata/android/en-US/images/phoneScreenshots/` (accueil, pause respiration, choix des applis, quota).
 
 ### IzzyOnDroid / F-Droid
 
@@ -28,7 +28,7 @@ I maintain Respire (`fr.respire.app`), a free MPL-2.0 screen-time app for Androi
 
 **I made a free, offline Android app that adds a pause before autopilot apps and exits Reels/Shorts**
 
-I wanted to stop getting pulled into Reels and Shorts without deleting Instagram (messages) or YouTube (chosen videos). Most blockers put limits or the short-video filter behind a subscription, so I built Respire as a free MPL-2.0 app with no account and no Internet permission.
+I wanted to stop getting pulled into Reels and Shorts without deleting Instagram (messages) or YouTube (chosen videos), so I built Respire as a free MPL-2.0 app with no account, no subscription and no Internet permission. It keeps unlimited slowed apps, the short-video filter and local statistics free for everyone.
 
 It adds a short breathing countdown before apps you pick, sets a daily open limit and a session end, and leaves full-screen Reels/Shorts. Limits to know up front: a Reel sent in a DM still opens, and Android asks for Accessibility permission (which I explain plainly in the app and privacy page; no network permission exists to send anything anywhere).
 
