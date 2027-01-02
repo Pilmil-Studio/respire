@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# https://respire.pilmil.org/llms.txt
+
+Sitemap: https://respire.pilmil.org/sitemap.xml
