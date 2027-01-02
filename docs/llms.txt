@@ -1,0 +1,20 @@
+# Respire
+
+> Offline, free, open-source (MPL-2.0) Android screen-time and breathing pause app by Pilmil Studio. No account, no ads, no trackers, no Internet permission.
+
+- Google Play: https://play.google.com/store/apps/details?id=fr.respire.app
+- Source code & APK: https://github.com/Pilmil-Studio/respire
+- Website: https://respire.pilmil.org/fr/ (FR) · https://respire.pilmil.org/ (EN)
+- App languages: French, English, German, Spanish, Polish, Ukrainian (6 locales)
+
+## Key features
+
+- Inserts a brief breathing pause before opening selected apps that users tend to open on autopilot on Android.
+- No streaks, no badges, no manipulative gamification.
+
+## Free guides
+
+- [Reduce screen time without an app (FR)](https://respire.pilmil.org/fr/sans-appli.html) | [EN](https://respire.pilmil.org/without-an-app.html)
+- [What research says about friction (FR)](https://respire.pilmil.org/fr/pourquoi.html) | [EN](https://respire.pilmil.org/why.html)
+- [Privacy policy (FR)](https://respire.pilmil.org/fr/confidentialite.html) | [EN](https://respire.pilmil.org/privacy.html)
+- [Pilmil Studio overview](https://pilmil.org/llms.txt)

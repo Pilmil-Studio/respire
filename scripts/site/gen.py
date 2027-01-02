@@ -68,6 +68,8 @@ for source in (SITE / "templates").rglob("*.html"):
 # Les ressources statiques ont leur source dans docs.
 public = SITE.parents[1] / "docs"
 if OUT.resolve() != public.resolve():
-    for name in ("lecture.css", "robots.txt", "sitemap.xml", "pilmil.css"):
+    for name in (".nojekyll", "CNAME", "lecture.css", "robots.txt", "llms.txt",
+                 "sitemap.xml", "pilmil.css", "qr-installer.svg", "fr/testeur.html"):
         shutil.copyfile(public / name, OUT / name)
-    shutil.copytree(public / "assets", OUT / "assets", dirs_exist_ok=True)
+    for folder in ("assets", "marketing", "pm-fonts"):
+        shutil.copytree(public / folder, OUT / folder, dirs_exist_ok=True)
