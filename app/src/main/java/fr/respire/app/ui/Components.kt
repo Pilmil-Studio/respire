@@ -170,7 +170,7 @@ fun PillButton(
         onClick = onClick,
         enabled = enabled,
         modifier = modifier.fillMaxWidth().heightIn(min = height),
-        shape = RoundedCornerShape(50),
+        shape = RoundedCornerShape(4.dp),
         colors = ButtonDefaults.buttonColors(
             containerColor = Calme.Sage,
             contentColor = Color.White,
@@ -185,7 +185,7 @@ fun PillButton(
 @Composable
 fun CalmeCard(
     modifier: Modifier = Modifier,
-    radius: Dp = 28.dp,
+    radius: Dp = 4.dp,
     padding: Dp = 22.dp,
     content: @Composable ColumnScope.() -> Unit,
 ) {

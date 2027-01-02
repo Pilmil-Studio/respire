@@ -60,7 +60,7 @@ internal fun AppsSection(
 ) {
     Column {
         SectionTitle(stringResource(R.string.section_apps))
-        CalmeCard(radius = 24.dp, padding = 0.dp) {
+        CalmeCard(padding = 0.dp) {
             if (targets.isEmpty()) {
                 Text(
                     stringResource(R.string.apps_empty),
@@ -244,7 +244,7 @@ private fun RuleTile(rule: Rule, rules: Map<Rule, Int>, res: Resources, modifier
     Column(
         modifier
             .heightIn(min = 64.dp)
-            .clip(RoundedCornerShape(20.dp))
+            .clip(RoundedCornerShape(4.dp))
             .background(Calme.Card)
             .clickable(role = Role.Button) { onClick(rule) }
             .semantics(mergeDescendants = true) {}
@@ -287,7 +287,7 @@ internal fun DiagnosticDialog(text: String, onDismiss: () -> Unit) {
                     modifier = Modifier
                         .padding(top = 12.dp)
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
+                        .clip(RoundedCornerShape(4.dp))
                         .background(Calme.Ground)
                         .padding(12.dp),
                     fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = Calme.Ink,
@@ -317,7 +317,7 @@ internal fun FooterLink(label: String, onClick: () -> Unit) {
         label,
         modifier = Modifier
             .heightIn(min = 48.dp)
-            .clip(RoundedCornerShape(8.dp))
+            .clip(RoundedCornerShape(4.dp))
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 6.dp, vertical = 14.dp),
         fontFamily = Nunito, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = Calme.Muted,
@@ -337,7 +337,7 @@ internal fun AboutSection(
 ) {
     Column {
         SectionTitle(stringResource(R.string.section_about))
-        CalmeCard(radius = 24.dp, padding = 16.dp) {
+        CalmeCard(padding = 16.dp) {
             if (version.isNotEmpty()) {
                 Text(
                     stringResource(R.string.app_version, version),
@@ -435,7 +435,7 @@ internal fun StartChecklist(
                         Modifier
                             .fillMaxWidth()
                             .heightIn(min = 48.dp)
-                            .clip(RoundedCornerShape(14.dp))
+                            .clip(RoundedCornerShape(4.dp))
                             .clickable(role = Role.Button) { onAddApp(app.pkg) }
                             .padding(horizontal = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,

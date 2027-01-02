@@ -3,8 +3,11 @@ package fr.respire.app.screenshots
 import androidx.compose.runtime.Composable
 import app.cash.paparazzi.DeviceConfig
 import app.cash.paparazzi.Paparazzi
+import fr.respire.app.ActivationStatus
+import fr.respire.app.OnboardingStep
 import fr.respire.app.ui.HomeScreen
 import fr.respire.app.ui.HomeUi
+import fr.respire.app.ui.OnboardingScreen
 import fr.respire.app.ui.PauseScreen
 import fr.respire.app.ui.PauseUi
 import fr.respire.app.ui.PickerScreen
@@ -73,6 +76,26 @@ abstract class ScreensBase(locale: String, echantillon: () -> SampleBase) {
             selected = setOf(Sample.flux.pkg, Sample.videos.pkg, Sample.reseau.pkg),
             onToggle = { _, _ -> },
             onBack = {},
+        )
+    }
+
+    /** Étape de consentement accessibilité : deux boutons de même poids visuel à 4 dp. */
+    @Test fun consentement() = shot("consentement") {
+        OnboardingScreen(
+            step = OnboardingStep.DISCLOSURE,
+            ui = Sample.accueil(serviceActif = false, cibles = emptyList()),
+            activation = ActivationStatus.NOT_TRIED,
+            showRestrictedHelp = false,
+            onNext = {},
+            onBack = {},
+            onSkip = {},
+            onAddApp = {},
+            onPickApps = {},
+            onAccept = {},
+            onDecline = {},
+            onOpenAccessibility = {},
+            onOpenAppInfo = {},
+            onFinish = {},
         )
     }
 

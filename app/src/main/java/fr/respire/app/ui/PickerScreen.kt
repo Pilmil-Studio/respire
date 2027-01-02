@@ -94,7 +94,7 @@ fun PickerScreen(
                 .padding(horizontal = 20.dp, vertical = 12.dp),
             placeholder = { Text(stringResource(R.string.picker_search), fontFamily = Nunito, color = Calme.Muted) },
             singleLine = true,
-            shape = RoundedCornerShape(50),
+            shape = RoundedCornerShape(4.dp),
             textStyle = TextStyle(fontFamily = Nunito, fontSize = 16.sp, color = Calme.Ink),
             colors = OutlinedTextFieldDefaults.colors(
                 focusedBorderColor = Calme.Sage,
@@ -175,7 +175,7 @@ private fun AppRow(app: AppItem, checked: Boolean, onClick: () -> Unit) {
         Modifier
             .fillMaxWidth()
             .heightIn(min = 64.dp)
-            .clip(RoundedCornerShape(20.dp))
+            .clip(RoundedCornerShape(4.dp))
             .background(if (checked) Calme.Card else Color.Transparent)
             .toggleable(value = checked, role = Role.Switch, onValueChange = { onClick() })
             .padding(horizontal = 14.dp),

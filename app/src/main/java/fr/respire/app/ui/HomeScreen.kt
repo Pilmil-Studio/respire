@@ -188,7 +188,7 @@ fun HomeScreen(
                     if (ui.targets.isNotEmpty()) {
                         item {
                             SectionTitle(stringResource(R.string.section_apps))
-                            CalmeCard(radius = 24.dp, padding = 0.dp) {
+                            CalmeCard(padding = 0.dp) {
                                 ui.targets.forEachIndexed { index, stat ->
                                     if (index > 0) HorizontalDivider(Modifier.padding(horizontal = 16.dp), color = Calme.Divider)
                                     TargetRow(stat, quota) { openApp = stat.app }
@@ -353,7 +353,7 @@ private fun Header(title: String, status: ServiceStatus, onOpenAccessibility: ()
         Row(
             Modifier
                 .heightIn(min = 48.dp)
-                .clip(RoundedCornerShape(50))
+                .clip(RoundedCornerShape(4.dp))
                 .background(if (serviceOn) Calme.SageTint else Calme.Chip)
                 .semantics { liveRegion = LiveRegionMode.Polite }
                 .clickable(role = Role.Button, onClickLabel = openSettings, onClick = onOpenAccessibility)

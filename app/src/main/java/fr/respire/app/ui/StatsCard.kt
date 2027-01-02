@@ -162,7 +162,7 @@ internal fun StatsCard(ui: HomeUi) {
                         Modifier
                             .fillMaxWidth()
                             .fillMaxHeight((v.toFloat() / max).coerceAtLeast(0.08f))
-                            .background(if (today) Calme.Sage else Calme.Ring2, RoundedCornerShape(6.dp))
+                            .background(if (today) Calme.Sage else Calme.Ring2, RoundedCornerShape(4.dp))
                     )
                 }
             }
@@ -210,7 +210,7 @@ internal fun StatsCard(ui: HomeUi) {
             shareLabel,
             modifier = Modifier
                 .padding(top = 8.dp)
-                .clip(RoundedCornerShape(8.dp))
+                .clip(RoundedCornerShape(4.dp))
                 .clickable(role = Role.Button) {
                     val intent = Intent(Intent.ACTION_SEND).apply {
                         type = "text/plain"

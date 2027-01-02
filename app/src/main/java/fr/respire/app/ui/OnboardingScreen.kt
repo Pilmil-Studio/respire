@@ -204,14 +204,14 @@ private fun AppsContent(ui: HomeUi, onAddApp: (String) -> Unit, onPickApps: () -
         fontFamily = Nunito, fontSize = 16.sp, lineHeight = 23.sp, color = Calme.InkSoft,
     )
     if (shown.isNotEmpty()) {
-        CalmeCard(radius = 24.dp, padding = 8.dp) {
+        CalmeCard(radius = 4.dp, padding = 8.dp) {
             shown.forEach { app ->
                 val added = app.pkg in chosen
                 Row(
                     Modifier
                         .fillMaxWidth()
                         .heightIn(min = 52.dp)
-                        .clip(RoundedCornerShape(14.dp))
+                        .clip(RoundedCornerShape(4.dp))
                         .clickable(enabled = !added, role = Role.Button) { onAddApp(app.pkg) }
                         .semantics(mergeDescendants = true) { if (added) stateDescription = doneLabel }
                         .padding(horizontal = 8.dp, vertical = 4.dp),
@@ -246,7 +246,7 @@ private fun AppsContent(ui: HomeUi, onAddApp: (String) -> Unit, onPickApps: () -
 @Composable
 private fun DisclosureContent() {
     OnboardingTitle(stringResource(R.string.disclosure_title))
-    CalmeCard(modifier = Modifier.padding(top = 12.dp), radius = 24.dp, padding = 18.dp) {
+    CalmeCard(modifier = Modifier.padding(top = 12.dp), radius = 4.dp, padding = 18.dp) {
         Text(
             stringResource(R.string.disclosure_body),
             fontFamily = Nunito, fontSize = 15.sp, lineHeight = 22.sp, color = Calme.Ink,
@@ -272,7 +272,7 @@ private fun ActivationContent(activation: ActivationStatus, showRestrictedHelp: 
         )
     }
     if (showRestrictedHelp && (activation == ActivationStatus.NOT_TRIED || activation == ActivationStatus.STILL_OFF)) {
-        CalmeCard(modifier = Modifier.padding(top = 20.dp), radius = 24.dp, padding = 18.dp) {
+        CalmeCard(modifier = Modifier.padding(top = 20.dp), radius = 4.dp, padding = 18.dp) {
             Text(
                 stringResource(R.string.onb_act_restricted_title),
                 fontFamily = Fraunces, fontWeight = FontWeight.SemiBold, fontSize = 18.sp, color = Calme.Ink,
@@ -310,7 +310,7 @@ internal fun TextAction(
         text,
         modifier = (if (fill) Modifier.fillMaxWidth() else Modifier)
             .heightIn(min = 48.dp)
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(4.dp))
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = if (center) 8.dp else 0.dp, vertical = 12.dp),
         fontFamily = Nunito, fontWeight = FontWeight.Bold, fontSize = 15.sp,
@@ -324,7 +324,7 @@ private fun OutlinePillButton(text: String, onClick: () -> Unit, height: Dp) {
     Button(
         onClick = onClick,
         modifier = Modifier.fillMaxWidth().heightIn(min = height),
-        shape = RoundedCornerShape(50),
+        shape = RoundedCornerShape(4.dp),
         border = BorderStroke(1.5.dp, Calme.Sage),
         colors = ButtonDefaults.buttonColors(containerColor = Calme.Ground, contentColor = Calme.SageDark),
     ) {
