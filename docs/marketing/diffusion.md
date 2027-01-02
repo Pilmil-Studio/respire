@@ -28,7 +28,7 @@ I maintain Respire (`fr.respire.app`), a free MPL-2.0 screen-time app for Androi
 
 **I made a free, offline Android app that adds a pause before autopilot apps and exits Reels/Shorts**
 
-I wanted to stop getting pulled into Reels and Shorts without deleting Instagram (messages) or YouTube (chosen videos), so I built Respire as a free MPL-2.0 app with no account, no subscription and no Internet permission. It keeps unlimited slowed apps, the short-video filter and local statistics free for everyone.
+I wanted to stop getting pulled into Reels and Shorts without deleting Instagram (messages) or YouTube (chosen videos), so I built Respire as a free MPL-2.0 app with no account, no subscription and no Internet permission (no automatic network sending; only a manual 7-day summary share via the Android share sheet if you choose to share it). It keeps unlimited slowed apps, the short-video filter and local statistics free for everyone.
 
 It adds a short breathing countdown before apps you pick, sets a daily open limit and a session end, and leaves full-screen Reels/Shorts. Limits to know up front: a Reel sent in a DM still opens, and Android asks for Accessibility permission (which I explain plainly in the app and privacy page; no network permission exists to send anything anywhere).
 
